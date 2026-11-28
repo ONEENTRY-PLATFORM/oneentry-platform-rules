@@ -62,7 +62,7 @@ For `pages.scope`, the list of root pages becomes the pages named in the scope, 
 - Area keys and field names come from `fields` in the permission catalog. A name not listed there is refused with `400`.
 - Attributes are named by the marker of their attribute set and the marker of the attribute. `*` stands for every attribute of the set, and a rule on one attribute wins over `*`.
 - An attribute set or attribute marker that does not exist is refused with `400`, so a typo is never stored as a rule that does nothing.
-- Attribute rules also cover submitted form values: the `formData` items of users, form submissions, orders and integration collection rows. Each item is judged by its `marker` against the attribute set of the record's form (the auth provider's form for a user, the storage form for an order, the collection form for a row). A hidden item is left out of every response; changing a read-only item answers `403` with `FIELD_DENIED`; a hidden item you never received stays as stored when you update the record without it.
+- Attribute rules also cover submitted form values: the `formData` items of users, form submissions, orders and integration collection rows. Each item is judged by its `marker` against the attribute set of the record's form (the auth provider's form for a user, the storage form for an order, the collection form for a row). A hidden item is left out of every response; changing a read-only item answers `403` with `FIELD_DENIED`; a read-only or hidden item that the update leaves out stays as stored.
 - Send `false`, or leave the key out, to lift every field rule.
 
 → `mcp/docs/api/admin-permission-catalog#what-the-permission-catalog-returns`
@@ -73,7 +73,7 @@ A write is judged by what it would change, not by what it carries.
 
 - A read-only field sent back with the value it already has is accepted. Numbers sent as strings, dates in another format and objects with keys in another order count as the same value.
 - A read-only field that is left out of the body is accepted, and the stored value stays.
-- A hidden attribute you never received stays as stored when you update the record without it. You do not have to, and cannot, send it back.
+- An attribute under a `read`, `masked` or `hidden` rule that the update leaves out stays as stored, even though the update replaces the attribute values as a whole. That holds for a missing key, an empty language object and a language the body does not send. You may send only the attributes you change; a hidden one you cannot send back at all.
 - Any real change to a restricted field refuses the whole write, and nothing is saved.
 
 So the safe way to update a record under field rules is to send back what you read, changing only the fields you may edit.
