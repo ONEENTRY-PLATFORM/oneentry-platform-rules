@@ -39,6 +39,11 @@ On top of the keys in `mcp/docs/api/admin-record-scope-and-field-access#which-re
 |---|---|
 | `payments.accounts.scope` | payment accounts: the list, one account, its update, delete and payment provider connection |
 | `settings.attributesSets.scope` | attribute sets: the list, the list of all attributes, one set and every operation on it |
+| `subscriptions.scope` | subscription plans: the list, one plan, its update and delete, and renewing, cancelling or removing a user's subscription to the plan. A user's subscription list shows only plans in scope |
+| `events.scope` | events: the list and its total, one event, its update, delete and mail log |
+| `filter.scope` | filters: the list, one filter, its update and delete, and every change to its items |
+
+Cancelling a user's subscription counts as a change of the plan, not a delete.
 
 Checking whether a marker is free is not a read of a record and is never refused by a scope.
 
