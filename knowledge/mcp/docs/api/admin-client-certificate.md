@@ -48,7 +48,7 @@ DELETE /api/admin/system/certs/admins/7   → 200 true
 
 An administrator may manage their own certificate. Another administrator's needs the project owner or `admins.manageCredentials`; the owner's certificate only the owner. Otherwise the answer is `403`.
 
-A second issue while one is active answers `409`; revoke first. Download and revoke with no active certificate answer `404`. Revocation is asynchronous. Once it completes, the account is signed out of every session and can be issued a new certificate.
+A second issue while one is active answers `409`; revoke first. Download and revoke with no active certificate answer `404`. Revocation is complete when the `200` arrives: from then on the certificate is refused, the account is signed out of every session, and a new certificate can be issued at once.
 
 The archive holds a private key without a password. Hand it only to the administrator it belongs to.
 
