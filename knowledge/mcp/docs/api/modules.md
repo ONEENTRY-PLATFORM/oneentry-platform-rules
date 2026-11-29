@@ -60,9 +60,9 @@ Deploying a custom module, suspending or resuming its container, and reading its
 |---|---|
 | Deploy a custom module | `settings.modules.upload` |
 | Suspend or resume its container | `settings.modules.switching` |
-| Read container state or container logs | `settings.modules.get` |
+| Read module records with their settings (`GET /modules`, `GET /modules/{name}`), container state or container logs | `settings.modules.get` |
 
-`settings.modules.get` is one of the newer keys, so an admin provisioned before it existed does not hold it and sees `403` on state and log reads while the module record itself still reads back normally. Ask for the grant; the read has no open alternative.
+`settings.modules.get` is one of the newer keys, so an admin provisioned before it existed may not hold it and sees `403` on these reads. Without it, `GET /modules/menu/all` still lists every module — identifier, type, titles, visibility, position and group — but never its `config`; that list is enough to find a module's `id` or `identifier`. Ask for the grant when you need the settings, state or logs.
 
 → `mcp/docs/api/admins-and-permissions#a-key-can-exist-without-any-admin-holding-it`
 
@@ -159,7 +159,7 @@ Two refusals here belong to the read and not to the module. A bound that is not 
 - **Confusing visibility with permissions.** Two independent mechanisms.
 - **Treating the gate as a formality.** It exists because these changes are wide.
 - **Asking for a month of container logs in one call.** The window is capped at seven days.
-- **Reading container state or logs without `settings.modules.get`.** Gated apart from the record.
+- **Reading modules, their state or logs without `settings.modules.get`.** Use `GET /modules/menu/all` when you only need ids and identifiers.
 - **Expecting a created custom module to be running.** Creating the record starts nothing; deploy does.
 - **Putting the image anywhere but `config.docker.image`.** Other keys are stored and ignored.
 - **Looking for a schedule option.** There is none; the container schedules itself.
