@@ -74,9 +74,9 @@ Three calls, all without a session. `POST /api/admin/auth/send-code` with `{"ema
 
 A completed reset signs the administrator out of every session and then answers like `POST /api/admin/auth/login`. With the second factor off the body carries a token pair beside `login` and `userId`. With `user.adminMfaRequired` on it is the challenge described above, with no `accessToken`, and the sign-in finishes through `POST /api/admin/auth/login/mfa`. Branch on `mfaRequired` here too.
 
-Wrong codes count against the recovery attempt limit, which answers `429` with `Retry-After`.
+Wrong codes count against the recovery attempt limit, which answers `429` with `Retry-After`. A new password that falls short of the instance requirements answers `400 PASSWORD_POLICY` and leaves the code usable.
 
-→ `mcp/docs/server/authentication#why-sign-in-answers-429` · `mcp/docs/api/admin-account-ownership#no-operation-sets-another-admin-password`
+→ `mcp/docs/server/authentication#why-sign-in-answers-429` · `mcp/docs/api/admin-account-ownership#no-operation-sets-another-admin-password` · `mcp/docs/api/admin-password-requirements#which-calls-check-the-password`
 
 ## Renewing an administrator token
 
