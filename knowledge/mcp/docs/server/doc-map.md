@@ -139,6 +139,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/catalog-area-page-reads` | Setting up a catalogue editor without `pages.get`, or a catalogue page read refused with 403 |
 | `mcp/docs/api/admin-account-ownership` | Changing another administrator's login, e-mail, password or permissions, or a write on the project owner refused with 403 |
 | `mcp/docs/api/admin-sign-in` | Administrator sign-in answered a challenge instead of tokens, or a sign-in code is refused |
+| `mcp/docs/api/admin-password-requirements` | Creating an admin or resetting a password answered 400 about the password, or a correct password answered 403 under single sign-on |
 | `mcp/docs/api/admin-client-certificate` | An Admin API call or sign-in answered 403 about a client certificate, or an instance is switching to certificate mode |
 
 ## Instance configuration
@@ -185,6 +186,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does the sign-in code call answer 429 | `mcp/docs/api/admin-sign-in#too-many-attempts-answers-429` |
 | Why does sign-in answer 503 with no challenge | `mcp/docs/api/admin-sign-in#when-the-code-cannot-be-sent` |
 | How do I reset a forgotten admin password | `mcp/docs/api/admin-sign-in#resetting-a-forgotten-admin-password` |
+| Why is a new admin password refused | `mcp/docs/api/admin-password-requirements#why-creating-an-admin-refuses-the-password` |
+| Why does sign-in with the right password answer 403 | `mcp/docs/api/admin-password-requirements#sign-in-answers-403-while-single-sign-on-is-on` |
 | Why is the server unauthenticated with the right login and password | `mcp/docs/server/authentication#an-instance-with-a-second-factor-needs-the-token` |
 | Why does a read say permissions are temporarily unavailable | `mcp/docs/api/content-api-reads#what-a-503-on-a-public-read-is-telling-you` |
 | Why does a call with a valid token answer 503 instead of 401 | `mcp/docs/api/content-api-reads#what-a-503-on-a-public-read-is-telling-you` |
