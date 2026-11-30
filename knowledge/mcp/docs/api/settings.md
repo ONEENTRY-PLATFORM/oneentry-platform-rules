@@ -60,7 +60,7 @@ Two things follow: check the counters before concluding that a specific create i
 
 ## What the monthly request counters count
 
-`GET /api/admin/immutable-settings` returns `requestsCountForAdmin` and `requestsCountForContent`: the requests the instance answered on the Admin API and on the Content API in the current billing month, which starts at `monthStart`.
+`GET /api/admin/immutable-settings` returns `requestsCountForAdmin` and `requestsCountForContent`: the requests the instance answered on the Admin API and on the Content API in the current billing month, which starts at `monthStart`. Reading it, and its per-table breakdown `GET /api/admin/immutable-settings/records-usage`, needs `settings.general.get`.
 
 - Every answered request counts, refusals such as `400`, `401` and `403` included. Health checks, `429` and `503` answers do not.
 - The values trail live traffic by a few seconds. Do not poll them to confirm one call.
