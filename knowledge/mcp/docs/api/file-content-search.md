@@ -224,6 +224,8 @@ Changing `langCode` sets `langSource` to `manual` and rebuilds the matching data
 
 `isExcluded: true` takes one document out of the search, leaving the file and its references alone. Use it for a document that should not be searchable by everyone who can search.
 
+`isExcluded: false` puts an excluded document back, but not instantly: exclusion discards what was read from it, so the document is read again. The reply already shows `status: pending`, and the document becomes searchable when its entry reaches `done`. If processing is switched off at that moment, nothing reads it and the entry stays `pending`; once processing is on again, `AdminFileContentController_rebuild` with `{ "scope": "missing" }` picks it up.
+
 Both need `files.contentIndex.manage`. If `language.allowManualOverride` is off, the language change answers `403`.
 
 ## Reading coverage before promising a search works
@@ -275,7 +277,8 @@ Two fields here explain a corpus that has quietly stopped growing while nothing 
 
 `AdminFileContentController_rebuild` takes `{ "scope": … }` and answers how many documents it accepted for reprocessing.
 
-- `missing` — never processed, including files attached before processing was enabled, plus every
+- `missing` — never processed, including files attached before processing was enabled and
+  documents put back into the search while processing was off, plus every
   document a retry can still finish: failures, and documents whose format had no reader when they
   were first read. Use it after a reader becomes available on the instance — it is the bulk path
   back for that slice, and `all` is not needed for it. A document waiting for recognition is not
