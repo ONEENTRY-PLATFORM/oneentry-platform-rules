@@ -112,6 +112,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/order-status-triggers` | Moving an order between states: triggers, status maps, and why there is no transition |
 | `mcp/docs/api/payments` | Payment accounts, sessions or refunds |
 | `mcp/docs/api/discounts` | Discounts, coupons and how they combine |
+| `mcp/docs/api/subscriber-discounts` | A discount only for newsletter subscribers, or which newsletters a user is subscribed to |
 | `mcp/docs/api/subscriptions` | Recurring plans and customer enrolments |
 
 ## Forms and people
@@ -423,6 +424,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | Why is my coupon working for everybody | `mcp/docs/api/discounts#which-operation-created-a-coupon-decides-its-reuse` |
+| Why does a subscriber not get the newsletter discount | `mcp/docs/api/subscriber-discounts#what-counts-as-a-newsletter-subscription` |
 | Why does my similar-products block answer 400 | `mcp/docs/api/similar-product-blocks#manual-or-automatic-decides-what-a-request-returns` |
 | Why is my similar-products block empty or short | `mcp/docs/api/similar-product-blocks#why-a-block-comes-back-short` |
 | Why do two order statuses both say they are the default | `mcp/docs/api/order-statuses#which-axis-a-status-belongs-to` |

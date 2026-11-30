@@ -38,6 +38,7 @@ Two things follow:
 - Conditions over attributes work only on **indexed** attributes. A condition on a non-indexed attribute matches nothing, silently, and the discount appears not to work.
 - A discount with no conditions applies broadly. That is occasionally intended and usually not.
 - A category entry in a condition or in `exclusions` is `{"id": <category>, "isNested": <bool>}`. With `isNested: true` it covers the category and every subcategory below it; with `false` or omitted, only products placed directly in that category. Send `isNested: true` when the brief says "this section and everything in it".
+- A `SUBSCRIBED` condition limits a discount to newsletter subscribers: `mcp/docs/api/subscriber-discounts#add-a-discount-for-subscribers`.
 
 → `mcp/docs/api/index-attributes`
 
