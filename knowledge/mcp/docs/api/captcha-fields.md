@@ -27,16 +27,16 @@ So that message means the request is wrong, and `Captcha Validation Failed` mean
 
 ## The field must name a verification provider
 
-Alongside its type, a captcha field carries `captchaKind`, and the value is either `google` or `yandex`. The provider belongs to the field, not to the site: without it the instance has nothing to verify a token against, so it refuses instead of accepting.
+Alongside its type, a captcha field carries `captchaKind`, and the only accepted value is `google`. Any other value, `yandex` included, counts as naming no provider. The provider belongs to the field, not to the site: without it the instance has nothing to verify a token against, so it refuses instead of accepting.
 
 Writing a field set whose `spam` field names no provider is refused, so you cannot create that state through the API:
 
 ```json
 { "statusCode": 400,
-  "message": "Captcha is not configured for spam attribute(s): 'captcha'. Set captchaKind to 'google' or 'yandex' — a spam attribute without it verifies nothing" }
+  "message": "Captcha is not configured for spam attribute(s): 'captcha'. Set captchaKind to 'google' — a spam attribute without it verifies nothing" }
 ```
 
-A field already stored without a provider refuses every submission against its form, naming the marker, until you set one. With `yandex`, put its secret key in the field's additional fields under the marker `secret_key` — in the locale-keyed list, so `additionalFields.<locale>` is where the entry with that marker has to be. A missing one answers `400 We can't find 'secret_key' value in spam's additional fields`. `google` needs no secret on the field, for the reason in the next section.
+A field already stored without a provider refuses every submission against its form, naming the marker, until you set one. That includes a field stored earlier with `yandex`: its submissions are refused with the same message until the field is switched to `google`, and the site's widget replaced with the Google one. `google` needs no secret on the field, for the reason in the next section.
 
 ## Where the google site key comes from
 
@@ -91,7 +91,7 @@ Request a fresh token inside the submit handler, every time, including after a r
 
 | Status | Message | What to change |
 |---|---|---|
-| `400` | `Captcha is not configured for spam attribute '<marker>': set captchaKind to 'google' or 'yandex'` | the field names no provider, so nothing was ever verified; set one on the field |
+| `400` | `Captcha is not configured for spam attribute '<marker>': set captchaKind to 'google'` | the field names no provider, or one other than `google`, so nothing was verified; set `google` on the field |
 | `400` | `formData doesn't have spam attribute` | the form has a captcha field that is not hidden and your `formData` carries no entry for its marker, or the entry carries `null` |
 | `400` | `Spam field value has the wrong shape; expected { event: { token, siteKey } }` | the entry is there and carries something other than that object; send the value exactly as shown above |
 | `400` | `Captcha Validation Failed, captcha type is: google` | the value reached the provider and the provider refused it: the token was refused, had expired, or scored too low. The message names the provider, never which of those |
