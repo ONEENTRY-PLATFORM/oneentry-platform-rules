@@ -21,7 +21,7 @@ Read the record, change the one field, dry run, send, read back.
 Several keys in the `user` section change what every administrator gets rather than how content looks:
 
 - `user.highContrastDefault` (boolean, `false` when unset) makes the high-contrast presentation the default for every administrator whose own `highContrast` is still `null`. An administrator who has chosen a mode keeps it.
-- `user.adminMfaRequired` (boolean, off when unset) makes administrator sign-in two-step. Turning it on does not end sessions that are already open, but every sign-in after it needs an e-mailed code.
+- `user.adminMfaRequired` (boolean, on when unset; only `false` turns it off) makes administrator sign-in two-step. Turning it on does not end sessions that are already open, but every sign-in after it needs an e-mailed code.
 - `user.adminPasswordPolicy` sets what a new administrator password must contain (length and kinds of character). Unset means 12 characters with an uppercase letter, a lowercase letter, a digit and a symbol: see `mcp/docs/api/admin-password-requirements#changing-the-requirements`.
 - `user.journalRetention` decides how long the admin journals are kept and carries `immutable`, a one-way switch that makes them append-only. Never set `immutable` without the operator's explicit yes: see `mcp/docs/api/journal-retention-and-export#making-the-journal-append-only`.
 - `user.aiCallLimit` and `user.aiJobRetention` cap AI calls per window and set how long AI job texts are kept; lowering the retention clears older texts for good. Confirm with the operator first: see `mcp/docs/api/ai-gateway#project-settings-for-ai-calls-and-job-texts`.

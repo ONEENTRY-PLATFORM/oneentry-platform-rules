@@ -2,15 +2,15 @@
 
 How `POST /api/admin/auth/login` answers, and what changes when the instance requires a second factor: sign-in becomes two calls, the first one carries no tokens, and a six-digit code arrives by e-mail.
 
-Read this when a sign-in that used to return tokens returns something else, when a code is refused, or before turning the second factor on for an instance that automation signs in to.
+Read this when a sign-in that used to return tokens returns something else, when a code is refused, or before pointing automation that signs in with a password at an instance.
 
 → `mcp/docs/api/settings#general-settings` · `mcp/docs/server/authentication#two-ways-to-authenticate`
 
 ## Sign in answers a challenge instead of tokens
 
-With the second factor off, `POST /api/admin/auth/login` with `login` and `password` answers `201` with a token pair and no `mfaRequired` key. That is the only shape most instances ever produce.
+The second factor is on unless the instance has explicitly set `user.adminMfaRequired` to `false`. Only then does `POST /api/admin/auth/login` with `login` and `password` answer `201` with a token pair and no `mfaRequired` key. Never assume the token-pair shape: an instance where nobody touched the setting asks for the code.
 
-With `user.adminMfaRequired` on and the password correct, the same call answers `201` with a challenge and **no** `accessToken`:
+With the second factor on and the password correct, the same call answers `201` with a challenge and **no** `accessToken`:
 
 ```http
 POST /api/admin/auth/login
@@ -72,7 +72,7 @@ Three calls, all without a session. `POST /api/admin/auth/send-code` with `{"ema
 
 `POST /api/admin/auth/verify-code` with `email` and `code` checks the code without spending it. `POST /api/admin/auth/change-password` with `email`, `code` and the new `password` sets the password and spends the code; sending the same code again answers `400 Invalid code`, as does an expired or replaced one. An address no administrator has gets the same `400 Invalid code` from both calls, so neither of them confirms that an account exists either.
 
-A completed reset signs the administrator out of every session and then answers like `POST /api/admin/auth/login`. With the second factor off the body carries a token pair beside `login` and `userId`. With `user.adminMfaRequired` on it is the challenge described above, with no `accessToken`, and the sign-in finishes through `POST /api/admin/auth/login/mfa`. Branch on `mfaRequired` here too.
+A completed reset signs the administrator out of every session and then answers like `POST /api/admin/auth/login`. With the second factor off the body carries a token pair beside `login` and `userId`. With the second factor on it is the challenge described above, with no `accessToken`, and the sign-in finishes through `POST /api/admin/auth/login/mfa`. Branch on `mfaRequired` here too.
 
 Wrong codes count against the recovery attempt limit, which answers `429` with `Retry-After`. A new password that falls short of the instance requirements answers `400 PASSWORD_POLICY` and leaves the code usable.
 
@@ -110,11 +110,11 @@ The body keeps carrying `refreshToken`, and a body-only client works as before. 
 
 ## Turning the second factor on
 
-`user.adminMfaRequired` is a boolean in the `user` section of the general settings, written with the ordinary general settings update under `settings.general.update`. It is off unless someone set it.
+`user.adminMfaRequired` is a boolean in the `user` section of the general settings, written with the ordinary general settings update under `settings.general.update`. It is on unless it holds exactly `false`: an instance where the key was never written requires the code. Only writing `false` turns the second factor off, and writing `true` or removing the value turns it back on.
 
 Turning it on does not end sessions that are already open — a token issued before the change keeps working to its own expiry. Everything signing in after the change needs a code.
 
-Before turning it on, check two things: that outbound mail works, and that nothing signs in with a login and a password unattended. Through this server, settings paths are permanently confirm-gated, so the write needs a confirm token from a dry run either way.
+Before turning it on, or before an instance whose setting was never written starts asking for codes, check two things: that outbound mail works, and that nothing signs in with a login and a password unattended. Through this server, settings paths are permanently confirm-gated, so the write needs a confirm token from a dry run either way.
 
 ## What this means for unattended sign-in
 
