@@ -4,7 +4,7 @@ Instance-wide configuration: general settings, plan limits, discount behaviour, 
 
 Several of these paths are permanently confirm-gated, and the ones that are not still affect the whole instance.
 
-→ `mcp/docs/api/baseline-data#settings-records-are-singletons` · `mcp/docs/server/allow-levels`
+→ `mcp/docs/api/baseline-data#settings-records-are-singletons` · `mcp/docs/server/allow-levels` · `mcp/docs/api/application-tokens`
 
 ## Settings records are singletons
 
@@ -18,12 +18,13 @@ Instance-level presentation and behaviour: date formatting, image handling and s
 
 Read the record, change the one field, dry run, send, read back.
 
-Three keys in the `user` section change what every administrator gets rather than how content looks:
+Several keys in the `user` section change what every administrator gets rather than how content looks:
 
 - `user.highContrastDefault` (boolean, `false` when unset) makes the high-contrast presentation the default for every administrator whose own `highContrast` is still `null`. An administrator who has chosen a mode keeps it.
 - `user.adminMfaRequired` (boolean, off when unset) makes administrator sign-in two-step. Turning it on does not end sessions that are already open, but every sign-in after it needs an e-mailed code.
 - `user.adminPasswordPolicy` sets what a new administrator password must contain (length and kinds of character). Unset means 12 characters with an uppercase letter, a lowercase letter, a digit and a symbol: see `mcp/docs/api/admin-password-requirements#changing-the-requirements`.
 - `user.journalRetention` decides how long the admin journals are kept and carries `immutable`, a one-way switch that makes them append-only. Never set `immutable` without the operator's explicit yes: see `mcp/docs/api/journal-retention-and-export#making-the-journal-append-only`.
+- `user.aiCallLimit` and `user.aiJobRetention` cap AI calls per window and set how long AI job texts are kept; lowering the retention clears older texts for good. Confirm with the operator first: see `mcp/docs/api/ai-gateway#project-settings-for-ai-calls-and-job-texts`.
 - `user.dateFormat` and the rest of the section behave like any other setting: send only the keys you are changing, and the keys you leave out keep their stored values.
 
 `user.ipCheck.apiKey`, the key of the visitor IP check service, reads back as `********` once it is set. Sending `********` back keeps the stored key; only a new value replaces it.
@@ -88,38 +89,6 @@ The address must be on one of the project's allowed email domains (listed in the
 Some system settings — captcha keys among them — are permanently confirm-gated. They involve credentials issued by an external service, and rotating them affects every form on the site at once.
 
 Read them to confirm whether a mechanism is configured. Leave changes to an operator who has the new values in hand.
-
-## Issuing an application token
-
-The token a site sends in `x-app-token` is issued here, and these three operations are **absent from the catalog** — `cms_api_search` finds nothing for them and `cms_api_describe` cannot describe them, so the paths below are the only way to reach them:
-
-```text
-POST   /api/admin/system/tokens/generate     settings.tokens.create
-GET    /api/admin/system/tokens              settings.tokens.create
-DELETE /api/admin/system/tokens/{id}         settings.tokens.delete
-```
-
-Generating takes a name and an expiry, and answers `201` with a body of `true` — the token value is **not** in that answer:
-
-```json
-{ "name": "storefront", "expiredDate": "2027-01-01T00:00:00.000Z" }
-```
-
-Read the value back from the listing, which carries `id`, `name`, the token itself, `serialNum`, `expiredDate` and `createdDate` for every token not yet deleted. A missing `name` answers `400 name must be a string`; a delete answers `200 true`, and an id nothing matches answers `404`.
-
-## A token asked for inline is never stored
-
-Add `returnValue: true` to the generate body and the behaviour changes completely: the call answers `201` with the token string as the whole body, and **nothing is saved**. That token never appears in the listing, cannot be deleted through the API, and cannot be found again if you lose it.
-
-Use it only for a value you hand over once and will never need to revoke. For anything a site will keep using, generate without the flag and read the value from the listing, so there is a record to delete later.
-
-## Treat the token listing as a secret
-
-`GET /api/admin/system/tokens` returns every token's value in full rather than a masked form, so reading it needs `settings.tokens.create` — the same key that issues a token. An admin without that key is refused `403 Forbidden resource`, whatever else the account can do; a valid session alone is not enough. Deleting is the separate `settings.tokens.delete`, and there is no key that opens the listing without also allowing a new token to be issued.
-
-So the listing is the one read in this area whose response must never leave the instance: not into a report, not into a conversation summary, not into a log. Quote a token's `name` and `id` when you need to refer to one, never its value. Tokens are also per set of data — one issued in the main set does not work inside a data environment.
-
-→ `mcp/docs/api/content-api-reads#public-reads-use-the-x-app-token-header` · `mcp/docs/api/environments#application-tokens-belong-to-one-environment`
 
 ## Changing any setting
 

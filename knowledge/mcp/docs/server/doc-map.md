@@ -159,6 +159,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/workflows` | A requirement shaped like a schedule, or a reaction no endpoint offers |
 | `mcp/docs/api/workflow-nodes` | Writing the nodes of a flow, and the configuration the catalogue does not declare |
 | `mcp/docs/api/settings` | Instance-wide settings, limits and quota |
+| `mcp/docs/api/application-tokens` | Issuing, listing or deleting the token a site uses for the public API |
 | `mcp/docs/api/environments` | A second set of data on the same instance, and why your writes do not reach it |
 | `mcp/docs/api/environment-markers` | Pointing a client at another data environment without editing the client |
 | `mcp/docs/api/environment-transfer` | A transfer that carries several kinds, overwrites conflicts, deletes in the target, or meets a duplicate there |
@@ -249,7 +250,9 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Where is the restricted read length set | `mcp/docs/api/content-api-permission-rules#where-the-restricted-length-is-set-and-read` |
 | Why is changing an AI account refused with 403 | `mcp/docs/api/ai-gateway#who-may-create-change-or-delete-an-account` |
 | Why is every AI job refused with 429 | `mcp/docs/api/ai-gateway#refused-with-429-because-the-account-limit-is-used-up` |
+| Why is an AI call refused with 429 while the account has budget left | `mcp/docs/api/ai-gateway#refused-with-429-because-the-project-call-limit-is-reached` |
 | Why did an AI job complete with an empty result | `mcp/docs/api/ai-gateway#a-completed-job-with-an-empty-result-ran-out-of-budget` |
+| Why does a finished AI job have no prompt or result | `mcp/docs/api/ai-gateway#job-texts-are-cleared-after-the-retention-period` |
 | Where does the content of an AI job go | `mcp/docs/api/ai-gateway#where-the-content-of-an-ai-job-goes` |
 | Why can I not delete a screen template | `mcp/docs/api/ui-component-configs#a-template-that-is-still-assigned-cannot-be-deleted` |
 | Why is saving the constructor agent's template refused with 400 | `mcp/docs/api/ui-component-configs#saving-a-template-that-refers-to-an-unsaved-recipe` |
@@ -257,7 +260,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is my field layout for a record page not applied | `mcp/docs/api/ui-component-configs#the-attribute-set-is-fixed-when-the-template-is-saved` |
 | Which key opens the public API error listing | `mcp/docs/api/content-api-journal#two-listings-and-two-separate-permission-keys` |
 | Why does clearing collection rows answer 403 | `mcp/docs/api/collections#deleting-rows-needs-the-row-key-not-the-collection-key` |
-| Which key opens the application token listing | `mcp/docs/api/settings#treat-the-token-listing-as-a-secret` |
+| Which key opens the application token listing | `mcp/docs/api/application-tokens#treat-the-token-listing-as-a-secret` |
 | Why does updating an admin answer 400 about unfilled fields | `mcp/docs/api/admins-and-permissions#an-admin-update-needs-login-and-email-beside-permissions` |
 | Which key is a record page or a section tab panel saved under | `mcp/docs/api/ui-component-configs#screen-keys-a-record-page-is-saved-under` |
 
@@ -419,7 +422,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why did an admin lose its session after a permission edit | `mcp/docs/api/admins-and-permissions#a-permission-change-signs-the-target-admin-out` |
 | Why can a sign-in provider not be deleted | `mcp/docs/api/users-and-groups#a-sign-in-provider-with-users-cannot-be-deleted` |
 | Why does creating a sign-in provider or signing up through it answer 400 | `mcp/docs/api/users-and-groups#what-a-sign-in-provider-create-or-update-refuses` |
-| How do I issue an application token | `mcp/docs/api/settings#issuing-an-application-token` |
+| How do I issue an application token | `mcp/docs/api/application-tokens#issuing-an-application-token` |
 | How do I delete a key from a visitor state object | `mcp/docs/api/content-api-sign-in-and-cart#removing-a-key-from-the-visitor-state-object` |
 
 ## Answers about commerce and product blocks
