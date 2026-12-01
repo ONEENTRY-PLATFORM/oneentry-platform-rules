@@ -84,6 +84,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/menu-write-checks` | A menu write answers 400, 404 or 409, or you are choosing a menu identifier |
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
+| `mcp/docs/api/upload-file-name` | Uploading a file under a chosen name, or an upload refused with 409 |
 | `mcp/docs/api/content-api-reads` | A public read refuses, lags, or serves nothing |
 
 ## Catalogue
@@ -365,6 +366,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | Why do my uploaded images have no preview | `mcp/docs/api/files-and-uploads#no-preview-template-no-preview-and-no-error` |
+| How do I give an uploaded file a readable name | `mcp/docs/api/upload-file-name#how-do-i-upload-a-file-under-a-name-i-choose` |
+| Why is my upload refused with 409 | `mcp/docs/api/upload-file-name#what-happens-when-the-name-is-already-taken` |
 | How do I upload a file through this server | `mcp/docs/server/cms-upload-file` |
 | Where does alt text for an image live | `mcp/docs/api/files-and-uploads#a-file-record-has-nowhere-to-keep-alt-text` |
 | Why is an image I wrote as one object read back as a list | `mcp/docs/api/files-and-uploads#the-public-read-answers-a-file-value-as-a-list` |
