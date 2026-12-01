@@ -16,7 +16,7 @@ The password is only ever read from the environment; `--password` is refused out
 
 ## An instance with a second factor needs the token
 
-When the instance requires a second factor for administrator sign-in, the login-and-password mode cannot work. Sign-in answers a challenge and an e-mailed code instead of tokens, and this server has no inbox to read the code from.
+When the instance requires a second factor for administrator sign-in, the login-and-password mode cannot work. Instances require it unless an operator has explicitly turned it off, so expect this case. Sign-in answers a challenge and an e-mailed code instead of tokens, and this server has no inbox to read the code from.
 
 What you see is not obviously that:
 
