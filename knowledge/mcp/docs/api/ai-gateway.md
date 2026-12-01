@@ -90,6 +90,30 @@ Once consumed tokens or cost reach `tokenLimit` or `costLimitUsd`, every new sub
 
 That refusal is a configuration state, not a fault. Report the account and its usage to the human; raising or resetting the limit is their decision.
 
+## Project settings for AI calls and job texts
+
+Two general settings, written with the general settings update, apply to the whole project:
+
+| Key | Range | Unset |
+|---|---|---|
+| `user.aiCallLimit.calls` | 1 to 100000 calls per window | 300 |
+| `user.aiCallLimit.windowMinutes` | 1 to 10080 minutes | 60 |
+| `user.aiJobRetention.textHours` | 1 to 8760 hours | 24 |
+
+`0`, `null` or a value out of range answers `400` and nothing is written. There is no "unlimited" and no "keep forever". Lowering `textHours` clears older texts for good at the next hourly pass.
+
+## Refused with 429 because the project call limit is reached
+
+Apart from the account limits, the project has a cap on AI calls per time window: every agent job submission and every AI agent run counts once. A repeat with the same `idempotencyKey` does not count. Over the cap the call answers `429` with `retryAfterSec`, and no job is created.
+
+The cap is `user.aiCallLimit`, 300 calls per 60 minutes unless set. Wait `retryAfterSec` before trying again, and do not loop. Raising the cap is the operator's decision: `mcp/docs/api/ai-gateway#project-settings-for-ai-calls-and-job-texts`.
+
+## Job texts are cleared after the retention period
+
+Once a job has finished (`completed`, `failed` or `cancelled`), its request and answer texts are kept for `user.aiJobRetention.textHours` hours after its last change (24 unless set). After that, reading the job returns its status, model, token and cost figures, but no prompt, input or result. A node's generation history still lists the job.
+
+Collect a result as soon as the job finishes. A job still `queued` or `running` keeps its input.
+
 ## A completed job with an empty result ran out of budget
 
 When one agent run reaches `agentRunTimeoutSec` or `agentRunCostLimitUsd`, the job still ends `completed`, not `failed`. Its `output` carries `warningCode: "exhausted"` and no usable result. The spend is counted all the same.
