@@ -22,7 +22,7 @@ Each flag may be written as `true`/`false` or as `1`/`0`; both are read the same
 
 The flag follows the HTTP method, not the meaning of the call: a search whose query travels in the body is a `POST`, so `addRule` is what opens it.
 
-One narrow case also opens on a read rule: the product listings under `/api/content/products/` and the searches by meaning of pages, products, admins and orders, when the same group also holds the list record of that area (`/api/content/products/all`, `/api/content/pages`, `/api/content/admins/all`, `/api/content/orders`). There either read rule or `addRule` lets the `POST` through, so refusing such a listing means clearing all three. Every other `POST`, `PUT` and `DELETE` is decided by its own flag alone, and a record with all five flags off refuses every method.
+One narrow case also opens on a read rule: the block list `POST /api/content/blocks`, the product listings under `/api/content/products/` and the searches by meaning of pages, products, admins and orders, when the same group also holds the list record of that area (`/api/content/blocks`, `/api/content/products/all`, `/api/content/pages`, `/api/content/admins/all`, `/api/content/orders`). There either read rule or `addRule` lets the `POST` through, so refusing such a listing means clearing all three. Every other `POST`, `PUT` and `DELETE` is decided by its own flag alone, and a record with all five flags off refuses every method.
 
 ## A restricted read caps the list at ten
 
