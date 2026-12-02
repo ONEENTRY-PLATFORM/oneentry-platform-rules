@@ -43,6 +43,8 @@ POST /api/content/users-auth-providers/marker/email/users/change-password
 
 A wrong code counts against the same attempt limit sign-in uses, and the count is per visitor. Exhaust it and the code being guessed is destroyed, so the correct value stops working too.
 
+A code that completed a reset is spent: sending it again answers `400`, and it no longer signs the visitor in. A code check before the reset does not spend the code, so checking it on one screen and resetting with it on the next works.
+
 → `mcp/docs/api/content-api-sign-in-and-cart#two-limits-guard-the-code-path`
 
 ## The answer is the boolean true
