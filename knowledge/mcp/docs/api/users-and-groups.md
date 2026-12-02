@@ -20,6 +20,10 @@ A group with identifier `guest`, normally id 1, is provisioned with the instance
 
 Its identifier is **not unique**, so creating a second group called `guest` succeeds and produces a group that nothing points at. Adjust the rules on the existing group; never create one.
 
+An unauthenticated Content API request is checked against the group whose identifier is `guest`, whatever its id. Read that id from the group list rather than assuming 1: it differs on an instance where the group was once removed and created again.
+
+The identifier of this group cannot be changed. `AdminUserGroupsController_update` answers `400` when the body sends a different `identifier` for it; its title, other fields and rules stay editable.
+
 A second group for signed-in customers, with identifier `user`, exists on fully provisioned instances and is absent on minimal ones. Check for it.
 
 ## Permissions are per route and already exist
