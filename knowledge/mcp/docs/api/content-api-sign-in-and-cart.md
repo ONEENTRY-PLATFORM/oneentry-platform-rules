@@ -182,7 +182,9 @@ The same code, asked for the same way, is what a forgotten-password reset takes 
 Both answer `429`, and both are per visitor rather than per address:
 
 - **Asking for another code too soon.** A code can be reissued about half a minute after the previous one was sent; inside that window the call is refused and the code already sent stays valid. Show the visitor a countdown rather than retrying.
-- **Getting the code wrong five times.** The fifth wrong code destroys the code being guessed, so the correct value stops working too, and the visitor has to request a new one. The count is shared by every call that checks a code — sign-in, code check, activation and password change alike.
+- **Getting the code wrong five times.** The fifth wrong code destroys the code being guessed, so the correct value stops working too, and the visitor has to request a new one. The count is shared by every call that checks a code — sign-in, code check, activation and password change alike. Requests sent at the same moment do not get extra tries: past the fifth, they are refused without the code being compared. Asking for a new code does not reset the count either: the new code starts with the wrong tries of the one it replaces.
+
+A code destroyed this way also delays the next one. Asking for a new code right after answers `429` with the number of seconds to wait in the message: one minute after the first destroyed code, doubling with each further one within a day, never more than fifteen minutes. A correct code clears that history. Show the visitor the wait rather than retrying.
 
 ## notificationData carries the email address only
 
