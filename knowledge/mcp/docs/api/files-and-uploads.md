@@ -65,7 +65,7 @@ The public files route is unaffected. It is governed by the user group's own fil
 
 ## No file type is refused
 
-There is no allowlist of extensions and no setting that introduces one. Every part sent is stored whatever its name says it is — a document, a page, a vector image, a name carrying no extension at all — and it is served back under a content type read off that name. A file a browser would render as a document — HTML, XHTML, SVG or XML — is served as a download (`Content-Disposition: attachment`): opening its `downloadLink` saves the file instead of displaying it, while an SVG placed in an `<img>` tag or a CSS background still displays as an image.
+There is no allowlist of extensions and no setting that introduces one. Every part sent is stored whatever its name says it is — a document, a page, a vector image, a name carrying no extension at all — and it is served back under a content type read off that name. Only content a browser shows without a document context opens in place: raster images (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, TIFF, HEIC/HEIF), audio, video, PDF and plain text. Every other type — HTML, SVG, any XML-based format such as RSS, Atom or MathML, JSON, archives, office documents — is served as a download (`Content-Disposition: attachment`): opening its `downloadLink` saves the file instead of displaying it, while an SVG placed in an `<img>` tag or a CSS background still displays as an image. Image previews keep the type of their source image and open in place.
 
 Three limits apply on the way in, and they are the whole list:
 
