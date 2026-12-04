@@ -1,0 +1,76 @@
+# Content approval of pages products menus and blocks
+
+An instance can put pages, products, menus and blocks through content approval. A record inside an approval flow is checked by a moderator before the site shows it. This document covers how approval changes the ordinary write operations of those areas and what the site serves meanwhile. Flows, statuses, items and comments have their own operations, which you find with `cms_api_search { "query": "content-approval" }`.
+
+Read it when a page, product, menu or block write answers `409 APPROVAL_LOCKED` or `403 APPROVAL_NOT_AUTHOR`, or a record saved through the Admin API is missing from the site.
+
+→ `mcp/docs/api/version-history#autosaves-and-approval-milestones` · `mcp/docs/api/environment-transfer#a-target-entity-under-approval-is-skipped`
+
+## Which records are inside a flow
+
+A flow covers sections of the page tree for pages, catalog pages for products, and chosen menus and blocks. A record is inside the flow when it was created in a covered section after the flow existed, or moved into one later. Records that were already there when the flow was created stay outside it, and so does a record that is older than the flow and is moved into its section.
+
+A menu or block chosen in a flow joins it at once, in the flow's final status: it counts as published.
+
+To see where a record stands, read `GET /content-approval/items/by-entity/{entityType}/{entityId}`. It answers `404` for a record outside every flow. Otherwise `my.canEdit` says whether you may change it now and `my.lockReason` why not.
+
+## Refused with 409 because the record is under approval
+
+A record waiting in review, or published, cannot be changed. The call answers `409` with `code: APPROVAL_LOCKED` and changes nothing:
+
+- update and delete, one record or many at once;
+- visibility, publication schedule, page config, product status, template and category moves, removing a product from a category;
+- writes of attribute values;
+- adding, changing or removing a custom menu item;
+- rolling back to an earlier version.
+
+`reason` is `ready` when the author has sent the record for review and `published` when it is published. `entityType` names the area and `ids` the locked records. In a call over several ids one locked record refuses the whole call.
+
+Do not retry, and do not delete and recreate the record. Tell the human which records are locked. A `ready` record becomes editable again when its author withdraws it, with `DELETE /content-approval/items/{id}/ready`. A `published` one becomes editable when a moderator moves it back to a draft status, and it then leaves the site until it is published again.
+
+## Changing positions is never locked
+
+The position operations run as usual on records in review or published. A page moved to another parent through its position operation stays in its flow, with the same status, and stays hidden from the site if it was hidden.
+
+## Refused with 403 on a draft you are not an author of
+
+A draft inside a flow can be changed only by the flow's authors and moderators. Any other account gets `403` with `code: APPROVAL_NOT_AUTHOR` on the operations listed above, even with every permission of the section and even as the project owner. Nothing changes.
+
+No change to the permission map fixes this. The account has to be made an author or moderator of the flow.
+
+## Refused with 403 when creating inside a flow
+
+Creating a page or product in a section a flow covers is open only to the flow's authors and moderators. Any other account gets `403` with `code: APPROVAL_NOT_AUTHOR_HERE`, and nothing is created. A record an author creates there starts as a draft of the flow and does not show on the site.
+
+## Moving a page or product into a flow section
+
+Moving a record into a section a flow covers puts it into the flow, when the record is newer than the flow. That holds for every way of moving:
+
+- a page: `PUT /pages/{id}` with a new `parentId`, `PUT /pages/move`, `PUT /pages/{id}/position`;
+- a product: `PUT /products/{id}` with new `productPages`, `POST /products/category/{id}/move`.
+
+For an author or moderator the move succeeds. The record becomes a draft of the flow and disappears from the site until it is published. Any other account gets `403 APPROVAL_NOT_AUTHOR_HERE`, and nothing moves. Before such a move, tell the human the record will go offline.
+
+## Why a saved record is missing from the site
+
+The Content API does not serve a record of a flow until it is published:
+
+- a read by id, URL or marker answers `404`, the same as a record that does not exist;
+- the children of a page, menus, quick search, the product list of a category and its `total` leave it out;
+- a product in a category page that is not published answers `404` as well, even when the product itself is outside every flow.
+
+The Admin API is unchanged and reads every record. An admin read that works says nothing about the site. Do not switch visibility or repeat the write to make the record appear. It appears when a moderator publishes it.
+
+## Rolling back an import that holds a record under approval
+
+Deleting an import history entry checks every product, page and child page the entry would remove. One of them in review or published answers `409 APPROVAL_LOCKED`. A draft of a flow the caller is not an author of answers `403 APPROVAL_NOT_AUTHOR`. In both cases nothing is removed, including the records that are not locked.
+
+## Common mistakes with approval
+
+- **Retrying `409 APPROVAL_LOCKED`.** It stays locked until the author withdraws it or a moderator moves it to a draft status.
+- **Reading it as the `409` of a stale revision.** That one carries no `code`. Re-reading the record does not unlock an approval lock.
+- **Granting permissions to fix `APPROVAL_NOT_AUTHOR`.** Flow membership decides, not the permission map.
+- **Moving a page into a flow section without warning.** It goes offline until published.
+- **Checking the site with an admin read.** The Admin API shows records the site does not serve.
+
+→ `mcp/docs/api/content-api-reads#a-hidden-page-block-or-form-answers-404` · `mcp/docs/api/import#rolling-back-an-import-needs-the-rights-of-what-it-removes` · `mcp/docs/api/version-history#which-permission-each-call-needs`

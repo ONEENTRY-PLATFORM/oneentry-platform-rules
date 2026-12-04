@@ -187,6 +187,7 @@ The Content API does not serve a page, block or form whose `isVisible` is `false
 - A change of visibility, by hand or by a publication date, applies at once to reads by id, URL or marker. A list can show the previous state for a few seconds.
 - A submission to a hidden form answers `404`; its form bindings (`moduleFormConfigs`) are left out.
 - Public filters, the sitemap and the error page's blocks leave hidden records out too.
+- A visible record can answer `404` too, when it sits in a content approval flow and is not published yet — see `mcp/docs/api/content-approval#why-a-saved-record-is-missing-from-the-site`.
 
 ## Common mistakes
 
