@@ -109,7 +109,7 @@ There is an operation returning the distinct values an indexed attribute current
 
 ## Why a search by meaning finds nothing for a kind
 
-Global search and the per-kind `POST /{kind}/vector/search` routes match by meaning, and a kind whose records carry no vector answers them with nothing at all.
+Global search and the per-kind `POST /{kind}/vector/search` routes match by meaning, and a kind whose records carry no vector answers global search with nothing at all. A per-kind route answers it with word matches only and says so with `lexicalOnly: true`.
 
 On a per-kind route the answer itself says which of the two it is: it carries `indexReady` beside `items` and `total`. All seven kinds do this — pages, discounts, users, admins, orders, form data and products. `true` means that kind and locale are covered and nothing matched the wording. `false` means nothing is covered there yet and no matching was attempted — report it as "this kind is not covered yet", never as "no results", and expect it back at once where a real search takes noticeably longer. The field follows the locale you asked for, so a kind covered in one language can answer `false` in another.
 
@@ -126,6 +126,8 @@ Global search does not carry the field. For it, the coverage report below is the
 `total` counts the records. `eligible` counts those carrying enough text to produce a vector — a record with no title and no usable attribute cannot. `vectorized` counts those that have one, and `missingSample` lists up to fifty ids that ought to and do not.
 
 `eligible` above `vectorized`, or a non-empty `missingSample`, means the coverage is behind. Say so and name the kind. Rewriting the entities does not close the gap and a second search does not either; the platform's hourly maintenance pass does — it fills in only the records that have no vector yet. Expect the gap gone within about an hour. If the same ids are still listed after two passes, report that rather than waiting longer.
+
+After the instance's plan changes, the instance prepares every record again for the model of the new plan: `vectorized` drops and climbs back while that runs, and the per-kind routes answer with `lexicalOnly: true` until a kind is nearly done. On a large catalogue that takes hours, not minutes.
 
 The `vectorized` and `total` sitting beside `byTable` count products alone. Read the per-kind entries instead — the two outer numbers can look complete while a whole kind is uncovered.
 
