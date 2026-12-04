@@ -88,6 +88,19 @@ A snapshot of `orders_storage` also records which payment accounts the storage a
 
 → `mcp/docs/api/version-history#what-a-rollback-leaves-alone`
 
+## Autosaves and approval milestones
+
+Every snapshot in a list or a single read carries `kind`:
+
+- `autosave` — an ordinary snapshot, including one taken with `AdminEntityVersionsController_createVersion`;
+- `milestone` — the state of a record at a step of content approval, such as being sent for review or published.
+
+Only autosaves count against the number of snapshots kept per record. Taking more drops the oldest autosaves and leaves the milestones in place, so a list can hold more snapshots than the limit.
+
+A snapshot of a page, product or block also records its links in `data._related`: for a page `blocks`, for a product `productPages` and `blocks`, for a block the `pages` it is on. This is for reading only. A rollback restores the record's own fields and leaves its links as they are now, so a block attached after the snapshot stays attached. Re-attach or detach by hand after the rollback.
+
+A record in review or published cannot be rolled back; see `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval`.
+
 ## What a snapshot does not show
 
 The `data` of a snapshot is the record as it was, with secrets removed:

@@ -82,6 +82,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/similar-product-blocks` | Configuring a block that shows products similar to another |
 | `mcp/docs/api/menus` | Building navigation, or a menu reorganised itself |
 | `mcp/docs/api/menu-write-checks` | A menu write answers 400, 404 or 409, or you are choosing a menu identifier |
+| `mcp/docs/api/content-approval` | A page, product, menu or block write answers 409 APPROVAL_LOCKED or 403 APPROVAL_NOT_AUTHOR, or a saved record is not on the site |
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
 | `mcp/docs/api/upload-file-name` | Uploading a file under a chosen name, or an upload refused with 409 |
@@ -263,6 +264,21 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which key opens the application token listing | `mcp/docs/api/application-tokens#treat-the-token-listing-as-a-secret` |
 | Why does updating an admin answer 400 about unfilled fields | `mcp/docs/api/admins-and-permissions#an-admin-update-needs-login-and-email-beside-permissions` |
 | Which key is a record page or a section tab panel saved under | `mcp/docs/api/ui-component-configs#screen-keys-a-record-page-is-saved-under` |
+
+## Answers about content approval
+
+| Question | Go to |
+|---|---|
+| Why does a page or product write answer 409 APPROVAL_LOCKED | `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval` |
+| Why does a write answer 403 APPROVAL_NOT_AUTHOR with every permission | `mcp/docs/api/content-approval#refused-with-403-on-a-draft-you-are-not-an-author-of` |
+| Why does creating or moving a page answer 403 APPROVAL_NOT_AUTHOR_HERE | `mcp/docs/api/content-approval#refused-with-403-when-creating-inside-a-flow` |
+| Why does a page saved in the admin answer 404 on the site | `mcp/docs/api/content-approval#why-a-saved-record-is-missing-from-the-site` |
+| Why is rolling back an import refused with 409 | `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval` |
+| Which pages and products are inside an approval flow | `mcp/docs/api/content-approval#which-records-are-inside-a-flow` |
+| Are position changes blocked during approval | `mcp/docs/api/content-approval#changing-positions-is-never-locked` |
+| What does kind milestone mean on a version | `mcp/docs/api/version-history#autosaves-and-approval-milestones` |
+| Why did a rollback keep the blocks attached after the snapshot | `mcp/docs/api/version-history#autosaves-and-approval-milestones` |
+| Why does a transfer plan show skip with APPROVAL_LOCKED | `mcp/docs/api/environment-transfer#a-target-entity-under-approval-is-skipped` |
 
 ## Answers about writes that changed nothing
 

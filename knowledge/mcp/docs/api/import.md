@@ -111,6 +111,8 @@ Deleting an entry from the import history rolls the run back: the records it cre
 - **The delete right of each section.** An entry that created products needs the product delete right, one that created pages needs the page delete right, and so on for statuses, users, form submissions, orders and attribute sets. A missing right answers `403` with `PERMISSION_DENIED` and the `permission` it lacks. Nothing is removed.
 - **The records must be in the caller's scope.** Pages must be in the caller's page scope, orders in a storage they may reach, form submissions in a form they may reach. A product is removed whole, so every category it sits in must be in the caller's catalog scope. One record outside scope answers `403` with `SCOPE_DENIED`, and nothing is removed.
 
+- **No record under content approval.** A product, page or child page of the entry that is in review or published refuses the whole rollback with `409 APPROVAL_LOCKED` — see `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval`.
+
 So an account that may import is not automatically an account that may undo an import. Read the history entry first to see which sections it touches, and roll back with an account that holds the delete rights and scope for all of them.
 
 The right to import does not let an account write into sections directly. Creating, changing and deleting records outside a run still needs the section's own rights.

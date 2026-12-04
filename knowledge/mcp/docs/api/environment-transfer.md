@@ -103,6 +103,12 @@ So before you overwrite error pages, read the error page in the target and show 
 
 Always send the dry run first, show the human the whole list per kind, and send the real run only after they agree to every entity on it.
 
+## A target entity under approval is skipped
+
+A target entity in review or published under content approval is never written over or deleted. Its plan item reads `status: "skip"` with `reason: "APPROVAL_LOCKED"`, in both modes and despite `overwrite: true`, and a real run leaves it as it is. Only the dry run shows this, so show the human every such skip.
+
+→ `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval`
+
 ## Real runs into one target run one at a time
 
 Real runs that name the same `to` are carried out one after another, in the order they were accepted, whatever environment each one copies from. Each run plans against the target as the run before it left it. Runs into different targets do not wait for each other.
