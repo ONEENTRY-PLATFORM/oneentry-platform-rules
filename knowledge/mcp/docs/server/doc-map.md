@@ -86,6 +86,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
 | `mcp/docs/api/upload-file-name` | Uploading a file under a chosen name, or an upload refused with 409 |
+| `mcp/docs/api/bulk-image-cleanup` | Removing images from many products, pages or blocks at once, or deleting files nothing refers to |
 | `mcp/docs/api/content-api-reads` | A public read refuses, lags, or serves nothing |
 
 ## Catalogue
@@ -393,6 +394,9 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is a document I attached not searchable | `mcp/docs/api/file-content-search#why-a-document-you-attached-is-not-found` |
 | Why do old images still show the old thumbnail size | `mcp/docs/api/templates-and-previews#changing-a-preview-template-does-not-re-crop-old-images` |
 | I regenerated previews and one image is unchanged | `mcp/docs/api/templates-and-previews#one-unchanged-preview-does-not-mean-it-failed` |
+| How do I remove images from a whole section at once | `mcp/docs/api/bulk-image-cleanup#preview-first-then-start-with-the-same-body` |
+| Why did a bulk cleanup keep some files | `mcp/docs/api/bulk-image-cleanup#a-file-another-record-still-uses-is-kept` |
+| Why does a bulk image cleanup answer 403 | `mcp/docs/api/bulk-image-cleanup#which-permissions-a-cleanup-needs` |
 
 ## Answers about forms and reviews
 
