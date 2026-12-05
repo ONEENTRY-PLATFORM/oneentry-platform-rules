@@ -60,7 +60,7 @@ Files are usually the bulk of a content migration, and they have their own two t
 
 Two things to settle before the first upload rather than after the last: the **numeric** preview-template id, because a file stored without one gets no preview and the only repair is uploading it again, and where alternative text will live, because a file record has no field for it.
 
-There is no batch delete for files, so a re-uploaded gallery leaves the previous files in storage, consuming quota. Get it right the first time in preference to re-uploading.
+A re-uploaded gallery leaves the previous files in storage, consuming quota, until they are deleted, and only the project file library deletes files in bulk. Get it right the first time in preference to re-uploading.
 
 → `mcp/docs/server/cms-upload-file` · `mcp/docs/api/files-and-uploads`
 

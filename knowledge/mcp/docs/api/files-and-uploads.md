@@ -175,13 +175,13 @@ If the field's attribute has a preview template assigned, the stored value comes
 
 → `mcp/docs/api/forms-and-form-data#fields-are-attributes`
 
-## There is no batch delete
+## Deleting many files at once
 
-Files are removed one at a time. Re-uploading a gallery therefore leaves the previous files in storage, consuming quota, and finding them afterwards means matching by name.
+The delete below removes one file per call; the project file library removes up to 100. Re-uploading a gallery leaves the previous files in storage, consuming quota, and finding them afterwards means matching by name.
 
 So on a large run, settle the preview template and the file naming before the first upload rather than re-uploading to fix them.
 
-→ `mcp/docs/api/bulk-content-migration#uploading-many-files`
+→ `mcp/docs/api/project-file-library#a-used-file-is-not-deleted-without-force` · `mcp/docs/api/bulk-content-migration#uploading-many-files`
 
 ## Binary values are stripped from responses
 
