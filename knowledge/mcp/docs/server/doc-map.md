@@ -133,6 +133,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/content-api-sign-in-and-cart` | Building the account or cart pages of a site |
 | `mcp/docs/api/social-sign-in` | Setting up Google, Apple, VK or another network to sign in with |
 | `mcp/docs/api/password-reset` | A visitor cannot sign in and needs a new password |
+| `mcp/docs/api/disabling-a-user` | Disabling or archiving a site user, or a disabled user's sign-in answering 401 or 400 |
 | `mcp/docs/api/admins-and-permissions` | An operation was refused for lack of a permission |
 | `mcp/docs/api/admin-page-scope` | Delegating one branch of the page tree, or a page write refused for an admin who holds the key |
 | `mcp/docs/api/admin-permission-catalog` | Building a permission map for a new admin, or finding which key a 403 names |
@@ -440,6 +441,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does creating a sign-in provider or signing up through it answer 400 | `mcp/docs/api/users-and-groups#what-a-sign-in-provider-create-or-update-refuses` |
 | How do I issue an application token | `mcp/docs/api/application-tokens#issuing-an-application-token` |
 | How do I delete a key from a visitor state object | `mcp/docs/api/content-api-sign-in-and-cart#removing-a-key-from-the-visitor-state-object` |
+| Does disabling a user sign them out | `mcp/docs/api/disabling-a-user#disabling-signs-the-user-out-everywhere` |
+| Why can a disabled user not get back in with a code | `mcp/docs/api/disabling-a-user#only-an-administrator-turns-the-account-back-on` |
 
 ## Answers about commerce and product blocks
 
