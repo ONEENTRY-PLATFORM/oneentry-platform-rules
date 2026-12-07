@@ -88,6 +88,7 @@ GET /api/admin/journal/export/actions?cursor=1842&limit=200
 - A session that simply expired never ends with a sign-out, so it appears in `sign-ins` only.
 - Store the new cursor only after the receiver confirms with a `2xx`. On a failure, ask for the same page again: delivery is at least once.
 - A malformed `cursor` or a `limit` out of range answers `400`.
+- Every export page that returns records is itself written to the action journal, under the reading admin, as `journalActionsExported`, `journalSignInsExported`, `journalSignOutsExported` or `journalContentApiErrorsExported`. An empty page is not, and neither is an actions page that holds only such export entries, so an idle exporter does not feed itself.
 
 Do not page the list endpoints by time for an export: the feeds are the supported path, and the traffic and error lists cannot be read forward.
 
