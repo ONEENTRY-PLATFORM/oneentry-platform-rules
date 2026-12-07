@@ -1,6 +1,6 @@
 # Journal retention, the append-only switch and journal export
 
-How long the instance keeps its three admin journals, the switch that makes them append-only for good, and how to copy the action journal into another system without losing or repeating a record.
+How long the instance keeps its three admin journals, the switch that makes them append-only for good, and how to copy every journal into another system without losing or repeating a record.
 
 Read this before changing the retention settings, when a journal clear answers `403` to an admin who holds `journal.delete`, or when someone asks for the journal to be shipped to an external log store.
 
@@ -67,18 +67,38 @@ So the day counts can still be edited, but cleanup stays off and the flag stays 
 
 ## Exporting the journal to another system
 
-The action journal can be copied out by paging `GET /api/admin/journal` forward in time with a cursor. Reading needs `journal.get`.
+Each journal has its own export feed. A feed returns records in the order they were written, starting after a cursor, so a receiver can copy everything without gaps or repeats.
+
+| Feed | Records | Permission |
+|---|---|---|
+| `GET /api/admin/journal/export/actions` | admin actions, same shape as `GET /api/admin/journal` | `journal.get` |
+| `GET /api/admin/journal/export/sign-ins` | admin sign-ins, same shape as the traffic journal | `journal.get` |
+| `GET /api/admin/journal/export/sign-outs` | sessions that ended (sign-out, revoked, replaced by a new sign-in), in the order they ended | `journal.get` |
+| `GET /api/admin/journal/export/content-api-errors` | public API errors, the full record as `GET /api/admin/journal/content-api-errors/{id}` returns it | `journal.viewContentApiErrors` |
 
 ```text
-GET /api/admin/journal?from=2026-11-03T10:15:00.000Z&sortByCondition=createdAt&sortByDirection=ASC&limit=200
+GET /api/admin/journal/export/actions?cursor=1842&limit=200
+-> { "items": [ ... ], "nextCursor": "2042", "hasMore": true }
 ```
 
-- Keep the `createdAt` of the last record the receiver accepted as the cursor, and send it as `from`.
-- `from` is inclusive, so the first records of a page can be ones you already sent. Skip a record whose `createdAt` equals the cursor and whose `id` was already delivered.
-- `limit` goes up to 200. A page shorter than the limit means you have caught up. Wait, then ask again.
-- Move the cursor only after the receiver confirms with a `2xx`. A failed delivery leaves the cursor where it was, so the next run sends the same records again rather than skipping them.
+- Omit `cursor` to start from the first record. Otherwise send the `nextCursor` of the last page the receiver accepted. Treat it as an opaque string; its format differs between feeds.
+- `limit` is 1 to 500, default 100. `hasMore: true` means the next page is ready now; `false` means you have caught up.
+- An empty page returns the cursor you sent. Keep it and ask again later.
+- A record shows up about five seconds after it is written. Nothing is skipped; it arrives on a later page.
+- A session that simply expired never ends with a sign-out, so it appears in `sign-ins` only.
+- Store the new cursor only after the receiver confirms with a `2xx`. On a failure, ask for the same page again: delivery is at least once.
+- A malformed `cursor` or a `limit` out of range answers `400`.
+- Every export page that returns records is itself written to the action journal, under the reading admin, as `journalActionsExported`, `journalSignInsExported`, `journalSignOutsExported` or `journalContentApiErrorsExported`. An empty page is not, and neither is an actions page that holds only such export entries, so an idle exporter does not feed itself.
 
-The admin panel ships a workflow template named "Journal export" that runs this loop on a 60-second timer. Start from it instead of building the flow by hand.
+Do not page the list endpoints by time for an export: the feeds are the supported path, and the traffic and error lists cannot be read forward.
+
+## Using the Journal export workflow template
+
+The admin panel ships a workflow template named "Journal export". Every minute it reads the four feeds, posts each page as JSON (`{ "source", "journal", "records" }`) to the receiver URL set in its "send to SIEM" node, and moves a feed's cursor only on a `2xx`. A full page triggers the next read at once.
+
+The cursors are kept in the workflow context store named `persistent`, so a restart or redeploy of the instance continues where delivery stopped. To start a feed somewhere other than its first record, put the cursor in the payload of the "every minute" node, for example `{"actions": "1842"}`. To skip a journal, remove it from the "journals" node.
+
+The flow reads the journals with the permissions of the admin who saved it, so that admin needs `journal.get`, plus `journal.viewContentApiErrors` for the error feed.
 
 → `mcp/docs/api/workflows#run-a-flow-without-waiting-for-its-timer`
 
@@ -89,6 +109,6 @@ The admin panel ships a workflow template named "Journal export" that runs this 
 - **Granting more keys after a `403` on a clear.** On an append-only journal no key opens it.
 - **Expecting cleanup after a retention write on an append-only journal.** `autoCleanupEnabled` comes back `false`.
 - **Advancing the export cursor before the receiver answers.** A failed delivery then loses records.
-- **Dropping every record at the cursor time.** Only skip ids you have already delivered.
+- **Building or editing an export cursor by hand.** Send back only a `nextCursor` the feed returned.
 
 → `mcp/docs/api/journal#the-clear-is-gated-on-journal-delete` · `mcp/docs/api/settings#changing-any-setting`
