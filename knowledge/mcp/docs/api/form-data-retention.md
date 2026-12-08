@@ -21,7 +21,7 @@ Any other value, such as `0`, `3651`, `2.5` or the string `"30"`, answers `400` 
 
 ## Which permissions a retention term needs
 
-Changing the field needs `forms.update`, like any other form setting. A number also needs `forms.data.delete`, because a term deletes submissions. Without that key the update answers `403` and nothing is saved. Setting `null` needs only `forms.update`: forever deletes nothing.
+Changing the field needs `forms.update`, like any other form setting. A number also needs `forms.data.delete`, because a term deletes submissions. Without that key the update answers `403` and nothing is saved. Setting `null` needs only `forms.update`: forever deletes nothing. Restoring a form version that changes the term needs `forms.data.delete` too, and answers `403` without it.
 
 ## How many submissions a term will delete
 
@@ -45,7 +45,7 @@ The age counts from the submission time, and editing a submission resets it. A f
 
 ## How to tell that a cleanup removed submissions
 
-Each change of the term is a journal record with `journalingEvent` `formDataRetentionChanged`, action `UPDATE`, the admin who made it, and the old and new value. Each cleanup that deleted something from a form is a journal record with `journalingEvent` `formDataRetentionCleanup`, action `DELETE`, no admin, the term, and the number of submissions and files deleted. A run that found nothing to delete writes no record.
+Each change of the term, by an update or by a version restore, is a journal record with `journalingEvent` `formDataRetentionChanged`, action `UPDATE`, the admin who made it, and the old and new value. Each cleanup that deleted something from a form is a journal record with `journalingEvent` `formDataRetentionCleanup`, action `DELETE`, no admin, the term, and the number of submissions and files deleted. A run that found nothing to delete writes no record.
 
 ## Does a retention term travel with the form
 
