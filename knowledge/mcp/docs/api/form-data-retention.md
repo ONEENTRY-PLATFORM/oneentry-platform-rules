@@ -21,7 +21,7 @@ Any other value, such as `0`, `3651`, `2.5` or the string `"30"`, answers `400` 
 
 ## Which permissions a retention term needs
 
-Changing the field needs `forms.update`, like any other form setting. A number also needs `forms.data.delete`, because a term deletes submissions. Without that key the update answers `403` and nothing is saved. Setting `null` needs only `forms.update`: forever deletes nothing. Restoring a form version that changes the term needs `forms.data.delete` too, and answers `403` without it.
+Changing the field needs `forms.update`, like any other form setting. Setting a number, or changing it, also needs `forms.data.delete`, because a term deletes submissions. Without that key the update answers `403` and nothing is saved. Sending back the number the form already has is not a change and needs only `forms.update`. Setting `null` needs only `forms.update`: forever deletes nothing. Restoring a form version that changes the term needs `forms.data.delete` too, and answers `403` without it.
 
 ## How many submissions a term will delete
 
@@ -39,7 +39,7 @@ Once a day the instance checks every form that has a term, in every environment 
 
 - the submissions whose submission time is older than the term;
 - every reply and comment below them, whatever their own age;
-- the files attached to those submissions, unless another record of the instance still references the same file. The space they took is freed.
+- the files a visitor uploaded through the Content API and attached to those submissions as file values, unless another record of the instance still references the same file. The space they took is freed. A link merely written into a text field, and a file an admin uploaded, are never deleted.
 
 The age counts from the submission time, and editing a submission resets it. A form with no term is never touched. Submissions of an order form are never deleted by a term, and the preview answers `0` for such a form.
 
