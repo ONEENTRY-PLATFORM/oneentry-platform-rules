@@ -26,6 +26,27 @@ Check first with `GET /locales/check-existence/{code}`, and read its polarity th
 
 A locale created this way arrives **inactive** — `isActive` is `false`. Creating it does not make it usable for content; activation is the separate step below, and it is the one with consequences.
 
+## Two codes cannot differ only in case
+
+Codes are compared ignoring case, so `en_US`, `EN_US` and `en_us` are the same code to this API. One of them existing makes the other taken: the check answers `true` for any casing, and a create or an update that assigns another casing answers `400 This locale already exists`.
+
+Store and send the code exactly as you created it. The operations that take a code in the path — deleting a locale, switching one on or off — match the stored string as it is, so `DELETE /locales/EN_US` does not find a locale created as `en_US` and answers `404 Locale not found`.
+
+Whatever casing you use, the convention the rest of the platform follows is lowercase language, uppercase region: `en_US`, `pt_BR`. Codes you write into `localizeInfos`, `attributesSets` and `langCode` must match the stored string character for character.
+
+## Why the code you are editing reads as taken
+
+A locale's own code is a code that exists, so checking it from an edit form answers `true` and looks like a clash with itself. Pass the id of the locale being edited and it is left out of the check:
+
+```text
+GET /locales/check-existence/en_US?excludeId=146 → false
+GET /locales/check-existence/en_US               → true
+```
+
+`excludeId` is optional and takes one positive id; omitted, the check behaves as it always has. Another locale holding the code still answers `true` with it, in any casing, which is exactly the clash you want to catch.
+
+An update of a locale (`PUT /locales/{id}`) applies the same rule without being told: the locale keeps its own code, in any casing, and another locale's code answers `400 This locale already exists` and writes nothing. Sending a body with no `code` changes no code and cannot clash.
+
 ## Read the active codes first
 
 ```text
