@@ -161,12 +161,20 @@ An administrator's own preferences are fields on its account, not settings of th
 
 Writing `false` is therefore not a no-op: it turns the high-contrast presentation **off** for an account that was following an instance default of `true`. Write `highContrast` only when a human asked for that mode specifically.
 
-There is no self-service route for them. They are saved by the ordinary `AdminsController_update` on the administrator's own id, which means two things:
+`AdminsController_selfUpdate` — `PUT /admins/{id}/me` — saves them on the caller's **own** account and needs no permission beyond a valid admin session. The `id` in the path must be the account the token belongs to; any other id answers `403` and writes nothing. It accepts only the five preference fields above, so it cannot change an account's permissions, login, email, password or anything else: every other key in the body is ignored, which is why the whole stored account can be sent to it unchanged. A field you leave out keeps its stored value. The answer is the same account record `GET /admins/me` returns, so the result can be read straight from the response.
+
+```json
+{ "selectedUITheme": "DARK", "highContrast": true, "keepNotifications": true }
+```
+
+On this route `selectedLanguage` accepts `en_US` or `ru_RU` — the languages the admin panel is presented in — and `selectedContentLanguage` a locale code; anything else answers `400`.
+
+The ordinary `AdminsController_update` on the administrator's own id saves the same fields too, and it is the only way to set them on **another** administrator's account. It differs in two ways:
 
 - The body must be a whole admin body. `{"keepNotifications": true}` on its own answers `400 All fields must be filled!` — send `login` and `email` beside it. Keys you leave out are left alone, `permissions` included, so this is not a write that can cost an account its rights.
-- It needs `admins.update`, the same key as editing anybody else. An administrator without it cannot store its own preference at all and the panel keeps the choice in the browser instead, so the same account can look different on another device.
+- It needs `admins.update`, the same key as editing anybody else. An administrator without it has only the self-service route above.
 
-A value of the wrong type answers `400` naming the field. `highContrast` accepts `null` beside `true` and `false`, and sending `null` is how an account goes back to following the instance default; a key you leave out keeps whatever is stored. Read the account back through `GET /admins/me` to confirm the value landed.
+On either route a value of the wrong type answers `400` naming the field. `highContrast` accepts `null` beside `true` and `false`, and sending `null` is how an account goes back to following the instance default; a key you leave out keeps whatever is stored. Read the account back through `GET /admins/me` to confirm the value landed.
 
 → `mcp/docs/api/settings#general-settings`
 
