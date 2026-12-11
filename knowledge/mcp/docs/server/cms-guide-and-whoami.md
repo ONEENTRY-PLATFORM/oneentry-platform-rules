@@ -74,9 +74,12 @@ Returns the resolved state as JSON:
 `admin` is `null` and a `hint` explains which of the two cases it is:
 
 ```text
-Credentials are configured but authentication failed — check ONEENTRY_CMS_LOGIN /
-ONEENTRY_CMS_PASSWORD and that the instance is reachable.
+Credentials are configured but authentication failed — read "authError" for what the
+sign-in answered, then check ONEENTRY_CMS_LOGIN / ONEENTRY_CMS_PASSWORD and that the
+instance is reachable.
 ```
+
+In the first case an `authError` field carries the sign-in's own answer, and it is what to act on: a wrong password and a second factor nobody could answer produce the same hint but different `authError` text.
 
 ```text
 No credentials configured. Set ONEENTRY_CMS_LOGIN + ONEENTRY_CMS_PASSWORD
