@@ -25,7 +25,7 @@ One JSON object per line, appended. Every non-`GET` call produces a line, whethe
 | `method` | The HTTP method, uppercase |
 | `path` | The operation path, without the API prefix |
 | `argsHash` | A hash of the arguments — first 16 hex characters |
-| `outcome` | `denied`, `needs-confirm` or `sent` |
+| `outcome` | `denied`, `needs-confirm`, `declined` or `sent` |
 | `status` | The HTTP status, present only for `sent` |
 
 ## Reads are not recorded
@@ -54,6 +54,8 @@ grep '"method":"DELETE"' audit.jsonl | grep '"outcome":"sent"'
 ```
 
 A `needs-confirm` line followed by a `sent` line with the **same** `argsHash` is the signature of a properly confirmed destructive change. A `needs-confirm` with no matching `sent` is an approval that was requested and never used — usually a human saying no, which is the system working.
+
+`declined` is the same answer said out loud: the server asked the human directly and was told no, or got no answer in time. Nothing was sent, and the line stands alone.
 
 ## Operational notes
 

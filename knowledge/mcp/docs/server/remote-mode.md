@@ -56,7 +56,11 @@ Per session, never shared:
 
 - the admin identity and its permission list;
 - the access and refresh tokens;
-- **confirm tokens** — one issued to a session cannot be used by another, so no agent can spend another agent's approval.
+- **confirmations** — a confirm token issued to a session cannot be used by another, so no agent can spend another agent's approval, and a prompt goes to the client of the session that triggered it.
+
+A confirm token is only issued in local mode. Here a gated operation is confirmed by the human through the connected client, and a client that cannot show a prompt is refused every gated operation rather than handed a token the agent could spend itself.
+
+→ `mcp/docs/server/confirm-and-dry-run#which-channel-the-confirmation-comes-through`
 
 Shared across the process: the operation catalog and the documentation index. Both are read-only and identical for every session, so there is nothing to leak in either.
 

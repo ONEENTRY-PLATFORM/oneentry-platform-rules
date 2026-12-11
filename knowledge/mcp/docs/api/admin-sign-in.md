@@ -118,8 +118,8 @@ Before turning it on, or before an instance whose setting was never written star
 
 ## What this means for unattended sign-in
 
-Anything that signs in with a login and a password and has no inbox cannot finish a two-step sign-in. This server is in that category: configured with `ONEENTRY_CMS_LOGIN` and `ONEENTRY_CMS_PASSWORD` against an instance that requires a second factor, it gets a challenge where it expects tokens and starts unauthenticated.
+Anything that signs in with a login and a password and cannot reach a human is stuck at the challenge. This server can reach one: with `ONEENTRY_CMS_LOGIN` and `ONEENTRY_CMS_PASSWORD` it asks the human at the connected MCP client for the code, finishes `POST /api/admin/auth/login/mfa` itself and renews the tokens from there.
 
-Give it `ONEENTRY_CMS_TOKEN` instead — a token obtained by completing the two steps by hand. The failure and the fix are spelled out in `mcp/docs/server/authentication#two-ways-to-authenticate`.
+Where no prompt can be shown — a client without that capability, or nobody at it — it needs `ONEENTRY_CMS_TOKEN` instead, a token obtained by completing the two steps by hand. Both paths: `mcp/docs/server/authentication#signing-in-when-the-instance-asks-for-a-code`.
 
 → `mcp/docs/server/configuration#environment-variables` · `mcp/docs/api/password-reset` · `mcp/docs/api/admins-and-permissions#personal-settings-live-on-the-admin-account`

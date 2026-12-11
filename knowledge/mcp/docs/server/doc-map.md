@@ -31,7 +31,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | docId | Read it when |
 |---|---|
 | `mcp/docs/server/allow-levels` | A call was refused before anything was sent |
-| `mcp/docs/server/confirm-and-dry-run` | Previewing a mutation, or handling a confirm token |
+| `mcp/docs/server/confirm-and-dry-run` | Previewing a mutation, or confirming a gated one |
 | `mcp/docs/server/audit-log` | You need to know what is recorded, or to read the log |
 | `mcp/docs/api/version-history` | Taking a snapshot of a record, or rolling one back to an earlier version |
 
@@ -196,7 +196,12 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I reset a forgotten admin password | `mcp/docs/api/admin-sign-in#resetting-a-forgotten-admin-password` |
 | Why is a new admin password refused | `mcp/docs/api/admin-password-requirements#why-creating-an-admin-refuses-the-password` |
 | Why does sign-in with the right password answer 403 | `mcp/docs/api/admin-password-requirements#sign-in-answers-403-while-single-sign-on-is-on` |
-| Why is the server unauthenticated with the right login and password | `mcp/docs/server/authentication#an-instance-with-a-second-factor-needs-the-token` |
+| Why is the server unauthenticated with the right login and password | `mcp/docs/server/authentication#when-there-is-nobody-to-ask-for-the-code` |
+| Why is the server asking me for a sign-in code | `mcp/docs/server/authentication#signing-in-when-the-instance-asks-for-a-code` |
+| Why did my gated call get no confirm token | `mcp/docs/server/confirm-and-dry-run#which-channel-the-confirmation-comes-through` |
+| Why was my gated call refused as not confirmed | `mcp/docs/server/confirm-and-dry-run#when-the-server-asks-the-human-directly` |
+| Why can this client not confirm a gated operation | `mcp/docs/server/confirm-and-dry-run#which-channel-the-confirmation-comes-through` |
+| Can the server sign in on its own when the second factor is on | `mcp/docs/server/authentication#signing-in-when-the-instance-asks-for-a-code` |
 | Why does a read say permissions are temporarily unavailable | `mcp/docs/api/content-api-reads#what-a-503-on-a-public-read-is-telling-you` |
 | Why does a call with a valid token answer 503 instead of 401 | `mcp/docs/api/content-api-reads#what-a-503-on-a-public-read-is-telling-you` |
 | Why can I not list the submissions of a form | `mcp/docs/api/form-submissions#both-read-routes-need-the-forms-data-read-permission` |
@@ -234,6 +239,11 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Does rolling back an order storage bring back its payment accounts | `mcp/docs/api/version-history#rolling-back-an-order-storage` |
 | Can an export permission be granted | `mcp/docs/api/admins-and-permissions#exporting-data-has-its-own-permissions` |
 | Why is creating or deleting a data environment refused with 403 | `mcp/docs/api/admins-and-permissions#managing-data-environments-has-its-own-permission` |
+
+## Answers about instance configuration
+
+| Question | Go to |
+|---|---|
 | Why does naming an environment answer 400 before my token is checked | `mcp/docs/api/environments#what-a-wrong-environment-name-answers` |
 | Which data environment do my calls reach | `mcp/docs/api/environments#which-data-set-your-own-calls-reach` |
 | How do I start this server in a data environment | `mcp/docs/server/configuration#pointing-the-server-at-a-data-environment` |

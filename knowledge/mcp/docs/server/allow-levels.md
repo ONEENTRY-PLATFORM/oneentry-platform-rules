@@ -19,8 +19,8 @@ Set with `--allow` or `ONEENTRY_MCP_ALLOW`. A server with no configuration at al
 ## What each level permits
 
 - **`read`** — discovery and inspection only. Every mutation is refused locally. This is the right level for analysis, audits, and any session where the agent is figuring out what exists.
-- **`write`** — creation and update. Deletes are still refused, and the permanently gated paths still need a confirm token. This is the normal working level for content work.
-- **`destructive`** — everything, with deletes gated behind a confirm token that a dry run issues. Use it for a specific task, not as a default.
+- **`write`** — creation and update. Deletes are still refused, and the permanently gated paths still need a confirmation. This is the normal working level for content work.
+- **`destructive`** — everything, with deletes gated behind a confirmation. Use it for a specific task, not as a default.
 
 ## Risk is derived from the HTTP method
 
@@ -56,7 +56,7 @@ DELETE /menus/{id} is a "destructive" operation, but this server runs with
 
 ## Paths that are always confirm gated
 
-Regardless of the allow level, **mutations** under these paths always require a confirm token:
+Regardless of the allow level, **mutations** under these paths always require a confirmation — the human's answer to a prompt the server shows, or a confirm token where it cannot show one:
 
 `immutable-settings` · `admins` · `modules` · `settings-general` · `system/captcha-keys` · `auth` · `users-auth-providers` · `user-permissions` · `user-groups/{groupId}/permissions` · `payments/accounts` · `ai-gateway/routers` · `events/settings` · `environments` · `entity-versions/…/restore` · `workflows` · `index-attributes/reindex-all` · `index-attributes/stop` · `locales/{code}/set-active` · `system/update-attribute-values` · `system/update-multiple-attribute-values` · `system/positions/maintenance`
 
@@ -86,7 +86,7 @@ Three details matter:
 ## Choosing a level when you run the server
 
 - Give an agent the lowest level the task needs, and raise it for the task rather than for the session.
-- `destructive` plus an unattended agent is the combination to avoid — the confirm gate assumes a human is present to look at the target.
+- `destructive` plus an unattended agent is the combination to avoid — the confirm gate assumes a human is present to look at the target, and in remote mode a client that cannot ask one is refused every gated operation.
 - In remote mode an audit log is mandatory, so every mutation is recorded regardless of level.
 
 → `mcp/docs/server/audit-log`

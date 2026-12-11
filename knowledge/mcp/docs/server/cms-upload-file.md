@@ -10,7 +10,7 @@ Read this before any task that involves images, and before the first upload of a
 
 `cms_api_call` serialises every request body as JSON, and the upload endpoint wants `multipart/form-data`. Rather than sending agents outside the server — where the allow level, the confirm gate, the local permission check and the audit line do not exist — uploading has two tools that keep all of it.
 
-An upload is a **write**: it is refused at `--allow=read` before anything is read from disk or fetched from the network, it is audited, and `dryRun` works on it exactly as on `cms_api_call`.
+An upload is a **write**: it is refused at `--allow=read` before anything is read from disk or fetched from the network, it is audited, and `dryRun` works on it exactly as on `cms_api_call`. A gated upload is confirmed the same way too — the server prompts the human where it can, and nothing is read from the file until it is confirmed.
 
 ## Uploading a file from this machine
 
