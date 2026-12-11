@@ -9,7 +9,7 @@ Read this before your first write. Every rule here has broken a real payload, an
 1. `cms_guide` once, at the start.
 2. `cms_docs_search` for the entity you are about to touch — **before** the payload, not after a 400.
 3. `cms_api_search` for the operation, then `cms_api_describe` for its shape.
-4. `cms_api_call` with `dryRun: true` for anything that mutates, then again with the confirm token. Files go through `cms_upload_file` or `cms_import_file_from_url`.
+4. `cms_api_call` with `dryRun: true` for anything that mutates, then confirm as it asks. Files go through `cms_upload_file` or `cms_import_file_from_url`.
 
 Never invent a path, an operation id or a body key. `cms_api_search` is the only authority on what exists.
 

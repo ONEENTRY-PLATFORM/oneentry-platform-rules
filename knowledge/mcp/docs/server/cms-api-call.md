@@ -15,7 +15,7 @@ Never construct an operation id by hand. Ids come from `cms_api_search`, and sha
 | `query` | object | Query parameters, e.g. `{ "limit": 30, "offset": 0 }` |
 | `body` | any | Request body; copy the shape from `cms_api_describe` |
 | `dryRun` | boolean | Do not send: return the resolved request, the policy decision and the current target |
-| `confirm` | string | Confirm token from a dry run of this exact call |
+| `confirm` | string | Confirm token from a dry run of this exact call, where the server hands one out |
 
 Pass the body as a real object. A JSON string that parses to an object is unwrapped for you, but relying on that is a habit that breaks the moment a body is legitimately a string.
 
@@ -51,11 +51,13 @@ You get the resolved request, the policy decision, and the current state of the 
 
 → `mcp/docs/server/confirm-and-dry-run#reading-the-dry-run-target`
 
-## Confirm tokens
+## Confirmations
 
-Deletes and the permanently gated paths answer with `needsConfirm`, a `target`, and a 24-character token valid for five minutes and bound to the exact arguments. Show the target to the human, get their agreement, then repeat the identical call with `confirm` added.
+Deletes and the permanently gated paths need one. Which form it takes is the server's decision, from what the connected client can do: where the client can show a prompt, sending the call makes the server ask the human itself and no token exists; otherwise the call answers `needsConfirm` with a `target` and a 24-character token, valid five minutes and bound to the exact arguments, and you repeat the identical call with `confirm` added. In remote mode with no way to prompt, a gated operation is refused outright.
 
-A gated operation returns the confirmation payload **even when you asked for a dry run** — that branch takes precedence.
+Either way, tell the human what will change and get their agreement first. On the token channel a gated operation returns the confirmation payload **even when you asked for a dry run** — that branch takes precedence.
+
+→ `mcp/docs/server/confirm-and-dry-run#which-channel-the-confirmation-comes-through`
 
 ## Refusals and what each one means
 
@@ -67,6 +69,7 @@ Every refusal below happens locally. Nothing was sent, and nothing changed.
 | `… is a "destructive" operation, but this server runs with --allow=…` | The allow level forbids it | Ask the operator; do not look for another route |
 | `Admin #… lacks the "…" permission required by …` | The admin does not hold the permission | Ask for the grant; retrying cannot work |
 | `Confirm token is expired, already used, or does not match…` | The token no longer applies | Dry run again for a fresh one |
+| `Not confirmed: …. No request was sent.` | The human was asked and did not approve it | Stop; do not retry unless they ask for it again |
 | `Missing path parameter "id" for … Pass it as path.id.` | A path parameter was not supplied | Add it under `path` |
 
 An error from the instance itself looks different — it carries a `status` and usually a `hint`:
