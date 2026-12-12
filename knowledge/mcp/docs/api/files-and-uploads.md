@@ -122,11 +122,11 @@ Like every attribute value, it lives two levels deep, under a locale key and the
 
 ## A file belongs to the record it was uploaded under
 
-The `type`, `entity` and `id` an upload takes decide where the file is kept, and `id` is what ties it to a record. Deleting that record removes the files uploaded under it, whatever else points at them.
+The `type`, `entity` and `id` an upload takes decide where the file is kept, and `id` ties it to a record. Deleting that record removes the files uploaded under it, except one another record still refers to, which stays at its address.
 
-So do not serve one stored file to two records by copying the attribute value from one into the other. The second record keeps a download link that answers `404` from the moment the first is deleted, while reading it still shows the value filled and the panel still shows the file. Upload the file a second time and reference the new record instead.
+A file uploaded under a different record is left alone when a record referencing it is deleted, even once nothing references it; only a delete removes it.
 
-A file uploaded under a different record — a page, say — is left alone when a product that references it is deleted. It is left alone when nothing references it any more, too: only the delete-file call removes it.
+→ `mcp/docs/api/project-file-library#one-file-used-by-several-records`
 
 ## The public read answers a file value as a list
 
@@ -198,6 +198,8 @@ If you genuinely need the bytes, fetch them from the download link outside this 
 ## Delete a file
 
 Deleting removes the stored file, not the references to it. Attributes pointing at it are left with a reference that resolves to nothing, and the entity renders with a missing image rather than an error.
+
+It answers `200` but keeps the file while another record refers to it, or when it was uploaded into the project file library. On the admin route a file a record version still needs leaves its address but is kept as a version (`mcp/docs/api/file-versions#rolling-back-a-record-brings-back-its-files`).
 
 Find the references first. If you cannot establish what uses a file, say so before confirming the delete.
 

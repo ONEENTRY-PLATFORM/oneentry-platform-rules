@@ -27,7 +27,7 @@ A name applies to a single file. Sending it with more than one file part is answ
 
 The name must be free in the same folder, which is the folder `type`, `entity` and `id` describe. The check includes the extension, so `report.pdf` and `report.docx` can sit side by side.
 
-When a file with the same name and extension is already there, the upload is answered `409` and **the existing file is not changed**. Nothing is stored, and the storage quota is not charged. Choose another name, or delete the old file first if replacing it is what you meant. There is no overwrite switch.
+When a file with the same name and extension is already there, the upload is answered `409` and **the existing file is not changed**. Nothing is stored, and the storage quota is not charged. Choose another name. To change the content of the existing file, replace it under its own address (`mcp/docs/api/file-versions#how-do-i-change-a-file-without-changing-its-address`). There is no overwrite switch on the upload.
 
 Two uploads that race for one free name end with one `201` and one `409`; the stored file is the winner's.
 

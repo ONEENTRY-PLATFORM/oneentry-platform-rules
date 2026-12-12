@@ -1,6 +1,6 @@
 # Project file library
 
-The project file library lists every file stored in the project in one place, whichever record it was uploaded under. It also takes uploads of its own, tells you where a file is used, deletes many files at once while keeping the ones still in use, and syncs itself with what is actually stored.
+The project file library lists every file stored in the project in one place, whichever record it was uploaded under. It also takes uploads of its own, groups files into folders, tells you where a file is used, deletes many files at once while keeping the ones still in use, and syncs itself with what is actually stored.
 
 Read it before deleting files you did not upload yourself, and when a file you know exists is missing from the list.
 
@@ -10,9 +10,9 @@ Read it before deleting files you did not upload yourself, and when a file you k
 
 | Key | Opens |
 |---|---|
-| `files.read` | the list, one file with its usages, starting and reading a sync |
-| `files.create` | uploading into the library |
-| `files.delete` | deleting from the library |
+| `files.read` | the list, the folders, one file with its usages, starting and reading a sync |
+| `files.create` | uploading into the library, creating and renaming folders, moving files |
+| `files.delete` | deleting files or an empty folder from the library |
 
 `files.read` is not sensitive. Without the key the answer is `403` with `code: PERMISSION_DENIED` and the key in `permission`.
 
@@ -26,9 +26,9 @@ A missing file in the list is therefore often a missing section, not a missing f
 
 ## Listing and filtering files
 
-`AdminFileLibraryController_list` — `GET /files/library` — answers `{"items": [...], "total": 214}`. Each item carries `id`, `key`, `name`, `mimeType`, `kind`, `size`, `sourceType`, `downloadLink`, `uploadedBy`, `uploadedByLogin`, `createdDate`, `isUsed` and `usageCheckedAt`.
+`AdminFileLibraryController_list` — `GET /files/library` — answers `{"items": [...], "total": 214}`. Each item carries `id`, `key`, `name`, `mimeType`, `kind`, `size`, `sourceType`, `downloadLink`, `uploadedBy`, `uploadedByLogin`, `createdDate`, `isUsed`, `usageCheckedAt` and `folderId`.
 
-Narrow it with `q` (part of the name or key), `kind` (`image`, `video`, `audio`, `document`, `archive`, `other`), `sourceType`, `dateFrom` and `dateTo`, `sizeFrom` and `sizeTo` in bytes, and `unused=true`. Order it with `sortBy` (`createdDate`, `name`, `size`, `mimeType`) and `order`.
+Narrow it with `q` (part of the name or key), `kind` (`image`, `video`, `audio`, `document`, `archive`, `other`), `sourceType`, `dateFrom` and `dateTo`, `sizeFrom` and `sizeTo` in bytes, `unused=true`, and `folderId`. Order it with `sortBy` (`createdDate`, `name`, `size`, `mimeType`) and `order`.
 
 Page with `offset` and `limit`. `limit` above `100` answers `400`; page instead.
 
@@ -60,7 +60,32 @@ An id that does not exist, or that the account may not see, answers `404` for th
 
 More than 20 files, or none, answers `400` and stores nothing. Upload larger sets in batches of 20.
 
-These files belong to no record, so they are listed with `sourceType: library`.
+These files belong to no record, so they are listed with `sourceType: library`. Add `folderId` to put them straight into a folder; a folder that does not exist answers `404` and nothing is stored.
+
+## One file used by several records
+
+A file picked from the library into an attribute or a text is referenced, not copied: every record holds the same address. Clearing the attribute or deleting one of those records removes only that record's reference. The stored file stays, and its address keeps answering `200`, while another record still refers to it.
+
+A file uploaded into the library is never removed by clearing a field or deleting a record, even when nothing refers to it any more. It leaves storage only through the library delete above, with `"force": true` while it is in use, and its space returns to the storage allowance then, not when a field is cleared.
+
+## Grouping files into folders
+
+Folders only group files in the library. Moving a file or renaming a folder never changes a file's `key`, its `downloadLink` or any value that refers to it.
+
+| Operation | Call | Answers |
+|---|---|---|
+| `AdminFileLibraryController_folders` | `GET /files/library/folders` | `200`, a flat list of `id`, `name`, `parentId`, `createdDate`; build the tree from `parentId` |
+| `AdminFileLibraryController_createFolder` | `POST /files/library/folders` `{"name", "parentId"}` | `201` with the folder; `parentId` left out makes a top-level one |
+| `AdminFileLibraryController_renameFolder` | `PUT /files/library/folders/{id}` `{"name"}` | `200` with the folder |
+| `AdminFileLibraryController_deleteFolder` | `DELETE /files/library/folders/{id}` | `200` `true` |
+| `AdminFileLibraryController_move` | `POST /files/library/move` `{"ids", "folderId"}` | `200` `{"moved": [ids]}` |
+
+- A name is trimmed and must then be 1 to 100 characters with no `/`, `\` or control characters, or the answer is `400`. Two folders under one parent cannot share a name, letter case ignored: `409`.
+- Only an empty folder is deleted. One that still holds files, including files the account may not see, or other folders answers `409` and nothing is removed. Move the files out first; files are never deleted with a folder.
+- A move takes 1 to 100 ids. `"folderId": null` takes the files out of every folder. An unknown or hidden file, or an unknown folder, answers `404` and nothing moves.
+- `folderId` on the list returns the files directly in that folder, not in its subfolders. Without it the list holds every file, foldered or not.
+- A folder cannot be moved under another one; create the new folder and move the files.
+- Folders belong to the data environment the request is made in. A folder or file id from another environment answers `404`.
 
 ## Syncing the list with storage
 
@@ -76,6 +101,7 @@ A sync never changes a file's `key` or `downloadLink`. Links on sites and values
 - **Trusting `unused=true` for a fresh upload.** It reflects the last sync; read the file by id.
 - **Reading a `404` on a private file as a deleted file.** The account lacks that section.
 - **Sending more than 100 ids or 20 uploads.** Both are `400`; split the work.
-- **Expecting a sync to move or rename files.** Addresses stay as they are.
+- **Expecting a sync or a folder move to change an address.** Addresses stay as they are.
+- **Clearing a field to free the space of a library file.** Delete it in the library.
 
 → `mcp/docs/api/files-and-uploads#delete-a-file` · `mcp/docs/api/admins-and-permissions#permissions-are-dotted-keys`
