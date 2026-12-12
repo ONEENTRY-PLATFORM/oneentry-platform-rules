@@ -26,6 +26,7 @@ Several keys in the `user` section change what every administrator gets rather t
 - `user.adminPasswordPolicy` sets what a new administrator password must contain (length and kinds of character). Unset means 12 characters with an uppercase letter, a lowercase letter, a digit and a symbol: see `mcp/docs/api/admin-password-requirements#changing-the-requirements`.
 - `user.journalRetention` decides how long the admin journals are kept and carries `immutable`, a one-way switch that makes them append-only. Never set `immutable` without the operator's explicit yes: see `mcp/docs/api/journal-retention-and-export#making-the-journal-append-only`.
 - `user.aiCallLimit` and `user.aiJobRetention` cap AI calls per window and set how long AI job texts are kept; lowering the retention clears older texts for good. Confirm with the operator first: see `mcp/docs/api/ai-gateway#project-settings-for-ai-calls-and-job-texts`.
+- `user.maxPinnedVersions` (whole number from 1, at most the plan bound `system.common.maxPinnedVersionNumber`; `null` clears it) caps how many versions one record may pin: see `mcp/docs/api/pinned-versions#how-the-number-of-pins-per-record-is-set`.
 - `user.dateFormat` and the rest of the section behave like any other setting: send only the keys you are changing, and the keys you leave out keep their stored values.
 
 `user.ipCheck.apiKey`, the key of the visitor IP check service, reads back as `********` once it is set. Sending `********` back keeps the stored key; only a new value replaces it.
