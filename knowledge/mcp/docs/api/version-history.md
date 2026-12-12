@@ -15,7 +15,7 @@ Read it before taking a snapshot or rolling a record back, and when one of these
 | `AdminEntityVersionsController_getVersion` | `GET /entity-versions/{entityName}/{entityId}/{version}` | one snapshot; `404` when that version does not exist |
 | `AdminEntityVersionsController_restoreVersion` | `POST /entity-versions/{entityName}/{entityId}/{version}/restore` | overwrites the record with the snapshot |
 
-Only the most recent snapshots are kept per record; older ones drop off as new ones are taken. A rollback overwrites the record in place and is not itself undoable, so take a fresh snapshot first when the current state may be wanted later.
+Only the most recent snapshots are kept per record; older ones drop off as new ones are taken, unless they are pinned (`mcp/docs/api/pinned-versions#what-pinning-changes-about-trimming-old-versions`). A rollback overwrites the record in place and is not itself undoable, so take a fresh snapshot first when the current state may be wanted later.
 
 ## Which records have a version history
 

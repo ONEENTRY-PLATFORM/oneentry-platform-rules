@@ -34,6 +34,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/server/confirm-and-dry-run` | Previewing a mutation, or confirming a gated one |
 | `mcp/docs/server/audit-log` | You need to know what is recorded, or to read the log |
 | `mcp/docs/api/version-history` | Taking a snapshot of a record, or rolling one back to an earlier version |
+| `mcp/docs/api/pinned-versions` | Keeping a version of a record from being trimmed, or checking how many more it may pin |
 
 ## The tools
 
@@ -239,6 +240,9 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does a version history call answer 400 | `mcp/docs/api/version-history#which-records-have-a-version-history` |
 | Why does rolling back a status answer 400 or keep its default flag | `mcp/docs/api/version-history#rolling-back-a-product-or-order-status` |
 | Does rolling back an order storage bring back its payment accounts | `mcp/docs/api/version-history#rolling-back-an-order-storage` |
+| Why does pinning a version answer 400 | `mcp/docs/api/pinned-versions#refused-with-400-because-the-pin-limit-is-reached` |
+| How many versions of a record can be pinned | `mcp/docs/api/pinned-versions#how-the-number-of-pins-per-record-is-set` |
+| Why did an unpinned version disappear from the history | `mcp/docs/api/pinned-versions#what-pinning-changes-about-trimming-old-versions` |
 | Can an export permission be granted | `mcp/docs/api/admins-and-permissions#exporting-data-has-its-own-permissions` |
 | Why is creating or deleting a data environment refused with 403 | `mcp/docs/api/admins-and-permissions#managing-data-environments-has-its-own-permission` |
 
