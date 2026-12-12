@@ -158,6 +158,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/journal` | Finding who changed something, or clearing the instance's own record of it |
 | `mcp/docs/api/journal-retention-and-export` | How long the journals are kept, making them append-only, or copying the journal into another system |
 | `mcp/docs/api/project-data-export` | Downloading, backing up or handing over all data of a project as one archive |
+| `mcp/docs/api/content-export-for-a-period` | Exporting chosen sections for a period as CSV, or sending such an export on a schedule |
 | `mcp/docs/api/content-api-journal` | Showing what the public API has been asked for, or chasing an error a site reports |
 | `mcp/docs/api/events` | Sending a mail or a push when something happens |
 | `mcp/docs/api/event-mailing-checks` | A recurring mailing on an event refused with 400, or what such a refusal leaves stored |
@@ -279,6 +280,10 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which key opens the application token listing | `mcp/docs/api/application-tokens#treat-the-token-listing-as-a-secret` |
 | Why does updating an admin answer 400 about unfilled fields | `mcp/docs/api/admins-and-permissions#an-admin-update-needs-login-and-email-beside-permissions` |
 | Which key is a record page or a section tab panel saved under | `mcp/docs/api/ui-component-configs#screen-keys-a-record-page-is-saved-under` |
+| Why does a content export answer 403 or 409 | `mcp/docs/api/content-export-for-a-period#why-a-content-export-answers-403-or-409-or-410` |
+| Why is a module missing from my content export | `mcp/docs/api/content-export-for-a-period#which-modules-a-content-export-can-include` |
+| Who can open the content export link from an e-mail | `mcp/docs/api/content-export-for-a-period#who-can-open-the-download-link-from-an-e-mail` |
+| Why does a scheduled export send the same records again | `mcp/docs/api/content-export-for-a-period#why-sincelastrun-sends-the-same-period-again` |
 
 ## Answers about content approval
 
