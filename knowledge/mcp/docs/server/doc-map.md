@@ -85,7 +85,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/content-approval` | A page, product, menu or block write answers 409 APPROVAL_LOCKED or 403 APPROVAL_NOT_AUTHOR, or a saved record is not on the site |
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
-| `mcp/docs/api/project-file-library` | Listing every file of the project, finding where a file is used, or deleting many files at once |
+| `mcp/docs/api/project-file-library` | Listing every file of the project, finding where a file is used, grouping files into folders, or deleting many files at once |
+| `mcp/docs/api/file-versions` | Changing a file's content without changing its address, bringing back an earlier version, or renaming a file |
 | `mcp/docs/api/upload-file-name` | Uploading a file under a chosen name, or an upload refused with 409 |
 | `mcp/docs/api/bulk-image-cleanup` | Removing images from many products, pages or blocks at once, or deleting files nothing refers to |
 | `mcp/docs/api/content-api-reads` | A public read refuses, lags, or serves nothing |
@@ -407,6 +408,12 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why do my uploaded images have no preview | `mcp/docs/api/files-and-uploads#no-preview-template-no-preview-and-no-error` |
 | Why was a file I asked to delete kept | `mcp/docs/api/project-file-library#a-used-file-is-not-deleted-without-force` |
 | Why is a file missing from the project file list | `mcp/docs/api/project-file-library#files-of-private-sections-need-that-section` |
+| Why did a file stay after I cleared the field | `mcp/docs/api/project-file-library#one-file-used-by-several-records` |
+| How do I put library files into folders | `mcp/docs/api/project-file-library#grouping-files-into-folders` |
+| Why is deleting a folder refused with 409 | `mcp/docs/api/project-file-library#grouping-files-into-folders` |
+| How do I replace a file without changing its link | `mcp/docs/api/file-versions#how-do-i-change-a-file-without-changing-its-address` |
+| How do I bring back an earlier version of a file | `mcp/docs/api/file-versions#bringing-back-an-earlier-version` |
+| How do I rename a file without breaking links | `mcp/docs/api/file-versions#renaming-a-file` |
 | How do I give an uploaded file a readable name | `mcp/docs/api/upload-file-name#how-do-i-upload-a-file-under-a-name-i-choose` |
 | Why is my upload refused with 409 | `mcp/docs/api/upload-file-name#what-happens-when-the-name-is-already-taken` |
 | How do I upload a file through this server | `mcp/docs/server/cms-upload-file` |
