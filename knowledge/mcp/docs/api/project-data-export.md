@@ -4,6 +4,8 @@ How an admin takes every piece of project data out of the instance in one archiv
 
 Read this when someone asks to download, back up or hand over all the data of a project, or when a project export answers `409`, `410` or `429`.
 
+To export only chosen sections for a period, or on a schedule, use the content export instead: `mcp/docs/api/content-export-for-a-period#how-to-run-a-content-export-from-start-to-download`.
+
 → `mcp/docs/api/admins-and-permissions#exporting-data-has-its-own-permissions` · `mcp/docs/api/admin-permission-catalog#which-permissions-count-as-sensitive`
 
 ## Which permission starts a project export
