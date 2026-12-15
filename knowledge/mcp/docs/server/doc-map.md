@@ -492,6 +492,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Where is the operation that transitions an order status | `mcp/docs/api/order-status-triggers#there-is-no-such-thing-as-a-transition` |
 | Why did change-status answer 200 without moving the payment status | `mcp/docs/api/order-statuses#the-payment-axis-is-managed-for-you` |
 | How do I add a status trigger of my own | `mcp/docs/api/order-status-triggers#a-storage-can-define-triggers-of-its-own` |
+| Why is a past booking still showing as upcoming | `mcp/docs/api/order-status-triggers#a-booking-whose-time-has-passed-can-cancel-its-order` |
+| How do I cancel orders whose reserved time has passed | `mcp/docs/api/order-status-triggers#a-booking-whose-time-has-passed-can-cancel-its-order` |
 | Why is my subscription status never equal to cancelled or expired | `mcp/docs/api/subscriptions#plans-and-enrolments` |
 | Why can I not delete a subscription plan | `mcp/docs/api/subscriptions#delete-a-plan` |
 | Why does subscribing answer 400 about a price or a language | `mcp/docs/api/subscriptions#the-subscribe-language-must-carry-the-plan-price` |

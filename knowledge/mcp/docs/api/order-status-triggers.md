@@ -11,11 +11,13 @@ Read it before you try to make an order change state, and before you go looking 
 Trigger names are a closed catalogue, and a key outside it is refused:
 
 ```text
-order.created            order.products_changed
+order.created            order.products_changed    order.reservation_expired
 payment.link_created     payment.waiting           payment.partially_paid
 payment.paid             payment.expired           payment.canceled
 refund.pending           refund.partial            refund.full
 ```
+
+`order.reservation_expired` is the only one of them nobody fires by hand — see the section on expired bookings below.
 
 The `order` and `fulfillment` maps may use any of them. The **`payment` map may not**: it takes only the payment and refund triggers other than `payment.link_created`, so `order.created` or `payment.link_created` in a payment map is refused rather than ignored.
 
@@ -33,6 +35,32 @@ The `identifier` **must** start with `custom.`; without the prefix the create an
 Firing a name that is neither in the catalogue nor registered on the storage answers `400 Unknown trigger: <name>`. Firing a catalogue name the map says nothing about answers `201 true` and moves no status — the call succeeding is not evidence the order changed.
 
 So "the status did not move" is worth checking against the map and this list before it is treated as a fault: a trigger with no entry was never going to move anything, and it reports success either way.
+
+## A booking whose time has passed can cancel its order
+
+An order whose form carries a field of time intervals — a reservation — stays in the status it was last given, however long ago the booked interval ended. A storage can be told to close such orders itself.
+
+Turn it on with `reservationExpiryEnabled` on the storage record, through the ordinary `PUT /orders-storage/{id}`. It is `false` on every storage until somebody sets it, deliberately: a field of time intervals is not proof of a booking, it can just as well be a convenient hour to call.
+
+With it on, an order is picked up once the **latest** interval end in its form data is in the past, as long as its order-axis status is marked neither `isCancelFinal` nor `isFinalSuccess`. Paid orders are picked up too. The status it moves to depends on the storage mode:
+
+| `statusMode` | Status written |
+|---|---|
+| `advanced` | whatever the `order` map pairs with `order.reservation_expired`. Pair nothing with it and nothing moves — the same silence a map entry always buys. |
+| `basic` | the first status of the storage's set marked `isCancelFinal`. Mark none and nothing moves. |
+
+Two consequences worth planning for:
+
+- **Editing the reservation re-arms it.** The moment is recomputed from the form data on every write of the order, so moving the booking forward takes the order back out of range, and removing the interval takes it out altogether.
+- **A long-overdue backlog moves without notifying anybody.** Switching the flag on for a storage that has been collecting past bookings for months moves them all, and the customer notifications that a status change normally sends are suppressed for anything more than a couple of hours overdue. Bookings that expire from then on notify as a manual change does. Nothing suppresses the money side: an order moving to a status marked `isCancelFinal` returns the loyalty points it spent, exactly as it would if an administrator had moved it.
+
+The booked interval itself is **not** given back. A cancelled, deleted or expired order leaves its interval taken, so the same slot cannot be offered again from the attribute that holds it.
+
+```text
+cms_api_search { "query": "reservation expiry" }
+```
+
+→ `mcp/docs/api/order-statuses#statuses-carry-meaning-flags` · `mcp/docs/api/order-statuses#basic-and-advanced-modes`
 
 ## Where the status maps live
 
