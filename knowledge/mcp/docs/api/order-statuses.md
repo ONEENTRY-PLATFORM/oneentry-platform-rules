@@ -87,7 +87,7 @@ When creating a status, set them deliberately — an unmarked terminal status le
 
 Under `basic` the storage keeps one status that stands for both the order and its payment: every status it will accept belongs to the `payment` axis, the `order` and `fulfillment` maps are not applied, and a storage trigger of its own has nothing to drive. Under `advanced` the three axes are configured and move independently.
 
-A payload built for one mode is rejected or, worse, partially accepted in the other — see the payment axis above for the case that answers `200` and writes a different field than you named. The same record carries `priceExpiration` — how long a price quoted on an order stays good, written as a duration such as `10m` rather than a number of seconds.
+A payload built for one mode is rejected or, worse, partially accepted in the other — see the payment axis above for the case that answers `200` and writes a different field than you named. The same record carries `priceExpiration` — how long a price quoted on an order stays good, written as a duration such as `10m` rather than a number of seconds — and `reservationExpiryEnabled`, which lets the storage close orders whose booked time interval has passed. The second is `false` until somebody sets it, and which status it writes depends on the mode: see `mcp/docs/api/order-status-triggers#a-booking-whose-time-has-passed-can-cancel-its-order`.
 
 ## Changing the status of an order
 
