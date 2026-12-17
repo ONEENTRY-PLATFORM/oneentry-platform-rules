@@ -97,6 +97,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | docId | Read it when |
 |---|---|
 | `mcp/docs/api/products` | Creating, updating or listing products |
+| `mcp/docs/api/product-price-types` | A product needs several prices (retail, wholesale), or a buyer sees or may order at another price than expected |
 | `mcp/docs/api/attribute-value-writes` | Changing one attribute value of a product, order, user or submission without sending the whole record |
 | `mcp/docs/api/product-statuses` | Setting whether a product is available |
 | `mcp/docs/api/product-relations` | Related, similar or recommended products |
@@ -404,6 +405,9 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why did a section stay in its group after a module update | `mcp/docs/api/module-groups#moving-a-section-to-another-group` |
 | How do I order products on a page and why did my reorder do nothing | `mcp/docs/api/pages#ordering-products-on-a-page` |
 | Why is my product price still the old number | `mcp/docs/api/products#prices-and-the-price-attribute` |
+| Why does a buyer see a different price than the admin | `mcp/docs/api/product-price-types#which-price-a-buyer-gets` |
+| Why is an order refused at a price the product has | `mcp/docs/api/product-price-types#ordering-at-a-price-the-buyer-is-not-bound-to` |
+| How do I sort products by a wholesale price | `mcp/docs/api/product-price-types#sorting-a-product-list-by-a-price-type` |
 
 ## Answers about files and previews
 
