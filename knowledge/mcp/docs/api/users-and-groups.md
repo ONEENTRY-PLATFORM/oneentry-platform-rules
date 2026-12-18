@@ -123,6 +123,21 @@ Legitimate, and worth doing deliberately. A new group starts with no permissions
 
 Before creating one, check whether an existing group already expresses the distinction you need. Groups multiply easily and are tedious to consolidate.
 
+## Give a group a template
+
+A group can carry a template, the same way a page or a product does, so a storefront can render something per group — a members area, a badge, a welcome block.
+
+Group templates have their own template type, `user_group`. Find its id with the general types listing and create the template with it like any other template. Then set it on the group:
+
+```text
+PUT /user-groups/{id}   { "templateId": 12 }
+```
+
+- Only a template of type `user_group` is accepted. A page, product or block template, an id that does not exist, `0` or a non-integer answers `400`.
+- `"templateId": null` removes the template; leaving the key out keeps the current one.
+- Admin reads of a group return `templateId`. Content API reads of a group return `templateIdentifier` — the template's identifier, or `null` when the group has none.
+- Deleting the template removes it from every group that used it; the groups themselves stay.
+
 ## Put a user into a group
 
 Membership is written on the user, not on the group. There is no add-member call on a group; use `AdminUsersController_update` — `PUT /api/admin/users/{id}` — with `groupIds`.
