@@ -93,7 +93,7 @@ A price is an ordinary numeric attribute that has been marked as the product's p
 
 Consequences worth knowing:
 
-- One attribute per set carries that role. Marking a second one is a schema change with visible effects.
+- A set may mark several attributes as prices — retail, wholesale — with one main price; what a buyer then sees and can order at is in `mcp/docs/api/product-price-types`.
 - The value is a number or `null`. `null` means "no price set", not zero — do not coerce it.
 - The product's own `price` is recomputed from that attribute, not set directly. A read straight after the write still shows the old number while the attribute already holds the new one — re-read after a pause, and never repeat the write.
 - A set with no attribute marked as the price gives its products none: `price` reads `null` for every one.
