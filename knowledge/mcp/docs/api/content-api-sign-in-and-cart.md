@@ -49,6 +49,30 @@ A registration therefore needs no more than the locale and the credentials. Omit
   "authData": [ { "marker": "email", "value": "visitor@your-instance.example" } ] }
 ```
 
+## Registering a visitor who has no password yet
+
+A shop that records a buyer after payment has a login and a contact address but no password. When the provider's form contains a password field, `sign-up` refuses such a body with `400 Login or password values are missed` — unless the body says so explicitly:
+
+```json
+{ "langCode": "en_US",
+  "withoutPassword": true,
+  "authData": [ { "marker": "email", "value": "buyer@your-instance.example" } ],
+  "notificationData": { "email": "buyer@your-instance.example" } }
+```
+
+The account is created with no usable password: until one is set, every password sign-in answers `401 Login or password incorrect`. The visitor gets in later in one of two ways, both on the same provider marker:
+
+- **Choosing a password.** The ordinary reset sequence — ask for a code, send it back with the new password — works on every provider. Fill `notificationData.email` at registration, or the code has nowhere to go.
+- **Signing in by code.** On a provider created with `isCheckCode` set, the code sign-in below works without any password, and it also activates the account that provider leaves inactive at registration.
+
+Three rules hold the flag:
+
+- It is a JSON boolean. `"true"` or `1` answers `400`; `false` or leaving it out keeps the password required.
+- It cannot travel with a password. A body carrying both answers `400 Password must not be sent when withoutPassword is true`, and no account is created — drop one or the other.
+- Any caller of the route may set it. It only takes the password away from the account being created; a visitor who registers with a password of their own choosing already has more.
+
+→ `mcp/docs/api/password-reset#two-calls-in-order`
+
 ## An email login is unique regardless of case
 
 Under an email sign-in provider one mailbox is one account however the address is spelled. `sign-up` answers `400` saying the login already exists when the address differs only in case from one already registered — `ANN@your-instance.example` after `ann@your-instance.example`. The same rule holds on the account page a visitor changes their own address from, and on the Admin API calls that register a user or edit their card. It is the ordinary taken refusal, so it fires on a login held by a removed user or by a user of a different provider just as readily. Under a phone provider the comparison is exact.
@@ -210,6 +234,7 @@ Run the cart half **twice** with the same guest id, in two separate requests. On
 - **Treating a `401` from the cart as a failed visitor.** Refresh the token and repeat the call.
 - **Looking for the cart under `users/cart`.** It is `users/me/cart`.
 - **Reusing the registration body for sign-in.** Two of its fields are rejected there.
+- **Sending a password together with `withoutPassword`.** It answers `400`; the flag means the account starts without one.
 - **Omitting `x-device-metadata` at sign-in.** It answers `400` naming the header.
 - **Requesting a fresh code on every click.** Inside the reissue window it answers `429`; the code already sent is the working one.
 - **Putting phone fields into `notificationData`.** Only `email` is accepted.

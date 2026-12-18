@@ -468,6 +468,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | How does a visitor sign out | `mcp/docs/api/content-api-sign-in-and-cart#where-the-session-routes-live` |
+| How do I register a visitor without a password | `mcp/docs/api/content-api-sign-in-and-cart#registering-a-visitor-who-has-no-password-yet` |
 | How does a visitor reset a forgotten password | `mcp/docs/api/password-reset#two-calls-in-order` |
 | Why is the password change asking for a code | `mcp/docs/api/password-reset#the-code-is-required-on-every-provider` |
 | How does a signed-in visitor change their password | `mcp/docs/api/password-reset#changing-the-password-from-the-account-page` |
