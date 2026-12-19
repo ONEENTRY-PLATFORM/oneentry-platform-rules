@@ -122,6 +122,8 @@ Two operations create coupons, and left alone they produce opposite behaviour:
 
 On a "15% off your first order" discount that difference is the whole meaning: one setting gives fifteen per cent to everyone forever, the other gives each subscriber their own code that burns on use. Read the coupon back and check `isReusable` against what you promised the human.
 
+A reusable code can still be capped per customer with `maxUsesPerUser`: `mcp/docs/api/coupon-uses-per-customer`.
+
 ## A discount with no limits is a discount for everyone
 
 An empty `conditions` with no coupons applies to every order of every customer, without end. The object is created, the amount is right, a read confirms it — and the meaning is the opposite of what was asked for.

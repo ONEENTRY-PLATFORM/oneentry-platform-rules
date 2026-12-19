@@ -120,6 +120,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/order-storage-attributes` | Attribute values of an order storage itself, and why a storage ignores the attributeSetId you sent |
 | `mcp/docs/api/payments` | Payment accounts, sessions or refunds |
 | `mcp/docs/api/discounts` | Discounts, coupons and how they combine |
+| `mcp/docs/api/coupon-uses-per-customer` | Capping how many times one customer may use a reusable coupon, or changing that cap later |
 | `mcp/docs/api/subscriber-discounts` | A discount only for newsletter subscribers, or which newsletters a user is subscribed to |
 | `mcp/docs/api/subscriptions` | Recurring plans and customer enrolments |
 
@@ -492,6 +493,9 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | Why is my coupon working for everybody | `mcp/docs/api/discounts#which-operation-created-a-coupon-decides-its-reuse` |
+| How do I allow one use of a coupon per customer | `mcp/docs/api/coupon-uses-per-customer#set-a-per-customer-limit-when-creating-a-coupon` |
+| How do I change the usage limit of an existing coupon | `mcp/docs/api/coupon-uses-per-customer#change-or-remove-the-limit-of-an-existing-coupon` |
+| Why does a coupon stop working for one customer | `mcp/docs/api/coupon-uses-per-customer#why-a-limited-coupon-is-refused` |
 | Why does a subscriber not get the newsletter discount | `mcp/docs/api/subscriber-discounts#what-counts-as-a-newsletter-subscription` |
 | Why does my similar-products block answer 400 | `mcp/docs/api/similar-product-blocks#manual-or-automatic-decides-what-a-request-returns` |
 | Why is my similar-products block empty or short | `mcp/docs/api/similar-product-blocks#why-a-block-comes-back-short` |
