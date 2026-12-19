@@ -117,6 +117,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/orders` | Reading or changing orders |
 | `mcp/docs/api/order-statuses` | Defining order statuses, and which axis one belongs to |
 | `mcp/docs/api/order-status-triggers` | Moving an order between states: triggers, status maps, and why there is no transition |
+| `mcp/docs/api/order-storage-attributes` | Attribute values of an order storage itself, and why a storage ignores the attributeSetId you sent |
 | `mcp/docs/api/payments` | Payment accounts, sessions or refunds |
 | `mcp/docs/api/discounts` | Discounts, coupons and how they combine |
 | `mcp/docs/api/subscriber-discounts` | A discount only for newsletter subscribers, or which newsletters a user is subscribed to |
@@ -337,6 +338,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is my public API error window being ignored | `mcp/docs/api/content-api-journal#this-listing-takes-a-flat-window-not-a-nested-one` |
 | Why did deleting a few collection rows empty the collection | `mcp/docs/api/collections#deleteall-overrides-the-ids-you-send-with-it` |
 | Why does a refund preview answer an amount of zero | `mcp/docs/api/orders#what-a-refund-body-ignores-without-saying-so` |
+| Why does an order storage ignore the attributeSetId I sent | `mcp/docs/api/order-storage-attributes#two-set-fields-on-a-storage-mean-different-things` |
+| Why does an order storage ignore the attributeSetId I sent | `mcp/docs/api/orders#give-a-storage-attribute-values-of-its-own` |
 | Why did my admin token stop working after another sign-in | `mcp/docs/api/journal#what-closes-a-session-record` |
 
 ## Answers about search and filters
