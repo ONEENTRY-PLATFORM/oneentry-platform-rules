@@ -85,6 +85,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/menu-write-checks` | A menu write answers 400, 404 or 409, or you are choosing a menu identifier |
 | `mcp/docs/api/content-approval` | A page, product, menu or block write answers 409 APPROVAL_LOCKED or 403 APPROVAL_NOT_AUTHOR, or a saved record is not on the site |
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
+| `mcp/docs/api/webp-previews` | Making a preview template write WebP previews, or a preview address that ends in `.webp` |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
 | `mcp/docs/api/project-file-library` | Listing every file of the project, finding where a file is used, grouping files into folders, or deleting many files at once |
 | `mcp/docs/api/file-versions` | Changing a file's content without changing its address, bringing back an earlier version, or renaming a file |
@@ -432,6 +433,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is an image I wrote as one object read back as a list | `mcp/docs/api/files-and-uploads#the-public-read-answers-a-file-value-as-a-list` |
 | Why is a document I attached not searchable | `mcp/docs/api/file-content-search#why-a-document-you-attached-is-not-found` |
 | Why do old images still show the old thumbnail size | `mcp/docs/api/templates-and-previews#changing-a-preview-template-does-not-re-crop-old-images` |
+| How do I get image previews in WebP | `mcp/docs/api/webp-previews#turn-on-webp-previews-for-a-template` |
+| Why does a preview address end in png.webp | `mcp/docs/api/webp-previews#what-a-webp-preview-address-looks-like` |
 | I regenerated previews and one image is unchanged | `mcp/docs/api/templates-and-previews#one-unchanged-preview-does-not-mean-it-failed` |
 | How do I remove images from a whole section at once | `mcp/docs/api/bulk-image-cleanup#preview-first-then-start-with-the-same-body` |
 | Why did a bulk cleanup keep some files | `mcp/docs/api/bulk-image-cleanup#a-file-another-record-still-uses-is-kept` |
