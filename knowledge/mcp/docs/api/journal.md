@@ -82,7 +82,7 @@ GET /journal/traffic?limit=10&offset=0&from=2026-01-01T00:00:00.000Z&to=2026-01-
 
 A `from` later than the `to`, or a span wider than 31 days, answers `400`. Narrow further with `adminId`, or with `status` — `active` for sessions still open, `closed` for sessions that have ended. Records come back newest sign-in first.
 
-`loggedOutAt: null` marks a session that is still open, and `sessionDurationMs` for such a record is counted up to the moment of the read, so it grows between two calls that return the same `sessionId`.
+`loggedOutAt: null` marks a session nobody closed. `sessionDurationMs` runs to the sign-out, or to the read for such a record, but never past the token's expiry, so an expired session stops growing.
 
 ## What closes a session record
 
