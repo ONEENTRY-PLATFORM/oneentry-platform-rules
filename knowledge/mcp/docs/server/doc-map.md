@@ -74,6 +74,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/content-modelling` | Deciding where content goes, before the first write |
 | `mcp/docs/api/attribute-sets` | Building any payload with attribute values |
 | `mcp/docs/api/attribute-types` | A value came back in a shape you did not expect |
+| `mcp/docs/api/barcode-fields` | Storing a QR code or barcode, or drawing one on a site |
 | `mcp/docs/api/list-options-and-extra-values` | A field a visitor picks from, or an option that needs an image or a colour |
 | `mcp/docs/api/general-types` | Creating an entity that needs a type |
 | `mcp/docs/api/pages` | Working with the page tree |
@@ -393,6 +394,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does the panel show one selected option out of four | `mcp/docs/api/list-options-and-extra-values#several-selected-options-need-multiselect` |
 | Where do I put button captions and interface text | `mcp/docs/api/content-modelling#where-interface-labels-belong` |
 | How do I write a list or radioButton value | `mcp/docs/api/attribute-types#the-value-form-of-a-list-and-a-radiobutton` |
+| How do I write a QR code or barcode value | `mcp/docs/api/barcode-fields#what-a-barcode-value-looks-like` |
 | How do I copy attribute values into another locale | `mcp/docs/api/attribute-sets#copying-values-from-one-locale-into-another` |
 | Why did my value copy answer queued instead of a count | `mcp/docs/api/attribute-sets#a-copy-can-finish-in-the-call-or-carry-on-after-it` |
 | What belongs in a page's config object | `mcp/docs/api/pages#the-config-object-is-a-free-map-of-numbers` |

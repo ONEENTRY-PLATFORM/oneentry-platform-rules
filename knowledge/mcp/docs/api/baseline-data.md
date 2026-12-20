@@ -86,7 +86,7 @@ Attribute set types say what an attribute set can be attached to. Expect:
 
 Their names are **not unique**, so a duplicate is one of the silent kind. Resolve by name and use what is there.
 
-Attribute field types are a closed list — `string`, `text`, `textWithHeader`, `integer`, `real`, `float`, `dateTime`, `date`, `time`, `file`, `image`, `groupOfImages`, `radioButton`, `list`, `spam`, `button`, `entity`, `timeInterval`, `json`. A payload naming anything else is rejected.
+Attribute field types are a closed list — `string`, `text`, `textWithHeader`, `integer`, `real`, `float`, `dateTime`, `date`, `time`, `file`, `image`, `groupOfImages`, `radioButton`, `list`, `spam`, `button`, `entity`, `timeInterval`, `json`, `barcode`. A payload naming anything else is rejected.
 
 → `mcp/docs/api/attribute-types`
 

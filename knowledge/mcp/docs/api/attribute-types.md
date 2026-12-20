@@ -2,11 +2,11 @@
 
 The closed list of field types an attribute can have, and the value shape each one expects and returns. Read this when a value you wrote came back looking different from what you sent.
 
-There are nineteen types and no way to add a twentieth. Pick from the list.
+There are twenty types and no way to add another. Pick from the list.
 
 → `mcp/docs/api/attribute-sets` · `mcp/docs/server/payload-conventions`
 
-## The nineteen types
+## The twenty types
 
 | Type | Value in a payload |
 |---|---|
@@ -28,6 +28,7 @@ There are nineteen types and no way to add a twentieth. Pick from the list.
 | `button` | a label and a target |
 | `spam` | a captcha field; its value is a verification token — `mcp/docs/api/captcha-fields` |
 | `json` | an arbitrary JSON value |
+| `barcode` | a QR code or barcode as `{ value, format }` — `mcp/docs/api/barcode-fields` |
 
 ## Numbers on an entity are whatever was written
 
