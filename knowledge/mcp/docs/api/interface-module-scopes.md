@@ -36,7 +36,21 @@ A page that fails the types or the filter hides its whole branch. Types match ex
 
 ## Orders scope
 
-`scope.filter` conditions are `{ statusIdentifiers }` — statuses of the module's storages — or `{ paymentAccountIds }` — payment accounts linked to at least one of them.
+Each `scope.filter` condition is exactly one of:
+
+| Condition | Values |
+|---|---|
+| `{ statusIdentifiers }` | statuses of the module's storages |
+| `{ paymentAccountIds }` | payment accounts linked to at least one of them |
+| `{ dateField, from, to }` | `dateField` is `createdDate`; `from` and `to` are ISO 8601 moments, at least one |
+| `{ amountFrom, amountTo }` | numbers from 0, at least one |
+
+Bounds are inclusive and compared as UTC instants, as in a payments scope. A date without a time is
+midnight UTC, so to include the whole of a last day give `to` a time: `2026-10-31T23:59:59.999Z`.
+
+The amount is the order total the listing shows, which is the amount due after discounts where the order
+has one and the sum of its lines otherwise. An order with neither fails an amount condition.
+
 
 A status condition restricts an order only on the axes of its own storage that have a listed status. On such an axis the order's status must be one of them, and an order with no status there fails. A storage none of whose statuses are listed is not restricted. In `basic` mode a storage has one status per order, the order status.
 
@@ -58,6 +72,12 @@ Bounds are inclusive. A session with no amount or no date fails the matching con
 ## Users scope
 
 A group counts together with all its subgroups at any depth. `scope.filter` conditions are `{ attributeMarker, conditionMarker, conditionValue }` on the attributes of the user form, with the `conditionMarker` values of the user listing; `conditionValue` may be omitted.
+
+A condition may instead be `{ dateField, from, to }`, where `dateField` is `createdDate` — the date the user
+was registered. It follows the same rules as an orders or payments period: at least one bound, both
+inclusive, ISO 8601 moments read as UTC, a bare date meaning midnight. A user whose registration date falls
+outside the period is left out whatever their attributes say.
+
 
 Inside a module three markers mean something different from `POST /users/all`:
 
