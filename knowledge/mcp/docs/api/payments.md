@@ -47,6 +47,56 @@ The one exception is an order whose payment account is of type `custom`, where t
 
 → `mcp/docs/api/order-statuses#the-payment-axis-is-managed-for-you`
 
+## Holding an amount on the card and capturing it later
+
+An order storage decides when a card payment is taken, through `captureMode` on the storage record (`POST` and `PUT /orders-storage`):
+
+- `normal`, the default, charges the card as soon as the customer pays;
+- `manual` only holds the amount on the card, and an administrator captures it later, in one go or in parts.
+
+Manual capture works with Stripe accounts only. Creating a payment session for an order of a `manual` storage whose account is of any other type answers `400`, and no session is created.
+
+A held session reads back with one of two extra statuses, and with `capturedAmount` beside `amount`:
+
+| `status` | Meaning |
+|---|---|
+| `authorized` | the amount is held, nothing captured yet |
+| `partially_captured` | part of the hold is captured, the rest still held |
+
+`capturedAmount` is how much of the hold has been taken so far; it is `null` on a session that never held anything. Each move feeds the order's status maps: `authorized` fires `payment.authorized`, a partial capture `payment.partially_paid`, the final capture `payment.paid`, and releasing a hold nothing was taken from `payment.canceled`.
+
+→ `mcp/docs/api/order-status-triggers#the-trigger-names-a-map-may-use`
+
+## Capturing or releasing a held amount
+
+Both calls act on a session that holds an amount and both need `payments.settings.update`.
+
+`AdminPaymentsController_capturePaymentSession`, `POST /payments/sessions/{id}/capture`, takes money from the hold. The body depends on the order's payment strategy:
+
+- a **split** order captures by stages, with `nextStages` — item id to stage markers, under the same ordering rules as creating a session. Capturing the last uncaptured stages is the final capture;
+- any **other** order captures `amount`, in the order's currency, which is not final unless `isFinal: true` is sent. A body with no `amount` captures the whole remainder, and that capture is final.
+
+After a final capture the rest of the hold is given back and the session is `completed`. Partial captures that leave a hold open need a card that allows several captures; with any other card the provider refuses them.
+
+`AdminPaymentsController_releasePaymentSession`, `POST /payments/sessions/{id}/release`, gives back what was not captured. With nothing captured the hold is cancelled and the session reads `canceled`; after partial captures the remainder is released and the session reads `completed` on what was captured.
+
+| Status | When |
+|---|---|
+| `400` | the session holds nothing — it is not `authorized` or `partially_captured` |
+| `400` | the provider refused; the message carries its refusal code |
+| `409` | another capture or release of the same session is still running — read the session, then decide |
+
+```text
+POST /payments/sessions/101/capture   { "amount": 40 }
+POST /payments/sessions/101/capture   {}
+POST /payments/sessions/102/capture   { "nextStages": { "100": ["part_a"] } }
+POST /payments/sessions/103/release
+```
+
+## Why an order with a held amount refuses changes
+
+While a session of an order is `authorized` or `partially_captured`, creating a new payment session for that order, or editing the order's items, answers `400`. Capture or release the hold first, then retry.
+
 ## Why webhook paths are gated
 
 Provider callbacks arrive on webhook paths, and those paths are how the platform learns that money moved. Mutating anything under them is permanently confirm-gated at every allow level, regardless of configuration.
@@ -66,12 +116,15 @@ Reading requests is routine work. Issuing a refund is not: it moves money, it ca
 
 Never issue one without explicit agreement in the conversation, quoting the order, the payment and the amount. Dry run first and show the target.
 
+Only a `completed` session can be refunded. An amount still held on the card is released, not refunded.
+
 ## Diagnosing a payment that looks stuck
 
 1. Read the order and note **all** its axes — the lifecycle may have moved while payment did not.
 2. Read the payment session and see which state it reached.
 3. Check whether the provider is configured on this instance at all.
 4. Check the timing: a session that completed seconds ago may not be reflected in listings yet.
+5. A session in `authorized` or `partially_captured` is not waiting for the provider. It waits for an administrator to capture or release it.
 
 If the session is terminal and the order's payment axis disagrees, that is a platform-side issue to report, not something to fix by writing the status.
 

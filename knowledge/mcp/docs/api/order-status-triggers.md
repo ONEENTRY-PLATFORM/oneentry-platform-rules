@@ -12,12 +12,15 @@ Trigger names are a closed catalogue, and a key outside it is refused:
 
 ```text
 order.created            order.products_changed    order.reservation_expired
-payment.link_created     payment.waiting           payment.partially_paid
-payment.paid             payment.expired           payment.canceled
+payment.link_created     payment.waiting           payment.authorized
+payment.partially_paid   payment.paid              payment.expired
+payment.canceled
 refund.pending           refund.partial            refund.full
 ```
 
 `order.reservation_expired` is the only one of them nobody fires by hand — see the section on expired bookings below.
+
+`payment.authorized` fires when an amount is held on the card without being captured, on a storage that captures by hand: `mcp/docs/api/payments#holding-an-amount-on-the-card-and-capturing-it-later`.
 
 The `order` and `fulfillment` maps may use any of them. The **`payment` map may not**: it takes only the payment and refund triggers other than `payment.link_created`, so `order.created` or `payment.link_created` in a payment map is refused rather than ignored.
 
