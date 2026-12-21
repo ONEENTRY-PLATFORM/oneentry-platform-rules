@@ -123,6 +123,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/discounts` | Discounts, coupons and how they combine |
 | `mcp/docs/api/coupon-uses-per-customer` | Capping how many times one customer may use a reusable coupon, or changing that cap later |
 | `mcp/docs/api/subscriber-discounts` | A discount only for newsletter subscribers, or which newsletters a user is subscribed to |
+| `mcp/docs/api/referral-program` | Inviting a friend by e-mail: switching the program on, the invitation e-mail, rewarding the inviter |
 | `mcp/docs/api/subscriptions` | Recurring plans and customer enrolments |
 
 ## Forms and people
@@ -500,6 +501,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I change the usage limit of an existing coupon | `mcp/docs/api/coupon-uses-per-customer#change-or-remove-the-limit-of-an-existing-coupon` |
 | Why does a coupon stop working for one customer | `mcp/docs/api/coupon-uses-per-customer#why-a-limited-coupon-is-refused` |
 | Why does a subscriber not get the newsletter discount | `mcp/docs/api/subscriber-discounts#what-counts-as-a-newsletter-subscription` |
+| Why did the inviter get no referral reward | `mcp/docs/api/referral-program#when-the-inviter-is-rewarded` |
+| Why is a referral invitation refused | `mcp/docs/api/referral-program#why-an-invitation-is-refused` |
 | Why does my similar-products block answer 400 | `mcp/docs/api/similar-product-blocks#manual-or-automatic-decides-what-a-request-returns` |
 | Why is my similar-products block empty or short | `mcp/docs/api/similar-product-blocks#why-a-block-comes-back-short` |
 | Why do two order statuses both say they are the default | `mcp/docs/api/order-statuses#which-axis-a-status-belongs-to` |
