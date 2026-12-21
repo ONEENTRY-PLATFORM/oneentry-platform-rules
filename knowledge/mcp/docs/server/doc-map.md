@@ -165,6 +165,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/module-groups` | Reading or changing the groups of the admin menu |
 | `mcp/docs/api/journal` | Finding who changed something, or clearing the instance's own record of it |
 | `mcp/docs/api/journal-retention-and-export` | How long the journals are kept, making them append-only, or copying the journal into another system |
+| `mcp/docs/api/admin-time-in-system` | How many hours each admin spent signed in, per day |
 | `mcp/docs/api/project-data-export` | Downloading, backing up or handing over all data of a project as one archive |
 | `mcp/docs/api/content-export-for-a-period` | Exporting chosen sections for a period as CSV, or sending such an export on a schedule |
 | `mcp/docs/api/content-api-journal` | Showing what the public API has been asked for, or chasing an error a site reports |
@@ -494,6 +495,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I issue an application token | `mcp/docs/api/application-tokens#issuing-an-application-token` |
 | How do I delete a key from a visitor state object | `mcp/docs/api/content-api-sign-in-and-cart#removing-a-key-from-the-visitor-state-object` |
 | Does disabling a user sign them out | `mcp/docs/api/disabling-a-user#disabling-signs-the-user-out-everywhere` |
+| How many hours a day did an admin spend in the panel | `mcp/docs/api/admin-time-in-system#reading-hours-per-admin-per-day` |
+| Why did an open session stop growing | `mcp/docs/api/admin-time-in-system#what-counts-as-time-in-the-system` |
 | Why can a disabled user not get back in with a code | `mcp/docs/api/disabling-a-user#only-an-administrator-turns-the-account-back-on` |
 
 ## Answers about commerce and product blocks
