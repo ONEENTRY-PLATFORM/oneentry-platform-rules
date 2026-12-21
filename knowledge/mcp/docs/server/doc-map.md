@@ -141,6 +141,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/content-api-permission-rules` | A public list is short, or a public write succeeded that should not have |
 | `mcp/docs/api/content-api-sign-in-and-cart` | Building the account or cart pages of a site |
 | `mcp/docs/api/social-sign-in` | Setting up Google, Apple, VK or another network to sign in with |
+| `mcp/docs/api/code-only-sign-in` | Making a sign-in provider accept one-time codes only, or a password sign-in answering 400 that password authorization is disabled |
 | `mcp/docs/api/password-reset` | A visitor cannot sign in and needs a new password |
 | `mcp/docs/api/disabling-a-user` | Disabling or archiving a site user, or a disabled user's sign-in answering 401 or 400 |
 | `mcp/docs/api/admins-and-permissions` | An operation was refused for lack of a permission |
@@ -486,6 +487,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why did an admin lose its session after a permission edit | `mcp/docs/api/admins-and-permissions#a-permission-change-signs-the-target-admin-out` |
 | Why can a sign-in provider not be deleted | `mcp/docs/api/users-and-groups#a-sign-in-provider-with-users-cannot-be-deleted` |
 | Why does creating a sign-in provider or signing up through it answer 400 | `mcp/docs/api/users-and-groups#what-a-sign-in-provider-create-or-update-refuses` |
+| Why does password sign-in answer 400 saying password authorization is disabled | `mcp/docs/api/code-only-sign-in#why-password-sign-in-answers-400-on-this-provider` |
+| How does a site know to show a code form instead of a password field | `mcp/docs/api/code-only-sign-in#how-a-site-knows-to-show-a-code-form` |
 | How do I issue an application token | `mcp/docs/api/application-tokens#issuing-an-application-token` |
 | How do I delete a key from a visitor state object | `mcp/docs/api/content-api-sign-in-and-cart#removing-a-key-from-the-visitor-state-object` |
 | Does disabling a user sign them out | `mcp/docs/api/disabling-a-user#disabling-signs-the-user-out-everywhere` |
