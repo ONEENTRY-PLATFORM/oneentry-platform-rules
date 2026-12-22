@@ -514,6 +514,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does a subscriber not get the newsletter discount | `mcp/docs/api/subscriber-discounts#what-counts-as-a-newsletter-subscription` |
 | Why did the inviter get no referral reward | `mcp/docs/api/referral-program#when-the-inviter-is-rewarded` |
 | Why is a referral invitation refused | `mcp/docs/api/referral-program#why-an-invitation-is-refused` |
+| Why did a friend's first order not reward the inviter | `mcp/docs/api/referral-program#when-an-order-of-the-friend-counts-as-paid` |
+| Why is saving the referral reward group refused with 403 | `mcp/docs/api/referral-program#who-may-choose-the-reward-group` |
 | Why does my similar-products block answer 400 | `mcp/docs/api/similar-product-blocks#manual-or-automatic-decides-what-a-request-returns` |
 | Why is my similar-products block empty or short | `mcp/docs/api/similar-product-blocks#why-a-block-comes-back-short` |
 | Why do two order statuses both say they are the default | `mcp/docs/api/order-statuses#which-axis-a-status-belongs-to` |

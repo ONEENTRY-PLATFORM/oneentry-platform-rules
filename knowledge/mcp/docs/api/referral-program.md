@@ -33,15 +33,27 @@ The program is part of the discount settings. Send the whole object in `PUT /api
 
 Anything else answers `400`: a `DISCOUNT`, a percentage bonus, a missing discount, or a group outside the discount's groups. A reward discount outside its start and end dates grants nothing.
 
+## Who may choose the reward group
+
+Saving the settings needs `discounts.update`. Because the reward adds users to a group, putting a new or different `userGroupId` into `referralProgram` also needs `userGroups.update`. Without it the call answers `403` and nothing is saved. Sending back the group that is already saved, or `null` (a bonus reward, or the program cleared), needs `discounts.update` only, so such an administrator can still change the trigger, the limit or switch the program off.
+
 ## When the inviter is rewarded
 
 `accrualTrigger` takes three values:
 
 - `INVITE` — as soon as the invitation is sent;
 - `SIGN_UP` — when a user registers with the invited address as the login or as the notification e-mail;
-- `FIRST_ORDER` — when the friend, already registered through the invitation, creates their first order.
+- `FIRST_ORDER` — when an order of the friend, already registered through the invitation, is paid.
 
-Each friend rewards the inviter once, whatever happens afterwards. A cancelled first order does not take the reward back. The settings in force at the moment of the reward apply; switching the program off stops further rewards.
+Each friend rewards the inviter once, whatever happens afterwards. The settings in force at the moment of the reward apply; switching the program off stops further rewards.
+
+## When an order of the friend counts as paid
+
+An order counts as paid when its payment status becomes the status that its order storage maps to `payment.paid` in the payment status map (`PUT /api/admin/payments/status-maps`). That happens when the payment provider reports the payment as completed (for a split payment, when every stage is paid), or when an administrator sets that payment status by hand on an order paid through a custom payment account.
+
+- Placing an order rewards nothing; neither does any status change while the order is unpaid. An order cancelled before payment earns nothing, and a later paid order of the same friend still rewards.
+- A refund, or any status change after the reward, does not take it back.
+- A storage whose payment status map has no `payment.paid` entry has no paid status, so its orders never trigger a `FIRST_ORDER` reward.
 
 ## Invite a friend from a site
 
@@ -78,5 +90,7 @@ Both take `limit`, `offset` and `status`, and answer `{ "items": [...], "total":
 - Building the invite form for guests. The call needs the visitor's user token.
 - Choosing a percentage bonus as the reward. There is no order amount to take a percentage of; use a fixed amount.
 - Expecting a second reward when a second inviter asks for the same friend. The second invitation is refused with `409`.
+- Expecting `FIRST_ORDER` to fire when the order is placed. It fires on payment; map `payment.paid` for the storage the friend orders from.
+- Setting a personal-discount reward as an administrator without `userGroups.update`. The call answers `403`; ask an administrator who can edit user groups.
 
-→ `mcp/docs/api/discounts#bonuses-and-personal-discounts` · `mcp/docs/api/events#checking-whether-an-event-actually-sent-mail`
+→ `mcp/docs/api/discounts#bonuses-and-personal-discounts` · `mcp/docs/api/events#checking-whether-an-event-actually-sent-mail` · `mcp/docs/api/order-statuses#the-payment-axis-is-managed-for-you`
