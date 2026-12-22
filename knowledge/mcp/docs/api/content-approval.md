@@ -37,7 +37,9 @@ Newer instances let an author or moderator of the flow prepare a new version whi
 3. `PUT` changes it, with the same body as an ordinary update of the record. Send the counter in the `X-Draft-Revision` header to be refused with `409 APPROVAL_DRAFT_REVISION_CONFLICT` instead of overwriting a colleague; a server without a `headers` argument cannot set it, so there read the version again just before you write (`mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision`).
 4. The version then goes through review like any draft. Moving the approval item to the final status, `POST /content-approval/items/{id}/move`, copies it into the record.
 
-`DELETE` drops the version and leaves the record as it is.
+The order of blocks and the items of a menu live in `relations` of the version, in the order shown. A list you send there replaces the whole list, so send back every entry you want to keep. `403 FIELD_DENIED` means your account may not change that field of the record either.
+
+`DELETE` drops the version and leaves the record as it is. An author can do it until the version is sent for review, a moderator at any time.
 
 | Answer | Meaning |
 |---|---|
@@ -48,13 +50,25 @@ Newer instances let an author or moderator of the flow prepare a new version whi
 
 The ordinary reads of the record show the published content the whole time. Read the version to check your edit.
 
+## Publishing a new version at a set time
+
+Send `publishAt` with the move to the final status. The site keeps the current content until then, and `newVersion.publishAt` of the approval item shows the time. A menu takes `publishAt` only for a new version and answers `400` to `unpublishAt`.
+
+Moving the item out of the final status cancels the time. The record stays on the site.
+
+When the time has passed, `publishAt` is `null` again and the version still exists, it could not be applied: usually another record took its marker or URL meanwhile. The record is unchanged. Move the item to a draft status, correct the version, and move it to the final status again.
+
 ## Finding records by approval state
 
-On newer instances the admin lists of items, pages, blocks and menus return `approval` on each record: the status, `isFinal`, and `newVersion: true` while a new version is being prepared. It is `null` outside every flow. The same lists take `approvalStatusIds`, `approvalIsFinal` and `approvalNewVersion` in the query. A record with a new version in progress still counts as final in the `approvalIsFinal` filter, because the site serves it.
+On newer instances the admin lists of items, pages, blocks and menus return `approval` on each record: the status, `isFinal`, and `newVersion: true` while a new version is being prepared. It is `null` outside every flow. The same lists take `approvalStatusIds`, `approvalIsFinal` and `approvalNewVersion` in the query.
+
+`approvalIsFinal=true` means "on the site", so it also returns a record whose new version is in progress. The `isFinal` field of that record is `false`, because it describes the step of the version. Read `newVersion` next to it before you call a record unpublished.
+
+`GET /blocks/counts-by-type` takes the same filters. The statuses to filter by come from `GET /content-approval/items/statuses/{entityType}`.
 
 ## Changing positions is never locked
 
-The position operations run as usual on records in review or published. The exception is the order of blocks on a page while a new version of the page exists: that order is part of the version, and the call answers `409`. A page moved to another parent through its position operation stays in its flow, with the same status, and stays hidden from the site if it was hidden.
+The position operations run as usual on records in review or published. The exception is a record with a new version: the order of blocks on a page or item, and the order of menu items, are part of the version. Those calls answer `409 APPROVAL_LOCKED` with `hasDraft: true`; change the order in the version. A page moved to another parent through its position operation stays in its flow, with the same status, and stays hidden from the site if it was hidden.
 
 ## Refused with 403 on a draft you are not an author of
 

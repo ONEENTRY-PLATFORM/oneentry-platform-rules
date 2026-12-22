@@ -313,6 +313,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is rolling back an import refused with 409 | `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval` |
 | Which pages and items are inside an approval flow | `mcp/docs/api/content-approval#which-records-are-inside-a-flow` |
 | How do I edit a published page without taking it offline | `mcp/docs/api/content-approval#editing-a-published-record-without-taking-it-offline` |
+| How do I publish a new version at a set time | `mcp/docs/api/content-approval#publishing-a-new-version-at-a-set-time` |
 | Which records are waiting for approval | `mcp/docs/api/content-approval#finding-records-by-approval-state` |
 | Are position changes blocked during approval | `mcp/docs/api/content-approval#changing-positions-is-never-locked` |
 | What does kind milestone mean on a version | `mcp/docs/api/version-history#autosaves-and-approval-milestones` |
@@ -389,6 +390,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which attribute holds the value a human gave me | `mcp/docs/api/attribute-value-search#what-one-row-of-the-answer-means` |
 | Why does a two-letter value search find nothing | `mcp/docs/api/attribute-value-search#how-the-query-is-matched` |
 | How do I get a user's orders or an item's buyers in one call | `mcp/docs/api/related-data#the-four-calls-and-the-order-to-make-them` |
+| Why is an entity missing from the related-data graph | `mcp/docs/api/related-data#which-permission-each-entity-needs` |
 | Why does a related-data plan answer 400 | `mcp/docs/api/related-data#why-a-plan-answers-400` |
 | How do I count orders per month or group records | `mcp/docs/api/related-data-root-lists#grouping-root-records` |
 

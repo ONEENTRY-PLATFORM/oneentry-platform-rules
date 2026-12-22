@@ -19,6 +19,26 @@ Walk the graph one entity at a time and build the plan from what it returns; not
 
 The graph only offers what your permissions let you read. An entity that answers `404` on the graph step, or `unknown entity` in a plan, is either misspelled or out of your reach — check your permissions before concluding it does not exist.
 
+## Which permission each entity needs
+
+An entity is offered when its section is open to you and you hold the read permission of its ordinary admin list. Without it the entity is missing everywhere: the graph, edges to it, path steps, totals and groups.
+
+| Entity | Permission |
+|---|---|
+| `items` | `catalog.items.get` |
+| `orders`, `orders_storage` | `orders.storage.get` |
+| `users` | `users.get` |
+| `user_groups` | `userGroups.get` |
+| `pages` | `pages.get` |
+| `discounts`, `discount_coupons` | `discounts.get` |
+| `forms` | `forms.get` |
+| `form_data` | `forms.data.read` |
+| `payment_sessions` | `payments.sessions.get` |
+| `templates` | `settings.templates.get` |
+| `attributes_sets` | `settings.attributesSets.get` |
+
+Name the missing permission to the human instead of reporting that there are no such records.
+
 ## Edge keys are copied from the graph unchanged
 
 Every edge in a graph step has a `key`, a `to` entity and a `many` flag. Put the `key` into the plan exactly as the graph wrote it, punctuation included; never build one by hand or translate it.
