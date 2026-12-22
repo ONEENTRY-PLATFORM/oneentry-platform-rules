@@ -120,7 +120,7 @@ Top-down, one level at a time:
 
 1. Create the menu, with or without `pagesIds`.
 2. Attach any remaining pages with an update. `pagesIds` is a **flat set** — nesting is not taken from the page tree.
-3. Add custom items for everything that is not a page — products, external addresses, column headings. An empty `value` is refused, so a heading with no link needs a placeholder target such as `#`.
+3. Add custom items for everything that is not a page — items, external addresses, column headings. An empty `value` is refused, so a heading with no link needs a placeholder target such as `#`.
 4. Nest each level with the position operations, against the parents you read back.
 
 Two things that bite here:

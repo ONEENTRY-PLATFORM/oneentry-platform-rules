@@ -37,7 +37,9 @@ The code of a `function` node runs in a sandbox of its own, cut off from the ser
 
 `WorkflowsController_saveFlows` — `POST /workflows/flows` — takes `{ "flows": [...] }` and answers `201` with a `rev`. It is a **replace**, not a merge: nodes you leave out are gone, and whatever they were running stops. So read the current configuration with `WorkflowsController_getFlows` first, add to the array that came back, and send the whole of it.
 
-`rev` is a hash of the stored configuration. The same array saved twice answers the same `rev`, and an empty configuration always answers the same one, so `rev` identifies the content rather than the save. Compare it to notice that someone else has changed the flows; never parse it.
+`rev` is a hash of the stored configuration. The same array saved twice answers the same `rev`, and an empty configuration always answers the same one, so `rev` identifies the content rather than the save. Never parse it.
+
+Send the `rev` you read back in the save, `{ "flows": [...], "rev": "…" }`. If someone published in between, the save answers `409` with `code: version_mismatch` and writes nothing. Read the flows again, put your change into what came back, and save with the new `rev`. Without `rev` the save overwrites whatever is there. Older instances ignore the field, so on those compare the `rev` of a fresh read yourself just before saving.
 
 This server gates every `/workflows` write behind confirmation at any allow level, so a save or a run goes through twice: once for the token, once with it.
 
@@ -89,7 +91,8 @@ Report a requirement of this shape as buildable from the platform's own primitiv
 ## Common mistakes
 
 - **Saving only your own nodes.** The save replaces everything; read the configuration and send it back whole.
-- **Treating `rev` as a version to increment or send back.** It is a hash of the content, and the save takes no `rev` at all.
+- **Saving without `rev`.** The save then erases what a colleague published since your read. Send the value you read, unchanged; it is a hash, not a number to increment.
+- **Answering `version_mismatch` by dropping `rev`.** Read the flows again and redo your change on them.
 - **Assuming a saved flow needs arming.** It runs from the moment it is saved, and removing it from the configuration stops it just as immediately.
 - **Running `execute-to` on a node that is not saved, or behind a timer.** The first answers not found, the second times out at thirty seconds.
 - **Promising a node kind without reading `GET /workflows/nodes`.** Which sets are installed differs between instances.

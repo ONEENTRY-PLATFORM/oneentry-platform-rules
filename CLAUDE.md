@@ -145,7 +145,7 @@ Everything here describes **observable behaviour of a public API** and the polic
 
 These *are* publishable, because an agent physically cannot operate without them and any admin can see them:
 
-- Operation ids exactly as the catalog emits them — the `Controller_method` form, e.g. `AdminProductsController_findAll`. A bare controller name with no `_method` suffix is a source reference and is **not** allowed.
+- Operation ids exactly as the catalog emits them — the `Controller_method` form, e.g. `AdminItemsController_findAll`. A bare controller name with no `_method` suffix is a source reference and is **not** allowed.
 - URL paths, parameter and field names, enum values, permission strings, status codes.
 - Wire-format conventions: locale-keyed content, two-level attribute values, lexorank positions, marker versus id.
 - This server's own client policy: allow levels, confirm gating, truncation, dry run.

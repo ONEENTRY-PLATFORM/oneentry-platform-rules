@@ -23,7 +23,7 @@ On a large instance that one call accepts the whole existing corpus at once. War
     "enabled": true,
     "formats": ["txt", "md", "html", "pdf", "docx", "odt", "epub", "rtf"],
     "maxCharsPerFile": 500000,
-    "ownerTables": ["products", "pages", "blocks", "slides", "templates", "discounts", "forms", "events"],
+    "ownerTables": ["items", "pages", "blocks", "slides", "templates", "discounts", "forms", "events"],
     "ocr": { "enabled": false, "maxPages": 50 },
     "language": { "mode": "auto", "fixed": "english", "allowManualOverride": true },
     "search": {
@@ -44,7 +44,7 @@ Not every plan includes the feature. Sending `fileContentSearch.enabled: true` o
 
 `ownerTables` decides which sections are read. It accepts every section whose records carry an attribute set, because that is where a file attribute can live:
 
-`products`, `pages`, `blocks`, `slides`, `templates`, `discounts`, `forms`, `events`, `orders`, `form_data`, `user_groups`, `users`, `admins`
+`items`, `pages`, `blocks`, `slides`, `templates`, `discounts`, `forms`, `events`, `orders`, `form_data`, `user_groups`, `users`, `admins`
 
 The first eight are on by default. `users`, `user_groups` and `admins` are **accepted but off**, and stay off through an upgrade: the documents there belong to customers and staff, and reading them into a search index is a decision somebody makes rather than something an upgrade does. Add them only when a human asked for exactly that, and say what it means first — every admin holding `files.contentSearch` and that section can then read the text of those documents.
 
@@ -98,7 +98,7 @@ The route needs a permission record for its path linked to the caller's group, l
   "items": [
     {
       "id": 138,
-      "storageKey": "files/project/product/123/docs/9f2c.txt",
+      "storageKey": "files/project/item/123/docs/9f2c.txt",
       "extension": "txt",
       "title": null,
       "langCode": "en",
@@ -111,7 +111,7 @@ The route needs a permission record for its path linked to the caller's group, l
       "status": "done",
       "rank": 0.07,
       "snippet": { "text": "…", "pageFrom": 1 },
-      "owners": [{ "tableName": "products", "dataId": 123, "title": "Price list", "langCode": "en_US" }],
+      "owners": [{ "tableName": "items", "dataId": 123, "title": "Price list", "langCode": "en_US" }],
       "ownersTotal": 1
     }
   ]

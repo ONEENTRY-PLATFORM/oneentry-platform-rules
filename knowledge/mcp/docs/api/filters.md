@@ -8,7 +8,7 @@ Both rest on the same foundation — only indexed attributes can be filtered on 
 
 ## Filtering a listing
 
-List operations accept filter parameters over attribute values, and the product listing takes them in the request body because they are too large for a query string.
+List operations accept filter parameters over attribute values, and the item listing takes them in the request body because they are too large for a query string.
 
 A filter names an attribute, an operator and a value. The available operators cover equality and inequality, greater and less than, membership in a set and absence from it, and existence checks.
 
@@ -16,7 +16,7 @@ A filter names an attribute, an operator and a value. The available operators co
 
 ## Only indexed attributes can be filtered
 
-An attribute must be marked as indexed to be usable in a filter. A filter over a non-indexed attribute does not error — it **matches nothing**, which reads as "there are no such products".
+An attribute must be marked as indexed to be usable in a filter. A filter over a non-indexed attribute does not error — it **matches nothing**, which reads as "there are no such items".
 
 That single behaviour accounts for most "the filter is broken" reports. Before debugging a filter, confirm the attribute is indexed.
 
@@ -36,18 +36,18 @@ Watch these cases in particular:
 
 → `mcp/docs/api/attribute-types`
 
-## What the price marker means in a product filter
+## What the price marker means in an item filter
 
-In a product filter, `attributeMarker: "price"` is reserved: it compares the
-product's **price**, whichever attribute of its set carries that role. It is not
-matched against an attribute whose identifier happens to be `price`, so a
-product priced through a differently named attribute is still found.
+In an item filter, `attributeMarker: "price"` is reserved: it compares the
+item's **price**, whichever attribute of its set carries that role. It is not
+matched against an attribute whose identifier happens to be `price`, so an
+item priced through a differently named attribute is still found.
 
 Price takes six operators — equal, not equal, greater than, less than, exists
 and does not exist. Membership and pattern are refused:
 
 ```text
-POST /products/all
+POST /items/all
 {"filter":[{"attributeMarker":"price","conditionMarker":"in","conditionValue":"150"}]}
 # → 400, naming conditionMarker and the price marker
 ```
@@ -62,7 +62,7 @@ not a price condition: on a listing only its other fields apply, while the
 counts operation answers `400` because it wants the two together. Always send
 both, or neither.
 
-→ `mcp/docs/api/products#prices-and-the-price-attribute`
+→ `mcp/docs/api/items#prices-and-the-price-attribute`
 
 ## Why a negation leaves out entities without the attribute
 
@@ -72,18 +72,18 @@ different attribute set, one that does not define that attribute at all, is left
 out, even though it plainly does not hold the value you excluded.
 
 This is the opposite of what "everything except" suggests, and it is the usual
-reason a negation returns far fewer products than the catalog size:
+reason a negation returns far fewer items than the catalog size:
 
 ```text
 # attribute `color` belongs to one attribute set out of several
 {"filter":[{"attributeMarker":"color","conditionMarker":"nexs"}]}
-# → only products whose set defines `color` and whose value is empty,
-#   not every product without a colour
+# → only items whose set defines `color` and whose value is empty,
+#   not every item without a colour
 ```
 
-An empty value is **not** the same as a missing attribute. A product whose set
+An empty value is **not** the same as a missing attribute. An item whose set
 defines `color` and leaves it blank carries the attribute, so a negation keeps
-it and an existence check rejects it. A product whose set has no `color` at all
+it and an existence check rejects it. An item whose set has no `color` at all
 is outside the filter either way: neither `eq` nor `neq` returns it.
 
 Two consequences worth planning for:
@@ -91,7 +91,7 @@ Two consequences worth planning for:
 - To ask "everything in the catalog except X", filter nothing and exclude the
   `eq X` result yourself. One negated condition will not express it across
   mixed attribute sets.
-- The public product listing and the admin product listing answer the same way
+- The public item listing and the admin item listing answer the same way
   here, so a count taken from one is comparable with a page taken from the other.
 
 → `mcp/docs/api/attribute-sets`
@@ -104,7 +104,7 @@ Separately from ad-hoc filtering, an operator can configure the facets a site sh
 cms_api_search { "query": "filters", "mutating": false }
 ```
 
-A configured filter carries the attributes it exposes and their arrangement. Some values can be pinned so they always appear, whether or not any current product carries them.
+A configured filter carries the attributes it exposes and their arrangement. Some values can be pinned so they always appear, whether or not any current item carries them.
 
 ## Pinning is set on an attribute not on a value
 
@@ -126,7 +126,7 @@ That `knownValues` list is the behaviour to plan around. When a new value appear
 
 So a pinned attribute is a standing instruction to surface whatever turns up, not a frozen set. Pin one and the facet grows with the data; a value you did not want shown has to be removed after the fact, and will not come back unless it is new again.
 
-Pinning still affects presentation, not matching: an item with no products behind it returns nothing when clicked.
+Pinning still affects presentation, not matching: an entry with no items behind it returns nothing when clicked.
 
 ## Ordering within a filter
 
@@ -138,17 +138,17 @@ Filters and their items are ordered, and as everywhere in this API that ordering
 
 Items and custom items of a filter are numbered separately, so one id can name one of each. A parent is the pair `newParentId` + `newParentType` (`filter-item` or `filter-custom-item`), on `PUT /filters/{id}/items/reparent` and on both item position operations. Send the type every time: without it the id is taken as a filter item first. Read back, every item and custom item reports its parent as `parentId` + `parentType`; the site tree follows the same pair.
 
-## Hidden pages and products leave a public filter
+## Hidden pages and items leave a public filter
 
-The public filter read leaves out the items of hidden pages, hidden products and hidden payment accounts, the same way their own public reads answer `404`. The item stays in the filter configuration and comes back as soon as the entity is visible again. Children of a left-out item move to the top level of the tree.
+The public filter read leaves out the entries of hidden pages, hidden items and hidden payment accounts, the same way their own public reads answer `404`. The entry stays in the filter configuration and comes back as soon as the entity is visible again. Children of a left-out entry move to the top level of the tree.
 
 ```text
 GET /api/content/filters/marker/catalog?langCode=en_US
-→ items: [ {type: "product", value: "83", isVisible: true, …} ]   // product 303 is hidden
+→ items: [ {type: "item", value: "83", isVisible: true, …} ]   // item 303 is hidden
 ```
 
-- Page, product and payment-method items still carry `isVisible`; on the public read it is always `true`. Other item types carry none.
-- The Admin API filter reads keep every item.
+- Page, item and payment-method entries still carry `isVisible`; on the public read it is always `true`. Other entry types carry none.
+- The Admin API filter reads keep every entry.
 
 ## Discounts and payment methods in a public filter
 
@@ -172,10 +172,10 @@ Use it before reporting that a filter returns nothing — often the value simply
 - **Assuming a truncated result means "no more matches".** The response was capped; page it.
 - **Patching a position field on a filter item.** Use the position operation.
 - **Nesting by parent id alone.** Send `newParentType` too; ids overlap.
-- **Looking for a hidden product in a public filter.** It is left out until it is visible.
+- **Looking for a hidden item in a public filter.** It is left out until it is visible.
 - **Reading personal discounts from a filter without the user's token.** They are served only to their user groups.
-- **Expecting a pinned item to have products behind it.** Pinning is presentation only.
+- **Expecting a pinned entry to have items behind it.** Pinning is presentation only.
 - **Looking for a way to pin one value.** Pinning is set on the attribute.
 - **Assuming a pinned facet is a fixed set.** New values are added to it automatically.
 
-→ `mcp/docs/api/products`
+→ `mcp/docs/api/items`

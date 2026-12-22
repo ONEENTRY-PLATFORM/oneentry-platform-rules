@@ -10,9 +10,9 @@ Read it when building a "Showing results for …, search as written instead" lin
 
 Words come from what a visitor may read, per language:
 
-- titles of visible pages, products and blocks. A page contributes its menu title and its page text as well — plain, HTML and markdown; a product and a block contribute the title only.
+- titles of visible pages, items and blocks. A page contributes its menu title and its page text as well — plain, HTML and markdown; an item and a block contribute the title only.
 - values of their `string`, `text` and `textWithHeader` attributes, with markup removed;
-- text of attached documents that are searchable, attached to a visible page, product or block. `fileContentSearch.ownerTables` does not gate this: a document's words stay correction targets even while its owner's section is out of that list.
+- text of attached documents that are searchable, attached to a visible page, item or block. `fileContentSearch.ownerTables` does not gate this: a document's words stay correction targets even while its owner's section is out of that list.
 
 Never a target: anything from user profiles, hidden records and their documents, documents excluded from search or marked low confidence, and attributes of any other type — numbers, dates, codes, files, lists.
 
@@ -34,7 +34,7 @@ GET /api/content/search/correct?q=fish%20ladr&langCode=en_US&scope=pages,files
 
 - `q` is required and 1 to 200 characters. Missing or empty answers `400`.
 - `langCode` defaults to `en_US`; `en_US` and `en` are one language of the list. A value that is not a locale code answers `400`. A language with no words answers `200` with `"corrected": null`, never an error.
-- `scope` is a comma-separated subset of `pages`, `products`, `blocks`, `files`, and limits targets to words that exist in at least one of them. Pass the section you are about to search, so a product search is never corrected to a word that exists only in a document. Any other value answers `400` naming the four.
+- `scope` is a comma-separated subset of `pages`, `items`, `blocks`, `files`, and limits targets to words that exist in at least one of them. Pass the section you are about to search, so an item search is never corrected to a word that exists only in a document. Any other value answers `400` naming the four.
 - `"corrected": null` means there is nothing to correct. Every word of the query is listed in `tokens`; `to: null` means kept as written.
 - `distance`, `docFreq` and `reason` are present only on a token that was corrected, and a correction taken from the project's own pairs carries `reason` alone.
 - `reason` is `pair`, `cooccurrence`, `prefix` or `docFreq`.
@@ -52,7 +52,7 @@ Among candidates, one that appears together with the other words of the query wi
 
 ## Correction inside the public searches
 
-Three of them correct: `GET /api/content/files/search`, `/pages/quick/search` and `/products/quick/search`. Each **corrects first and then searches the corrected words**, and each corrects only against its own section's words — so a typo of a word that exists only in a document corrects in the document search and nowhere else. The results you get back are the correction's results, not the typo's, so never present them as results for what the visitor typed. `/blocks/quick/search` takes no `correct` parameter and never corrects.
+Three of them correct: `GET /api/content/files/search`, `/pages/quick/search` and `/items/quick/search`. Each **corrects first and then searches the corrected words**, and each corrects only against its own section's words — so a typo of a word that exists only in a document corrects in the document search and nowhere else. The results you get back are the correction's results, not the typo's, so never present them as results for what the visitor typed. `/blocks/quick/search` takes no `correct` parameter and never corrects.
 
 `files/search` reports it in the body. When a correction exists the answer carries `query`, `correctedQuery` and the warning `corrected` — including when the corrected search finds nothing, so a `total` of zero still tells you which words were searched, and `fuzzy_fallback` does not run in that case. With no correction, `correctedQuery` is absent and `fuzzy_fallback` can still appear as the last resort. `query` is always present.
 
@@ -88,7 +88,7 @@ To keep one attribute out of the list, set `isInSearchVocabulary: false` on it i
 
 ## Is the word list up to date
 
-`AdminFileContentController_getStatus` answers a `vocabulary` section: `words`, `builtAt` (last full rebuild, `null` before the first), `pendingUpdates` (changed records not yet reflected), `bySource` (counts under `page`, `product`, `block` and `file`) and `languages`.
+`AdminFileContentController_getStatus` answers a `vocabulary` section: `words`, `builtAt` (last full rebuild, `null` before the first), `pendingUpdates` (changed records not yet reflected), `bySource` (counts under `page`, `item`, `block` and `file`) and `languages`.
 
 A change to a record usually reaches the list within seconds, a delete included, but `pendingUpdates` is the only thing that tells you it has: treat `pendingUpdates: 0` as the evidence that what you just wrote is correctable, and poll it rather than sleeping on a guess.
 

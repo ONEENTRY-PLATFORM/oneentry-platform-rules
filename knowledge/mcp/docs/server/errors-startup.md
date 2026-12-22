@@ -9,11 +9,12 @@ Startup errors print to standard error as `oneentry-mcp-platform: <message>` and
 ## The base URL is rejected
 
 ```text
-baseUrl must point at the Admin API (…/api/admin), got "https://your-instance.example".
-This server intentionally exposes the Admin API only.
+baseUrl must point at the Admin API (http(s)://host/…/api/admin), got
+"https://your-instance.example": the path must be /api/admin, optionally behind
+a proxy prefix. This server intentionally exposes the Admin API only.
 ```
 
-Append `/api/admin` to the URL. This is enforced rather than assumed, so no configuration can make the server reach the Content or Developer APIs.
+The text after the address names the reason. Make the path end with `/api/admin`, and remove any query string, fragment or credentials from the URL. This is enforced rather than assumed, so no configuration can make the server reach the Content or Developer APIs.
 
 ## The password was passed as a flag
 

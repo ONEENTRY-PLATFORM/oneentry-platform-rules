@@ -1,6 +1,6 @@
 # Related data
 
-Related data answers a question that crosses sections in one call: the orders of a user, what sits in a cart, who bought a product. You describe the records you want as a plan, and the instance follows the links between entities for you.
+Related data answers a question that crosses sections in one call: the orders of a user, what sits in a cart, who bought an item. You describe the records you want as a plan, and the instance follows the links between entities for you.
 
 Read this before building a plan or when a plan answers `400`. Listing, totalling and grouping a whole entity without ids has its own document.
 
@@ -25,7 +25,7 @@ Every edge in a graph step has a `key`, a `to` entity and a `many` flag. Put the
 
 - `many: false` — a link to one record, such as the user of an order.
 - `many: true` — a link to a list, such as the orders of a user.
-- A list edge that carries its own `fields` holds values that belong to the link rather than to either record — the quantity of a product in a cart. Ask for them with `edgeFields` on the node and they come back under `edge` on each item; sort and total them as `edge.<field>`.
+- A list edge that carries its own `fields` holds values that belong to the link rather than to either record — the quantity of an item in a cart. Ask for them with `edgeFields` on the node and they come back under `edge` on each item; sort and total them as `edge.<field>`.
 
 ## Building one node of a plan
 
@@ -82,7 +82,7 @@ Amount totals come back as strings, such as `"10.00"`. Next to them `currency` n
 
 ## Counting through a chain of edges with path
 
-`path` replaces `edge` with two or more steps, each `{ edge, filter, filterMatch }`. It answers about the records at the end of the chain — for a product, the users who bought it, through its orders.
+`path` replaces `edge` with two or more steps, each `{ edge, filter, filterMatch }`. It answers about the records at the end of the chain — for an item, the users who bought it, through its orders.
 
 - `as` and `aggregates` are required. Without `fields` the node answers totals only.
 - `{ "fn": "count", "distinct": true }` counts different end records once each, under `count:distinct`.

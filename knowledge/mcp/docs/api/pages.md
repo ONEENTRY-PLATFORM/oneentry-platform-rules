@@ -43,17 +43,17 @@ The same rule drives the boolean `hasNestedCatalogPages` on a page read. It is `
 
 ## The config object is a free map of numbers
 
-`config` holds display settings as a flat object of **numbers only** — no strings, no nesting. The platform stores it without reading it, so the keys are a convention between whoever writes the page and whoever renders it. A catalogue page carries its product grid:
+`config` holds display settings as a flat object of **numbers only** — no strings, no nesting. The platform stores it without reading it, so the keys are a convention between whoever writes the page and whoever renders it. A catalogue page carries its item grid:
 
 ```json
-{ "config": { "rowsPerPage": 2, "productsPerRow": 5 } }
+{ "config": { "rowsPerPage": 2, "itemsPerRow": 5 } }
 ```
 
 The schema's example shows different keys: a shape hint, not the vocabulary in use. Copy `config` from a sibling of the same kind and leave it `{}` otherwise — an invented key is accepted, stored and read by nothing.
 
 ## categoryPath is derived not written
 
-`categoryPath` is the page URLs of a page's ancestors joined with `/` — `shop/category/soft_toy`. The same value appears on the link between a product and its catalogue page.
+`categoryPath` is the page URLs of a page's ancestors joined with `/` — `shop/category/soft_toy`. The same value appears on the link between an item and its catalogue page.
 
 The platform maintains it, recomputing when the page is updated or repositioned. Do not write it, and do not use it as an identifier: a read by URL takes the page URL alone. A page of type `external_page` never gets one, so it is absent rather than empty.
 
@@ -71,30 +71,30 @@ cms_api_search { "query": "pages position" }
 
 → `mcp/docs/server/payload-conventions#position-is-a-lexorank-string-or-a-number`
 
-## Ordering products on a page
+## Ordering items on a page
 
-A product's place in a page's catalogue is a lexorank position on the product-and-page pair, and it has its own operation:
+An item's place in a page's catalogue is a lexorank position on the item-and-page pair, and it has its own operation:
 
 ```text
-PUT /api/admin/pages/{pageId}/products/{productId}/position
+PUT /api/admin/pages/{pageId}/items/{itemId}/position
   { "position": { "leftObjectId": 19, "rightObjectId": null } }
 ```
 
-Neighbours are named by product id. A neighbour left out — omitted or `null` — means "no neighbour on that side", which is how a product goes to either end of the row. A body carrying no `position` object answers `400` naming that field; `destinationId` on its own is not a substitute for it. In a row of one kind leave `leftObjectType` and `rightObjectType` out: a kind borrowed from another list answers `400` naming the side, the neighbour id and the kind that was looked for, and the product keeps the place it had.
+Neighbours are named by item id. A neighbour left out — omitted or `null` — means "no neighbour on that side", which is how an item goes to either end of the row. A body carrying no `position` object answers `400` naming that field; `destinationId` on its own is not a substitute for it. In a row of one kind leave `leftObjectType` and `rightObjectType` out: a kind borrowed from another list answers `400` naming the side, the neighbour id and the kind that was looked for, and the item keeps the place it had.
 
-A product can also be pinned to an ordinal place in a page's list. Pin and release go through `AdminProductsController_lockSorting`:
+An item can also be pinned to an ordinal place in a page's list. Pin and release go through `AdminItemsController_lockSorting`:
 
 ```text
-POST /api/admin/products/positions/{positionId}/lock
+POST /api/admin/items/positions/{positionId}/lock
   { "index": 2, "isLocked": true }    pin at the second place
   { "isLocked": false }               release
 ```
 
 With `isLocked` in the body the call sets that state, so repeating it changes nothing. Without `isLocked` each call flips the current state, and a repeat from a stale screen releases a pin someone else set: send the explicit value whenever the intent is known. `isLocked` that is not a boolean answers `400`, pinning without `index` answers `400`, and an unknown `positionId` answers `404`. `index` is a whole number counted from 1 (the first place): a string, a fraction, zero or a negative number answers `400` and nothing is pinned.
 
-While a product is pinned, moving it answers `409` and writes nothing, and so does a `swapData` whose destination is pinned. Release the pin, move the product, then pin it again if it should stay fixed.
+While an item is pinned, moving it answers `409` and writes nothing, and so does a `swapData` whose destination is pinned. Release the pin, move the item, then pin it again if it should stay fixed.
 
-Read the new order back with a product list sorted by position, and make that request address **one** page — either the per-page listing, or the general listing whose body is a single filter carrying one page URL. A position sort on a request that addresses no single page comes back in creation order instead, and the move reads as if it did nothing.
+Read the new order back with an item list sorted by position, and make that request address **one** page — either the per-page listing, or the general listing whose body is a single filter carrying one page URL. A position sort on a request that addresses no single page comes back in creation order instead, and the move reads as if it did nothing.
 
 The public read of the same page by URL returns that order in the same direction, so `sortOrder` means the same thing on both sides. Sort descending to reproduce the order the panel shows.
 
@@ -140,7 +140,7 @@ Blocks are attached to a page rather than owned by it: the same block can appear
 `PUT /pages/{id}` carries two arrays, and both hold **numeric block ids** — not markers:
 
 - `blocks` — the blocks shown on the page itself;
-- `nestedBlocks` — the blocks child products inherit automatically.
+- `nestedBlocks` — the blocks child items inherit automatically.
 
 A marker in either array answers `400` and attaches nothing: both arrays take numeric ids only. So read the block and take its `id`, and treat a marker you were given as something to resolve first.
 
@@ -177,7 +177,7 @@ Either takes a few minutes to take effect.
 
 ## Delete a page
 
-Deletion is confirm-gated by this server because it is irreversible, and a page rarely stands alone: it may have children, attached blocks, forms, or products pointing at it as their catalogue parent.
+Deletion is confirm-gated by this server because it is irreversible, and a page rarely stands alone: it may have children, attached blocks, forms, or items pointing at it as their catalogue parent.
 
 Before confirming:
 
@@ -191,10 +191,10 @@ Both `DELETE /pages/{id}` and `DELETE /pages/delete/many` take a `flag` in the b
 |---|---|
 | `self_only` | the default — the page alone |
 | `with_children` | the page and its descendants |
-| `with_products` | the page and the products on it |
-| `with_children_and_products` | both |
+| `with_items` | the page and the items on it |
+| `with_children_and_items` | both |
 
-Under the default, children are **promoted to the root**: they survive with `parentId: null` and `depth: 0`, which rearranges the tree rather than leaving a gap. Products on the page survive too. Neither is reported.
+Under the default, children are **promoted to the root**: they survive with `parentId: null` and `depth: 0`, which rearranges the tree rather than leaving a gap. Items on the page survive too. Neither is reported.
 
 So the default is not the safe option, it is the one with the least obvious consequence. Name the flag explicitly, and tell the human which of the four outcomes they are confirming. `DELETE /pages/delete/many` takes `ids` beside the flag and applies it to all of them.
 

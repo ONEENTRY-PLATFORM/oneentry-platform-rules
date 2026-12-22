@@ -13,6 +13,7 @@ Never construct an operation id by hand. Ids come from `cms_api_search`, and sha
 | `opId` | string, required | Operation id from `cms_api_search` |
 | `path` | object | Path parameters, e.g. `{ "id": 42 }` |
 | `query` | object | Query parameters, e.g. `{ "limit": 30, "offset": 0 }` |
+| `headers` | object | Headers the operation declares, e.g. `{ "X-Item-Revision": "7" }`. Absent up to version 0.1.26 |
 | `body` | any | Request body; copy the shape from `cms_api_describe` |
 | `dryRun` | boolean | Do not send: return the resolved request, the policy decision and the current target |
 | `confirm` | string | Confirm token from a dry run of this exact call, where the server hands one out |
@@ -24,6 +25,27 @@ There is **no argument for a file** here. The body is always serialised as JSON,
 `cms_api_describe` also returns an `example` object that is already shaped as these arguments. Where an operation splits its input across the query and the body in a way the two separate schemas do not make obvious, copy the example rather than assembling one.
 
 → `mcp/docs/server/cms-upload-file` · `mcp/docs/api/files-and-uploads#uploading-goes-through-two-tools-of-its-own`
+
+## Send a request header such as a revision
+
+Some updates check a header before they save: `X-Item-Revision` or `X-Item-Revision`, `X-Payment-Account-Revision`, `X-Draft-Revision`. Pass it in `headers`:
+
+```json
+{ "opId": "AdminItemsController_update", "path": { "id": 42 },
+  "headers": { "X-Item-Revision": "7" }, "body": { "isVisible": false } }
+```
+
+The names an operation takes are in `paramsByLocation.headers` of `cms_api_describe`. Any other header is refused before anything is sent, `authorization` and `x-environment` included. When the reply carries a new revision, the result returns it under `headers`; send that value with the next update.
+
+**Servers up to version 0.1.26 have no `headers` argument.** If yours is missing from the tool's own argument list, the update runs without the check and the last write wins. Then:
+
+1. Read the record immediately before the update, not minutes earlier.
+2. Compare it with what you showed the human. If it changed, stop and show the new state.
+3. Send the smallest body that makes the change, then read the record back.
+
+Checks that travel in the body work on every version: `expectedVersion` on an order, `version` on a page, `rev` on flows.
+
+→ `mcp/docs/api/order-change-conflicts` · `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration`
 
 ## Calling a read operation
 

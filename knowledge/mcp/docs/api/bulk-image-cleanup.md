@@ -1,6 +1,6 @@
 # Bulk image cleanup
 
-Bulk image cleanup empties the image values of many products, pages or blocks in one call and deletes the files behind them. It runs in the background: you preview it, start it with the same body, then poll the job until it finishes.
+Bulk image cleanup empties the image values of many items, pages or blocks in one call and deletes the files behind them. It runs in the background: you preview it, start it with the same body, then poll the job until it finishes.
 
 Read it before removing images across a section, before deleting files nobody refers to any more, and whenever a cleanup call answers `403`.
 
@@ -10,7 +10,7 @@ Read it before removing images across a section, before deleting files nobody re
 
 Every cleanup call needs `files.cleanup`. It is a sensitive key: a map of "every permission" leaves it out, and an administrator who holds every other key may still lack it. Grant it only when a person asked for exactly this key.
 
-The preview and the start also need the update key of the section being cleaned, for products `catalog.products.update`. Without it the answer is `403` with `code: PERMISSION_DENIED` and that key in `permission`.
+The preview and the start also need the update key of the section being cleaned, for items `catalog.items.update`. Without it the answer is `403` with `code: PERMISSION_DENIED` and that key in `permission`.
 
 `files.cleanup` is checked before the body is read, so an account without it gets the same `403` whatever it sends.
 
@@ -26,7 +26,7 @@ The three calls go in this order:
 
 ```json
 POST /files/cleanup/preview
-{ "scenario": "records", "section": "products", "ids": [101] }
+{ "scenario": "records", "section": "items", "ids": [101] }
 
 { "records": 1, "files": 1, "bytes": 67, "kept": 1 }
 ```
@@ -35,7 +35,7 @@ POST /files/cleanup/preview
 
 ## The four cleanup scenarios
 
-Every body carries `scenario` and `section`. `section` is `products`, `pages` or `blocks`.
+Every body carries `scenario` and `section`. `section` is `items`, `pages` or `blocks`.
 
 | `scenario` | What it cleans | Extra fields |
 |---|---|---|

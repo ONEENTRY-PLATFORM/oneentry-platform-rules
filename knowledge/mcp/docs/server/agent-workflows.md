@@ -28,7 +28,7 @@ Read what exists before deciding what to add. The active locales and the general
 
 ## Create a content entity
 
-1. Read the entity's document — `mcp/docs/api/pages`, `mcp/docs/api/products`, `mcp/docs/api/blocks`.
+1. Read the entity's document — `mcp/docs/api/pages`, `mcp/docs/api/items`, `mcp/docs/api/blocks`.
 2. Read the active locale codes.
 3. Read the attribute set the entity will use, and build the inner attribute keys from it.
 4. `cms_api_describe` on the create operation; copy the example for any loose field.
@@ -47,9 +47,9 @@ Step 7 is not optional. An attribute map one level deep instead of two answers 2
 3. Dry run, read the `target`, then send.
 4. Read back.
 
-For products specifically, always include `blocks` — send `blocks: []` when you have nothing to set — and never include `forms`.
+For items specifically, always include `blocks` — send `blocks: []` when you have nothing to set — and never include `forms`.
 
-→ `mcp/docs/api/products`
+→ `mcp/docs/api/items`
 
 ## Reorder something
 

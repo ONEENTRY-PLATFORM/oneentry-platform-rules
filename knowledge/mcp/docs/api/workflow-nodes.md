@@ -71,7 +71,7 @@ Each takes a single object, and these are the keys it reads:
 | `createPaymentSession` | the payment-session body |
 | `updatePaymentSession` | `id`, plus the fields to change |
 
-A collection is addressed by `collectionIdentifier`, its textual identifier, never by its numeric id. Anything outside these ten — a page, a product, a form submission, a user — is `admin-api` work rather than this node's.
+A collection is addressed by `collectionIdentifier`, its textual identifier, never by its numeric id. Anything outside these ten — a page, an item, a form submission, a user — is `admin-api` work rather than this node's.
 
 ## Configure the cms-events node
 
@@ -79,7 +79,7 @@ A collection is addressed by `collectionIdentifier`, its textual identifier, nev
 
 `GET /workflows/nodes/cms-events/output-example?eventMarker=<identifier>` is how the message that will arrive is seen in advance. A marker no event carries answers `200` with `{ "outputExample": "" }` — an empty string, not an error — so an empty answer means there is no such event, never that the query was malformed. An absent or blank `eventMarker` answers `400 eventMarker is required`.
 
-The message's shape follows the module the event watches: a product, a form submission, a sign-in, a user, a refund, an order or a discount. Events cannot watch the content module at all, so there is no page or block marker to put here and no `page_updated` to guess at — a timer over the page listing is what gets built instead.
+The message's shape follows the module the event watches: an item, a form submission, a sign-in, a user, a refund, an order or a discount. Events cannot watch the content module at all, so there is no page or block marker to put here and no `page_updated` to guess at — a timer over the page listing is what gets built instead.
 
 Reading the flows back adds the resolved `outputExample` to every `cms-events` node, so a saved flow says what each of its event nodes receives.
 

@@ -22,6 +22,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 |---|---|
 | `mcp/docs/server/configuration` | You need a flag, an environment variable, or the precedence between them |
 | `mcp/docs/server/remote-mode` | Hosting one server for many agents over HTTP |
+| `mcp/docs/server/toolsets` | `cms_api_call` is not in your tool list, or you are choosing which tools to publish |
 | `mcp/docs/server/authentication` | Credentials are rejected, or you need to know how identity works |
 | `mcp/docs/server/api-catalog` | Searches find nothing, or `cms_whoami` shows catalog warnings |
 | `mcp/docs/server/knowledge-subsystem` | The documentation is degraded, or you want to run against a local copy |
@@ -81,33 +82,34 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/page-listing-filters` | Listing chosen pages by id, or narrowing a level of the tree by type or condition |
 | `mcp/docs/api/blocks` | Creating or attaching blocks |
 | `mcp/docs/api/block-types` | A dynamic block is empty, or you are configuring one |
-| `mcp/docs/api/similar-product-blocks` | Configuring a block that shows products similar to another |
+| `mcp/docs/api/similar-item-blocks` | Configuring a block that shows items similar to another |
 | `mcp/docs/api/menus` | Building navigation, or a menu reorganised itself |
 | `mcp/docs/api/menu-write-checks` | A menu write answers 400, 404 or 409, or you are choosing a menu identifier |
-| `mcp/docs/api/content-approval` | A page, product, menu or block write answers 409 APPROVAL_LOCKED or 403 APPROVAL_NOT_AUTHOR, or a saved record is not on the site |
+| `mcp/docs/api/content-approval` | A page, item, menu or block write answers 409 APPROVAL_LOCKED or 403 APPROVAL_NOT_AUTHOR, or a saved record is not on the site |
 | `mcp/docs/api/templates-and-previews` | Changing how something renders |
 | `mcp/docs/api/webp-previews` | Making a preview template write WebP previews, or a preview address that ends in `.webp` |
 | `mcp/docs/api/files-and-uploads` | Uploading files or referencing them from attributes |
 | `mcp/docs/api/project-file-library` | Listing every file of the project, finding where a file is used, grouping files into folders, or deleting many files at once |
 | `mcp/docs/api/file-versions` | Changing a file's content without changing its address, bringing back an earlier version, or renaming a file |
 | `mcp/docs/api/upload-file-name` | Uploading a file under a chosen name, or an upload refused with 409 |
-| `mcp/docs/api/bulk-image-cleanup` | Removing images from many products, pages or blocks at once, or deleting files nothing refers to |
+| `mcp/docs/api/bulk-image-cleanup` | Removing images from many items, pages or blocks at once, or deleting files nothing refers to |
 | `mcp/docs/api/content-api-reads` | A public read refuses, lags, or serves nothing |
 
 ## Catalogue
 
 | docId | Read it when |
 |---|---|
-| `mcp/docs/api/products` | Creating, updating or listing products |
-| `mcp/docs/api/product-price-types` | A product needs several prices (retail, wholesale), or a buyer sees or may order at another price than expected |
-| `mcp/docs/api/attribute-value-writes` | Changing one attribute value of a product, order, user or submission without sending the whole record |
-| `mcp/docs/api/product-statuses` | Setting whether a product is available |
-| `mcp/docs/api/product-relations` | Related, similar or recommended products |
+| `mcp/docs/api/items` | Creating, updating or listing items |
+| `mcp/docs/api/older-product-names` | A brief, an integration or the instance says product, or a product name you copied finds nothing |
+| `mcp/docs/api/item-price-types` | An item needs several prices (retail, wholesale), or a buyer sees or may order at another price than expected |
+| `mcp/docs/api/attribute-value-writes` | Changing one attribute value of an item, order, user or submission without sending the whole record |
+| `mcp/docs/api/item-statuses` | Setting whether an item is available |
+| `mcp/docs/api/item-relations` | Related, similar or recommended items |
 | `mcp/docs/api/filters` | Narrowing a listing, or configuring facets |
 | `mcp/docs/api/index-attributes` | A filter finds nothing, or a new value is missing from a list |
 | `mcp/docs/api/global-search` | Locating an entity by a word a human used, or building a site search on the public one |
 | `mcp/docs/api/attribute-value-search` | Finding which attribute, in which kind of record, holds a value a human gave you |
-| `mcp/docs/api/related-data` | Reading records of several sections in one call — a user's orders, a cart, who bought a product |
+| `mcp/docs/api/related-data` | Reading records of several sections in one call — a user's orders, a cart, who bought an item |
 | `mcp/docs/api/related-data-root-lists` | Listing, counting or grouping a whole entity in one call — orders per month, newest users |
 | `mcp/docs/api/file-content-search` | Finding a document by words written inside it, or a document search that returns nothing |
 | `mcp/docs/api/search-query-correction` | Correcting typos in a public search query, or a search that answered with a corrected query |
@@ -122,6 +124,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/order-storage-attributes` | Attribute values of an order storage itself, and why a storage ignores the attributeSetId you sent |
 | `mcp/docs/api/order-change-conflicts` | Changing an order someone else may be changing, and what a 409 on an order update means |
 | `mcp/docs/api/payments` | Payment accounts, sessions or refunds |
+| `mcp/docs/api/payment-account-edits` | Updating an account a colleague may be editing, or giving one attribute values |
 | `mcp/docs/api/discounts` | Discounts, coupons and how they combine |
 | `mcp/docs/api/coupon-uses-per-customer` | Capping how many times one customer may use a reusable coupon, or changing that cap later |
 | `mcp/docs/api/subscriber-discounts` | A discount only for newsletter subscribers, or which newsletters a user is subscribed to |
@@ -247,7 +250,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which permission does rolling back a record need | `mcp/docs/api/version-history#which-permission-each-call-needs` |
 | Why does reading a version history answer 403 | `mcp/docs/api/version-history#which-permission-each-call-needs` |
 | Why does a version history call answer 400 | `mcp/docs/api/version-history#which-records-have-a-version-history` |
-| Why does rolling back a status answer 400 or keep its default flag | `mcp/docs/api/version-history#rolling-back-a-product-or-order-status` |
+| Why does rolling back a status answer 400 or keep its default flag | `mcp/docs/api/version-history#rolling-back-an-item-or-order-status` |
 | Does rolling back an order storage bring back its payment accounts | `mcp/docs/api/version-history#rolling-back-an-order-storage` |
 | Why does pinning a version answer 400 | `mcp/docs/api/pinned-versions#refused-with-400-because-the-pin-limit-is-reached` |
 | How many versions of a record can be pinned | `mcp/docs/api/pinned-versions#how-the-number-of-pins-per-record-is-set` |
@@ -303,12 +306,14 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 
 | Question | Go to |
 |---|---|
-| Why does a page or product write answer 409 APPROVAL_LOCKED | `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval` |
+| Why does a page or item write answer 409 APPROVAL_LOCKED | `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval` |
 | Why does a write answer 403 APPROVAL_NOT_AUTHOR with every permission | `mcp/docs/api/content-approval#refused-with-403-on-a-draft-you-are-not-an-author-of` |
 | Why does creating or moving a page answer 403 APPROVAL_NOT_AUTHOR_HERE | `mcp/docs/api/content-approval#refused-with-403-when-creating-inside-a-flow` |
 | Why does a page saved in the admin answer 404 on the site | `mcp/docs/api/content-approval#why-a-saved-record-is-missing-from-the-site` |
 | Why is rolling back an import refused with 409 | `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval` |
-| Which pages and products are inside an approval flow | `mcp/docs/api/content-approval#which-records-are-inside-a-flow` |
+| Which pages and items are inside an approval flow | `mcp/docs/api/content-approval#which-records-are-inside-a-flow` |
+| How do I edit a published page without taking it offline | `mcp/docs/api/content-approval#editing-a-published-record-without-taking-it-offline` |
+| Which records are waiting for approval | `mcp/docs/api/content-approval#finding-records-by-approval-state` |
 | Are position changes blocked during approval | `mcp/docs/api/content-approval#changing-positions-is-never-locked` |
 | What does kind milestone mean on a version | `mcp/docs/api/version-history#autosaves-and-approval-milestones` |
 | Why did a rollback keep the blocks attached after the snapshot | `mcp/docs/api/version-history#autosaves-and-approval-milestones` |
@@ -318,6 +323,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 
 | Question | Go to |
 |---|---|
+| Why does saving flows answer 409 | `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration` |
+| How to send a revision header with an update | `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision` |
 | Why is what I just wrote missing from a list or a public read | `mcp/docs/api/index-attributes#when-a-written-value-becomes-searchable` |
 | How do I know when a value is public | `mcp/docs/api/index-attributes#how-to-tell-when-a-value-is-public` |
 | How far behind is indexing right now | `mcp/docs/api/index-attributes#how-far-behind-the-instance-is-right-now` |
@@ -335,6 +342,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which parameters filter and page the journal listing | `mcp/docs/api/journal#reading-the-journal` |
 | Why did deleting a menu item leave its children behind | `mcp/docs/api/menus#delete-a-menu-or-an-item` |
 | Why did deleting a parent page not delete its children | `mcp/docs/api/pages#delete-a-page` |
+| How do I add a block to many pages without detaching others | `mcp/docs/api/blocks#adding-a-block-to-many-pages-or-items-at-once` |
 | Why did my block attachment by marker fail | `mcp/docs/api/pages#attaching-blocks` |
 | Why is my block still nested after I sent blockPages | `mcp/docs/api/blocks#a-bare-page-id-in-blockpages-keeps-the-nesting` |
 | Why does clearing the journal answer 400 | `mcp/docs/api/journal#clearing-the-journal-needs-an-explicit-window` |
@@ -348,7 +356,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why did my order update answer 409 | `mcp/docs/api/order-change-conflicts#what-a-409-on-an-order-update-means` |
 | Why did my order edit lose a quantity someone else had changed | `mcp/docs/api/order-change-conflicts#leaving-expectedversion-out-keeps-the-old-behaviour` |
 | Why does an order storage ignore the attributeSetId I sent | `mcp/docs/api/order-storage-attributes#two-set-fields-on-a-storage-mean-different-things` |
-| Why does an order storage ignore the attributeSetId I sent | `mcp/docs/api/orders#give-a-storage-attribute-values-of-its-own` |
+| Why does an order storage ignore the attributeSetId I sent | `mcp/docs/api/order-storage-attributes#two-set-fields-on-a-storage-mean-different-things` |
 | Why did my admin token stop working after another sign-in | `mcp/docs/api/journal#what-closes-a-session-record` |
 
 ## Answers about search and filters
@@ -360,7 +368,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does a listing answer 400 for an empty filter | `mcp/docs/api/interface-module-data#an-empty-filter-answers-400` |
 | How do I pin a value in a facet | `mcp/docs/api/filters#pinning-is-set-on-an-attribute-not-on-a-value` |
 | Why did a new value appear in my pinned facet by itself | `mcp/docs/api/filters#a-pinned-attribute-picks-up-new-values-on-its-own` |
-| Why is a hidden product missing from my filter | `mcp/docs/api/filters#hidden-pages-and-products-leave-a-public-filter` |
+| Why is a hidden item missing from my filter | `mcp/docs/api/filters#hidden-pages-and-items-leave-a-public-filter` |
 | Why is a discount missing from my public filter | `mcp/docs/api/filters#discounts-and-payment-methods-in-a-public-filter` |
 | Why does a search by meaning return nothing for a kind | `mcp/docs/api/index-attributes#why-a-search-by-meaning-finds-nothing-for-a-kind` |
 | Why does the site search return only five results | `mcp/docs/api/global-search#results-come-back-grouped-in-fives` |
@@ -380,7 +388,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Can a stored credential be found through the search | `mcp/docs/api/global-search#settings-records-the-admin-search-also-finds` |
 | Which attribute holds the value a human gave me | `mcp/docs/api/attribute-value-search#what-one-row-of-the-answer-means` |
 | Why does a two-letter value search find nothing | `mcp/docs/api/attribute-value-search#how-the-query-is-matched` |
-| How do I get a user's orders or a product's buyers in one call | `mcp/docs/api/related-data#the-four-calls-and-the-order-to-make-them` |
+| How do I get a user's orders or an item's buyers in one call | `mcp/docs/api/related-data#the-four-calls-and-the-order-to-make-them` |
 | Why does a related-data plan answer 400 | `mcp/docs/api/related-data#why-a-plan-answers-400` |
 | How do I count orders per month or group records | `mcp/docs/api/related-data-root-lists#grouping-root-records` |
 
@@ -390,11 +398,11 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 |---|---|
 | Why did my attributes come back empty | `mcp/docs/api/attribute-sets#two-levels-always` |
 | Does an empty `attributeValues` mean no values or not published yet | `mcp/docs/api/index-attributes#what-issync-tells-you-and-what-attributevalues-does-not` |
-| How long do I keep re-reading while `isSync` is false | `mcp/docs/api/index-attributes#an-unpublished-product-can-be-missing-rather-than-empty` |
+| How long do I keep re-reading while `isSync` is false | `mcp/docs/api/index-attributes#an-unpublished-item-can-be-missing-rather-than-empty` |
 | How do I read one attribute value without the set | `mcp/docs/api/attribute-sets#reading-one-value-by-its-attribute-marker` |
 | How do I change one value of an order, a user or a submission | `mcp/docs/api/attribute-value-writes#writing-form-values-of-orders-users-and-submissions` |
 | Why did a batch of value writes change nothing | `mcp/docs/api/attribute-value-writes#a-batch-write-is-all-or-nothing` |
-| Why does a product update answer 409 after a value write | `mcp/docs/api/attribute-value-writes#a-value-write-moves-the-product-revision` |
+| Why does an item update answer 409 after a value write | `mcp/docs/api/attribute-value-writes#a-value-write-moves-the-item-revision` |
 | Why are my validators empty when a site reads the form | `mcp/docs/api/attribute-sets#two-reads-two-answers` |
 | How do I put an image or a colour on a list option | `mcp/docs/api/list-options-and-extra-values#extra-values-sit-in-extended-with-no-locale-key` |
 | Why does the panel show one selected option out of four | `mcp/docs/api/list-options-and-extra-values#several-selected-options-need-multiselect` |
@@ -409,18 +417,23 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 
 | Question | Go to |
 |---|---|
-| Where is the product list operation and why does it want `langCode` | `mcp/docs/api/products#listing-products` |
+| Where is the item list operation and why does it want `langCode` | `mcp/docs/api/items#listing-items` |
 | How do I create a menu with its pages | `mcp/docs/api/menus#creating-a-menu-with-its-pages` |
 | Why did my menu arrive with more items than it has | `mcp/docs/api/menus#parent-references-are-polymorphic` |
 | Why is a hidden page missing from my menu | `mcp/docs/api/menus#why-a-hidden-page-is-missing-from-a-public-menu` |
 | How do I set the order of menu items | `mcp/docs/api/menus#ordering-items` |
 | How do I move an admin section to another menu group | `mcp/docs/api/module-groups#moving-a-section-to-another-group` |
 | Why did a section stay in its group after a module update | `mcp/docs/api/module-groups#moving-a-section-to-another-group` |
-| How do I order products on a page and why did my reorder do nothing | `mcp/docs/api/pages#ordering-products-on-a-page` |
-| Why is my product price still the old number | `mcp/docs/api/products#prices-and-the-price-attribute` |
-| Why does a buyer see a different price than the admin | `mcp/docs/api/product-price-types#which-price-a-buyer-gets` |
-| Why is an order refused at a price the product has | `mcp/docs/api/product-price-types#ordering-at-a-price-the-buyer-is-not-bound-to` |
-| How do I sort products by a wholesale price | `mcp/docs/api/product-price-types#sorting-a-product-list-by-a-price-type` |
+| How do I order items on a page and why did my reorder do nothing | `mcp/docs/api/pages#ordering-items-on-a-page` |
+| Why does granting a product permission answer 400 | `mcp/docs/api/older-product-names#granting-a-product-permission-answers-400` |
+| Where did the product operations or fields go | `mcp/docs/api/older-product-names#which-older-operations-the-item-ones-replace` |
+| Why does a product call say I lack a permission I hold | `mcp/docs/api/older-product-names#an-admin-lacks-a-product-permission-it-holds` |
+| Why does the index list no attributes for products | `mcp/docs/api/older-product-names#products-not-found-or-index-attributes-come-back-empty` |
+| Why does an item have no price field on the site | `mcp/docs/api/item-price-types#why-a-public-item-has-no-price-field` |
+| Why is my item price still the old number | `mcp/docs/api/items#prices-and-the-price-attribute` |
+| Why does a buyer see a different price than the admin | `mcp/docs/api/item-price-types#which-price-a-buyer-gets` |
+| Why is an order refused at a price the item has | `mcp/docs/api/item-price-types#ordering-at-a-price-the-buyer-is-not-bound-to` |
+| How do I sort items by a wholesale price | `mcp/docs/api/item-price-types#sorting-an-item-list-by-a-price-type` |
 
 ## Answers about files and previews
 
@@ -436,6 +449,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I bring back an earlier version of a file | `mcp/docs/api/file-versions#bringing-back-an-earlier-version` |
 | How do I rename a file without breaking links | `mcp/docs/api/file-versions#renaming-a-file` |
 | How do I give an uploaded file a readable name | `mcp/docs/api/upload-file-name#how-do-i-upload-a-file-under-a-name-i-choose` |
+| Why is my upload refused with 400 | `mcp/docs/api/files-and-uploads#which-files-an-upload-refuses` |
 | Why is my upload refused with 409 | `mcp/docs/api/upload-file-name#what-happens-when-the-name-is-already-taken` |
 | How do I upload a file through this server | `mcp/docs/server/cms-upload-file` |
 | Where does alt text for an image live | `mcp/docs/api/files-and-uploads#a-file-record-has-nowhere-to-keep-alt-text` |
@@ -503,10 +517,11 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why did an open session stop growing | `mcp/docs/api/admin-time-in-system#what-counts-as-time-in-the-system` |
 | Why can a disabled user not get back in with a code | `mcp/docs/api/disabling-a-user#only-an-administrator-turns-the-account-back-on` |
 
-## Answers about commerce and product blocks
+## Answers about commerce and item blocks
 
 | Question | Go to |
 |---|---|
+| Why does a payment account update answer 409 | `mcp/docs/api/payment-account-edits#why-does-an-account-update-answer-409` |
 | Why is my coupon working for everybody | `mcp/docs/api/discounts#which-operation-created-a-coupon-decides-its-reuse` |
 | How do I allow one use of a coupon per customer | `mcp/docs/api/coupon-uses-per-customer#set-a-per-customer-limit-when-creating-a-coupon` |
 | How do I change the usage limit of an existing coupon | `mcp/docs/api/coupon-uses-per-customer#change-or-remove-the-limit-of-an-existing-coupon` |
@@ -516,8 +531,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is a referral invitation refused | `mcp/docs/api/referral-program#why-an-invitation-is-refused` |
 | Why did a friend's first order not reward the inviter | `mcp/docs/api/referral-program#when-an-order-of-the-friend-counts-as-paid` |
 | Why is saving the referral reward group refused with 403 | `mcp/docs/api/referral-program#who-may-choose-the-reward-group` |
-| Why does my similar-products block answer 400 | `mcp/docs/api/similar-product-blocks#manual-or-automatic-decides-what-a-request-returns` |
-| Why is my similar-products block empty or short | `mcp/docs/api/similar-product-blocks#why-a-block-comes-back-short` |
+| Why does my similar-items block answer 400 | `mcp/docs/api/similar-item-blocks#manual-or-automatic-decides-what-a-request-returns` |
+| Why is my similar-items block empty or short | `mcp/docs/api/similar-item-blocks#why-a-block-comes-back-short` |
 | Why do two order statuses both say they are the default | `mcp/docs/api/order-statuses#which-axis-a-status-belongs-to` |
 | Why did my new order status land on the payment axis | `mcp/docs/api/order-statuses#which-axis-a-status-belongs-to` |
 | Where is the operation that transitions an order status | `mcp/docs/api/order-status-triggers#there-is-no-such-thing-as-a-transition` |

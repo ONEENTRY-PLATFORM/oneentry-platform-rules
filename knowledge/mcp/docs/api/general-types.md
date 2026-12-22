@@ -1,6 +1,6 @@
 # General types
 
-A general type classifies an entity: which kind of page this is, which kind of block, whether something is a product or a form or an order. Almost every create payload needs one.
+A general type classifies an entity: which kind of page this is, which kind of block, whether something is an item or a form or an order. Almost every create payload needs one.
 
 They are provisioned with the instance and their names are unique, so this is a read-and-pick exercise, never a create.
 
@@ -11,8 +11,8 @@ They are provisioned with the instance and their names are unique, so this is a 
 Expect these names on a provisioned instance:
 
 - Pages — `common_page`, `catalog_page`, `error_page`, `external_page`
-- Products — `product`, `product_preview`
-- Blocks — `common_block`, `product_block`, `similar_products_block`, plus one per dynamic block type
+- Items — `item`, `item_preview`
+- Blocks — `common_block`, `item_block`, `similar_items_block`, plus one per dynamic block type
 - Other — `form`, `order`, `service`, `discount`
 
 Read the list rather than trusting this one:
@@ -38,7 +38,7 @@ There is essentially no reason to create one. The set of types is what the admin
 For pages, the type decides how the page behaves rather than only how it is labelled:
 
 - `common_page` — an ordinary content page.
-- `catalog_page` — a page that lists products; the usual parent for products in a catalogue tree.
+- `catalog_page` — a page that lists items; the usual parent for items in a catalogue tree.
 - `error_page` — used for error responses on the site.
 - `external_page` — a navigation entry pointing somewhere outside the instance.
 
@@ -59,4 +59,4 @@ Each general type belongs to an admin module, which is what makes entities of th
 3. Check what an existing entity of that type looks like — it tells you which other fields the type expects.
 4. Build the payload, dry run, send, read back.
 
-→ `mcp/docs/api/blocks` · `mcp/docs/api/products`
+→ `mcp/docs/api/blocks` · `mcp/docs/api/items`

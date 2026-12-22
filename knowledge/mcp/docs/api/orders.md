@@ -9,7 +9,7 @@ Orders are the area where a careless write has real-world consequences, so treat
 ## What an order is made of
 
 - the **storage** it belongs to, which supplies its available statuses;
-- **products** with quantities and the prices they were bought at;
+- **items** with quantities and the prices they were bought at;
 - a **customer**, or a guest identity where guest ordering is allowed;
 - a **status** on each of its status axes;
 - **payment** information, where a payment was attached;
@@ -35,9 +35,9 @@ A storage's identifier is unique, because a storefront reaches its storage by th
 
 ## Create an order
 
-Creating an order through the Admin API is not the normal path — orders usually arrive from a storefront. When you do need to, expect to supply the storage, the products with their quantities and prices, the customer, and the initial status.
+Creating an order through the Admin API is not the normal path — orders usually arrive from a storefront. When you do need to, expect to supply the storage, the items with their quantities and prices, the customer, and the initial status.
 
-The prices are recorded on the order rather than looked up, which is what makes an order a historical record rather than a live calculation. Sending a price that does not match the product's current price is legitimate and sometimes correct; it is also how a mistake becomes permanent.
+The prices are recorded on the order rather than looked up, which is what makes an order a historical record rather than a live calculation. Sending a price that does not match the item's current price is legitimate and sometimes correct; it is also how a mistake becomes permanent.
 
 Dry run, and show the human the totals before sending.
 
@@ -89,16 +89,16 @@ GET  /orders-storage/{storageId}/refund/{id}           AdminOrdersStorageControl
 
 ## Previewing a refund before issuing one
 
-Both write bodies have the same shape: a `note`, and a `products` map keyed by the **catalog product id** — not by a line number and not by a marker.
+Both write bodies have the same shape: a `note`, and an `items` map keyed by the **catalog item id** — not by a line number and not by a marker.
 
 ```json
 { "note": "wrong size",
-  "products": { "118": { "quantity": 2 } } }
+  "items": { "118": { "quantity": 2 } } }
 ```
 
-The preview answers what would be taken and what would remain: `refundAmount`, `remainingProducts` (each `productId`, `quantity`, `originalPrice`), and the before-and-after totals as `oldTotalDue`, `newTotalDue`, `newTotalRaw`, `newTotalSumWithDiscount`, `oldBonusApplied`, `newBonusApplied` and `discountConfig`.
+The preview answers what would be taken and what would remain: `refundAmount`, `remainingItems` (each `itemId`, `quantity`, `originalPrice`), and the before-and-after totals as `oldTotalDue`, `newTotalDue`, `newTotalRaw`, `newTotalSumWithDiscount`, `oldBonusApplied`, `newBonusApplied` and `discountConfig`.
 
-Always preview first and quote `refundAmount` to the human before the real call. The amount is recomputed against the order's discounts, so it is not the product price times the quantity and cannot be worked out by hand.
+Always preview first and quote `refundAmount` to the human before the real call. The amount is recomputed against the order's discounts, so it is not the item price times the quantity and cannot be worked out by hand.
 
 ## What an issued refund answers
 
@@ -112,22 +112,22 @@ The real call answers `201`:
 
 `amount` is what was actually returned, and each entry of `succeeded` is one charge that gave money back. `status` is `success` when every charge behind the refund went through and `partial` when some did not — then `failed` lists those. Report a `partial` as partial; never as done.
 
-An order can be refunded more than once, a few products at a time, until what was ordered is used up. After that the next call answers `400 Refund amount should be > 0`. The history read lists every refund issued, each with its `id`, `status`, `amount`, `products` and `note` — read it before a second refund rather than trusting your memory of the first.
+An order can be refunded more than once, a few items at a time, until what was ordered is used up. After that the next call answers `400 Refund amount should be > 0`. The history read lists every refund issued, each with its `id`, `status`, `amount`, `items` and `note` — read it before a second refund rather than trusting your memory of the first.
 
 ## Refunding an order paid in stages
 
-An order paid in stages is refunded **by stage**, not by quantity. Each product entry names the stage markers to return in `stages`:
+An order paid in stages is refunded **by stage**, not by quantity. Each item entry names the stage markers to return in `stages`:
 
 ```json
 { "note": "deposit returned",
-  "products": { "118": { "stages": ["deposit"] } } }
+  "items": { "118": { "stages": ["deposit"] } } }
 ```
 
 Read the markers from `GET /api/admin/payments/stages/order/{id}`, which lists every stage with its `marker`, `value` and `status`. On such an order:
 
 - `quantity` answers `400` — it has no meaning there;
-- a product entry without `stages` answers `400`;
-- a marker the product does not have answers `400` naming it;
+- an item entry without `stages` answers `400`;
+- a marker the item does not have answers `400` naming it;
 - a stage that was never paid answers `5xx`, and nothing is written.
 
 So name only stages whose `status` reads `completed`, and preview first.
@@ -136,12 +136,12 @@ So name only stages whose `status` reads `completed`, and preview first.
 
 Four parts of that body fail quietly, and all four leave `refundAmount` smaller than you meant:
 
-- a product id the order does not contain contributes **nothing** — no error, no mention;
+- an item id the order does not contain contributes **nothing** — no error, no mention;
 - in the preview, a `quantity` higher than the number ordered is **clamped** to the ordered count, so asking for 11 of 10 previews 10 — the real refund refuses the same body with `400`;
 - `quantity` omitted, or `0`, selects nothing;
 - `stages` is for an order paid in stages; on an order paid in one charge it is ignored (the reverse is refused — see above).
 
-So a preview answering `refundAmount: 0` means the selection matched nothing — check the ids against the order's products before reading it as "there is nothing to refund". `products` must be present even when empty: a body carrying only `note` answers `5xx`.
+So a preview answering `refundAmount: 0` means the selection matched nothing — check the ids against the order's items before reading it as "there is nothing to refund". `items` must be present even when empty: a body carrying only `note` answers `5xx`.
 
 ## Why a refund answers 400 when its preview worked
 

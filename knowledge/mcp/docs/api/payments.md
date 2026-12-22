@@ -18,6 +18,10 @@ Every provider type can be connected once per instance. Creating an account of a
 
 An account's `identifier` is unique too. A create or update that reuses one held by another account answers `409`. Check a candidate first with `GET /api/admin/payments/accounts/marker-validation/{marker}` — it answers `valid: false` when the identifier is taken. Keeping an account's own identifier in an update is fine.
 
+An update can also be checked against a colleague's edit, and that refusal is a `409` too.
+
+→ `mcp/docs/api/payment-account-edits#why-does-an-account-update-answer-409`
+
 ## Never read or write credentials casually
 
 An account's configuration contains provider credentials. Two rules:

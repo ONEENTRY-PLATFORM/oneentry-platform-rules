@@ -21,6 +21,12 @@ It binds to loopback by default and prints one line to standard error on startup
 
 The transport is Streamable HTTP on `/mcp`: `POST` to initialise and to send requests, `GET` for the event stream, `DELETE` to close a session.
 
+## Remote mode publishes a different set of tools
+
+With `--http` the default toolset is `catalog`: one tool per common task, and no `cms_api_search` or `cms_api_call`. Start the server with `--toolset full` to publish the generic ones.
+
+→ `mcp/docs/server/toolsets`
+
 ## The audit log is mandatory here
 
 Remote mode refuses to start without `--audit`:
@@ -46,7 +52,7 @@ The process holds no credentials. Each client supplies its own when it initialis
 
 ## Why credentials are never tool arguments
 
-Anything an agent can pass as a tool argument, a prompt injection can also cause it to pass. Connection headers are set by the client when the transport is established, before any model output exists, so an instruction hidden in a page title or a product description cannot reach them.
+Anything an agent can pass as a tool argument, a prompt injection can also cause it to pass. Connection headers are set by the client when the transport is established, before any model output exists, so an instruction hidden in a page title or an item description cannot reach them.
 
 The same reasoning is why the password cannot be a command-line flag: argv is readable by other processes on the machine.
 

@@ -69,8 +69,8 @@ Tokens last five minutes, work once, and are bound to the exact arguments. Any c
 ## Unknown opId
 
 ```json
-{ "error": "Unknown opId \"AdminProductsController_getAll\". No request was sent.",
-  "didYouMean": ["AdminProductsController_findAll", "…"],
+{ "error": "Unknown opId \"AdminItemsController_getAll\". No request was sent.",
+  "didYouMean": ["AdminItemsController_findAll", "…"],
   "hint": "Operation ids come from cms_api_search — do not construct them by hand." }
 ```
 

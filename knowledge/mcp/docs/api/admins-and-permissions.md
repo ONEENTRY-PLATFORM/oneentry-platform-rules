@@ -90,7 +90,7 @@ Reads are gated the same way writes are. An account that holds no keys reads not
 | Forms | `forms.get` |
 | Events and their sender settings | `events.get` |
 | Blocks | `blocks.get` |
-| Products, hidden ones included, and related-product templates | `catalog.products.get` |
+| Items, hidden ones included, and related-item templates | `catalog.items.get` |
 | Filters | `filter.get` |
 | Subscription plans (a user's own subscriptions need `users.get`) | `subscriptions.get` |
 | Collections / the rows inside them | `collections.collection.get` / `collections.row.get` |
@@ -106,7 +106,7 @@ Helpers stay open. Checking whether an administrator login or email, a marker or
 
 The vocabulary is fixed at any moment but it is not frozen: keys are added to the platform over time, and an admin provisioned before a key existed does not hold it. Nobody is granted it retroactively.
 
-So an operation that worked for months can begin answering `403` while every neighbouring operation still succeeds — the account did not lose anything, the operation gained a requirement. `forms.data.read`, `pages.get`, `menu.get`, `journal.get`, `menu.delete`, `files.create`, `settings.aiAccounts.update`, `uiComponentConfigs.edit`, `settings.modules.get`, `discounts.updatePriority` (reordering discounts), `filter.items.remove` on `AdminFiltersController_replaceAttributeItems` when the attribute already holds items in that filter (an empty attribute still needs only `filter.items.add`), `filter.items.remove` on `AdminFiltersController_deleteAttributeConfig` (removing an attribute from a filter's config; registering or pinning it stays on `filter.items.add`), and the `catalog.products.*` field keys of a product update are keys where this is the usual explanation.
+So an operation that worked for months can begin answering `403` while every neighbouring operation still succeeds — the account did not lose anything, the operation gained a requirement. `forms.data.read`, `pages.get`, `menu.get`, `journal.get`, `menu.delete`, `files.create`, `settings.aiAccounts.update`, `uiComponentConfigs.edit`, `settings.modules.get`, `discounts.updatePriority` (reordering discounts), `filter.items.remove` on `AdminFiltersController_replaceAttributeItems` when the attribute already holds items in that filter (an empty attribute still needs only `filter.items.add`), `filter.items.remove` on `AdminFiltersController_deleteAttributeConfig` (removing an attribute from a filter's config; registering or pinning it stays on `filter.items.add`), and the `catalog.items.*` field keys of an item update are keys where this is the usual explanation.
 
 `AdminsController_getAllAvailablePermissionsKeys` returns every key the instance recognises. Compare it against the admin's own map: a key in that list but not in the map is a grant to ask for; a key in neither is one you have misremembered.
 

@@ -15,7 +15,7 @@ An upload is a **write**: it is refused at `--allow=read` before anything is rea
 ## Uploading a file from this machine
 
 ```text
-cms_upload_file { "path": "assets/mug.png", "type": "image", "entity": "product",
+cms_upload_file { "path": "assets/mug.png", "type": "image", "entity": "item",
                   "id": 512, "template": 3, "dryRun": true }
 ```
 
@@ -31,7 +31,7 @@ Local mode only. In remote mode the filesystem belongs to whoever hosts the serv
 
 ```text
 cms_import_file_from_url { "url": "https://source.example/img/mug.png",
-                           "type": "image", "entity": "product", "id": 512, "template": 3 }
+                           "type": "image", "entity": "item", "id": 512, "template": 3 }
 ```
 
 The server downloads the file and forwards it in one step, which is the whole of "take this picture from the customer's site into the CMS". `filename` overrides the name taken from the address.

@@ -11,7 +11,7 @@ Read it before you try to make an order change state, and before you go looking 
 Trigger names are a closed catalogue, and a key outside it is refused:
 
 ```text
-order.created            order.products_changed    order.reservation_expired
+order.created            order.items_changed    order.reservation_expired
 payment.link_created     payment.waiting           payment.authorized
 payment.partially_paid   payment.paid              payment.expired
 payment.canceled

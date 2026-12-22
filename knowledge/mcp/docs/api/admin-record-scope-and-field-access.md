@@ -23,7 +23,7 @@ The value follows the `pages.scope` rules: a non-empty list of whole positive id
 
 Flat areas also take one list per action, and discounts and blocks can be confined by type: `mcp/docs/api/admin-scope-by-action-and-type#how-to-give-separate-lists-for-view-change-and-delete`.
 
-A product is in scope when at least one of its categories is inside `catalog.scope`. A product with no category is outside it.
+An item is in scope when at least one of its categories is inside `catalog.scope`. An item with no category is outside it.
 
 A payment session is in scope when its order is in a storage inside `orders.storage.scope`. A session with no order, such as a subscription payment, is outside it. Session lists, the payment export and the payment stages of an order follow the same rule.
 
@@ -36,7 +36,7 @@ A scope governs reads as well as writes.
 - A record that does not exist answers the same `403`, so a refusal is not proof the record exists.
 - A bulk operation with one id outside the scope is refused whole, and nothing is changed.
 - A scoped account cannot create a new record in an area with a flat list, because the new record cannot be in its list. Pages and categories can be created under a parent inside the scope.
-- Creating a product, or changing its categories, needs every category it is placed in to be inside the scope.
+- Creating an item, or changing its categories, needs every category it is placed in to be inside the scope.
 - Slides follow `blocks.scope` through their block. Listing, reading, changing, deleting or creating a slide of a block outside the scope answers `403` with `SCOPE_DENIED`; a slide can be created in a block inside it.
 - Under `userGroups.scope`, a user update whose `groupIds` adds a group outside the scope answers `403` with `SCOPE_DENIED`, and nothing changes. Groups outside the scope that the user already holds are kept when `groupIds` leaves them out, so the account cannot remove them either.
 
@@ -88,7 +88,7 @@ Search results never match on a hidden attribute value either: a record found on
 
 A hidden field is not searchable, because a match would confirm its value.
 
-- The quick search of products, pages and blocks matches on the title only. With `localizeInfos` hidden for that area it answers `403` with `FIELD_DENIED`; use the paginated list instead.
+- The quick search of items, pages and blocks matches on the title only. With `localizeInfos` hidden for that area it answers `403` with `FIELD_DENIED`; use the paginated list instead.
 - The global search does not match on a hidden title, admin e-mail or page URL, and leaves that value out of the item. An item whose title is hidden carries the record's marker as `title`.
 - Filter items whose record has a hidden title come back with `localizeInfos: null`.
 

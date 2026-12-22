@@ -75,7 +75,7 @@ Do not add retry loops that re-send writes. Retry the **read**, if anything.
 
 ## What isSync tells you and what attributeValues does not
 
-Attribute values are published a moment after the write that carries them, and the boolean `isSync` on a product read is how you tell whether that has happened for the locale you asked for.
+Attribute values are published a moment after the write that carries them, and the boolean `isSync` on an item read is how you tell whether that has happened for the locale you asked for.
 
 | `isSync` | What it says about the requested locale |
 |---|---|
@@ -84,19 +84,19 @@ Attribute values are published a moment after the write that carries them, and t
 
 `true` is therefore conclusive and `false` is the only value that means "wait". Read it on the **admin read by id**, which answers with `attributesSets` — your values exactly as you wrote them, present from the first read whatever the flag says. Values in `attributesSets` beside `isSync: false` is the ordinary picture a second after a create: the write landed, the published copy has not caught up.
 
-An edit counts, not only the first publication. Changing a value on a product that is already published — or adding keys to its attribute set and filling them — turns the flag back to `false` until the new version publishes. So a populated `attributeValues` is not evidence on its own: beside `isSync: false` it is the previous version, and it can be missing keys you have already written successfully. Treat any read carrying `isSync: false` as provisional, whatever is in it, and judge completeness only once the flag is `true`.
+An edit counts, not only the first publication. Changing a value on an item that is already published — or adding keys to its attribute set and filling them — turns the flag back to `false` until the new version publishes. So a populated `attributeValues` is not evidence on its own: beside `isSync: false` it is the previous version, and it can be missing keys you have already written successfully. Treat any read carrying `isSync: false` as provisional, whatever is in it, and judge completeness only once the flag is `true`.
 
-A locale you never wrote answers `true` as well, because it declares nothing to publish. So `isSync` is per locale, not per product, and asking about a language the product has no values in is not a way to learn anything about the one it does.
+A locale you never wrote answers `true` as well, because it declares nothing to publish. So `isSync` is per locale, not per item, and asking about a language the item has no values in is not a way to learn anything about the one it does.
 
 On a public read, where the values arrive as `attributeValues`, the same flag splits an empty one: `attributeValues: {}` with `isSync: true` means the locale genuinely declares no values.
 
-→ `mcp/docs/api/products#listing-products`
+→ `mcp/docs/api/items#listing-items`
 
-## An unpublished product can be missing rather than empty
+## An unpublished item can be missing rather than empty
 
-Until publication catches up, the public side may not carry the product **at all** — the read by id answers `404` and the catalogue listing does not count it — rather than carrying it with an empty `attributeValues`. Which of the two you see depends on the instance, and nothing in either answer says which.
+Until publication catches up, the public side may not carry the item **at all** — the read by id answers `404` and the catalogue listing does not count it — rather than carrying it with an empty `attributeValues`. Which of the two you see depends on the instance, and nothing in either answer says which.
 
-That `404` is the trap. It reads exactly like a create that failed, and it is not one: confirm with the admin read by id, which shows the product and its `attributesSets` immediately. Never repeat the create over it — you get a duplicate and the original publishes a moment later anyway.
+That `404` is the trap. It reads exactly like a create that failed, and it is not one: confirm with the admin read by id, which shows the item and its `attributesSets` immediately. Never repeat the create over it — you get a duplicate and the original publishes a moment later anyway.
 
 `false` is also not guaranteed to become `true`. Where the attribute set is configured so that nothing in it is indexable, it stays `false` for good. Bound the loop by a small number of attempts with a pause between reads, then stop and report what is still `false` — do not keep reading, and do not rewrite the values to provoke it.
 
@@ -111,7 +111,7 @@ There is an operation returning the distinct values an indexed attribute current
 
 Global search and the per-kind `POST /{kind}/vector/search` routes match by meaning, and a kind whose records carry no vector answers global search with nothing at all. A per-kind route answers it with word matches only and says so with `lexicalOnly: true`.
 
-On a per-kind route the answer itself says which of the two it is: it carries `indexReady` beside `items` and `total`. All seven kinds do this — pages, discounts, users, admins, orders, form data and products. `true` means that kind and locale are covered and nothing matched the wording. `false` means nothing is covered there yet and no matching was attempted — report it as "this kind is not covered yet", never as "no results", and expect it back at once where a real search takes noticeably longer. The field follows the locale you asked for, so a kind covered in one language can answer `false` in another.
+On a per-kind route the answer itself says which of the two it is: it carries `indexReady` beside `items` and `total`. All seven kinds do this — pages, discounts, users, admins, orders, form data and items. `true` means that kind and locale are covered and nothing matched the wording. `false` means nothing is covered there yet and no matching was attempted — report it as "this kind is not covered yet", never as "no results", and expect it back at once where a real search takes noticeably longer. The field follows the locale you asked for, so a kind covered in one language can answer `false` in another.
 
 Global search does not carry the field. For it, the coverage report below is the way to tell an uncovered kind from a genuine miss.
 
@@ -129,7 +129,7 @@ Global search does not carry the field. For it, the coverage report below is the
 
 After the instance's plan changes, the instance prepares every record again for the model of the new plan: `vectorized` drops and climbs back while that runs, and the per-kind routes answer with `lexicalOnly: true` until a kind is nearly done. On a large catalogue that takes hours, not minutes.
 
-The `vectorized` and `total` sitting beside `byTable` count products alone. Read the per-kind entries instead — the two outer numbers can look complete while a whole kind is uncovered.
+The `vectorized` and `total` sitting beside `byTable` count items alone. Read the per-kind entries instead — the two outer numbers can look complete while a whole kind is uncovered.
 
 → `mcp/docs/api/global-search`
 
@@ -196,8 +196,8 @@ Judge progress by `GET /index-attributes/health` instead, which reports it per k
 - **Reading unmoving queue counters as indexing being stuck.** They cover one stage. Check `lastIndexedAt` per kind before concluding anything.
 - **Assuming indexing is instant after marking an attribute.** Existing values are picked up progressively.
 - **Reading an empty search by meaning as no match.** Check the coverage for that kind first.
-- **Reading an empty `attributeValues` as "this product has no values".** Look at `isSync` before concluding either way.
-- **Reading a `404` on the public side as a failed create.** The product may not be published yet; confirm on the admin read by id.
+- **Reading an empty `attributeValues` as "this item has no values".** Look at `isSync` before concluding either way.
+- **Reading a `404` on the public side as a failed create.** The item may not be published yet; confirm on the admin read by id.
 - **Polling until `isSync` turns `true`.** It may never turn. Bound the attempts and report what is still `false`.
 
 → `mcp/docs/api/verification-recipes`

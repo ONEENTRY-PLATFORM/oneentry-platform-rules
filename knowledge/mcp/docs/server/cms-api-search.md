@@ -38,14 +38,14 @@ Practical consequence: **path fragments are the strongest signal**. Searching `m
 ## Phrasing a query
 
 - Start with the bare entity name: `menus`, `orders`, `attributes sets`. This is the reliable first move when you do not yet know the vocabulary.
-- Add the action as a separate word: `orders refund`, `menu position`, `product import`.
+- Add the action as a separate word: `orders refund`, `menu position`, `item import`.
 - Use a path fragment when you know one: `users/groups`.
 - Do not phrase it as a sentence. There is no natural-language understanding here — extra words only add weak matches.
 
 ## Filtering
 
 ```json
-{ "query": "products", "mutating": false, "limit": 30 }
+{ "query": "items", "mutating": false, "limit": 30 }
 ```
 
 `mutating: false` is the safest way to explore an unfamiliar area: it lists everything you can call without any policy question arising.
@@ -76,7 +76,7 @@ If every search returns nothing and the tag list is empty too, the catalog itsel
 Ids follow a visible pattern, which makes guessing tempting and wrong. A hand-made id is refused with a "did you mean" list:
 
 ```text
-Unknown opId "AdminProductsController_getAll". No request was sent.
+Unknown opId "AdminItemsController_getAll". No request was sent.
 ```
 
-There is no `GET /products` list operation, the real one is `POST /products/all`, and no amount of pattern-matching gets you there. Search, then describe, then call.
+There is no `GET /items` list operation, the real one is `POST /items/all`, and no amount of pattern-matching gets you there. Search, then describe, then call.

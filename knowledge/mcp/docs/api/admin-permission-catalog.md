@@ -73,7 +73,7 @@ Two operations that any signed-in administrator could call now each require thei
 
 | Operation | Key |
 |---|---|
-| `AdminBlocksController_setVisibility` — show or hide one product in a similar-products block | `blocks.switching` |
+| `AdminBlocksController_setVisibility` — show or hide one item in a similar-items block | `blocks.switching` |
 | `AdminSystemController_positionsMaintenance` | `system.maintenance` |
 
 Without the key they answer `403` with `code: PERMISSION_DENIED`, and nothing changes. Administrators that already held other keys hold these too. An account created with an empty map does not.

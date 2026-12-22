@@ -10,19 +10,19 @@ They are provisioned with the instance. You configure them; you do not create th
 
 | Type | What it shows |
 |---|---|
-| Frequently ordered | Products commonly bought together with a given product |
+| Frequently ordered | Items commonly bought together with a given item |
 | Slider | A configured sequence of slides |
-| Trending | Products with the most current activity |
-| Recently viewed | Products this visitor looked at |
-| Repeat purchase | Products this customer has bought before |
-| Personal recommendations | Products chosen for this visitor |
-| Cart complement | Products that go with what is in the cart |
-| Cart similar | Products similar to what is in the cart |
-| Wishlist similar | Products similar to what is on the wishlist |
+| Trending | Items with the most current activity |
+| Recently viewed | Items this visitor looked at |
+| Repeat purchase | Items this customer has bought before |
+| Personal recommendations | Items chosen for this visitor |
+| Cart complement | Items that go with what is in the cart |
+| Cart similar | Items similar to what is in the cart |
+| Wishlist similar | Items similar to what is on the wishlist |
 
-The similar-products type on a product page belongs with them whenever it is configured to compute its result. It has settings of its own, shared with the two above that work from a cart and a wishlist.
+The similar-items type on an item page belongs with them whenever it is configured to compute its result. It has settings of its own, shared with the two above that work from a cart and a wishlist.
 
-→ `mcp/docs/api/similar-product-blocks`
+→ `mcp/docs/api/similar-item-blocks`
 
 Each has a general type of its own, so a block of one of these kinds is created like any other block — with that type — and then configured.
 
@@ -52,13 +52,13 @@ The reliable approach: read a working block of the same type on the same instanc
 
 Each of these types carries its own limit, and the block's setting is the **ceiling**: a request may ask for fewer, never for more. So a request that asks for forty against a block set to twelve gets twelve, with nothing in the response to say it was capped.
 
-Not sending a limit means "use the block's setting" — it is not the same as sending its default. The similar-products type inverts the rule whenever it computes its result rather than serving a hand-picked shelf: there the block's item count is the **default**, and a request may ask for more than it. Send nothing and you get the block's own number; a block that has none falls back to an internal one. The inversion is deliberate — one such block serves several layouts at once, so its item count describes the usual shelf rather than a bound on matching.
+Not sending a limit means "use the block's setting" — it is not the same as sending its default. The similar-items type inverts the rule whenever it computes its result rather than serving a hand-picked shelf: there the block's item count is the **default**, and a request may ask for more than it. Send nothing and you get the block's own number; a block that has none falls back to an internal one. The inversion is deliberate — one such block serves several layouts at once, so its item count describes the usual shelf rather than a bound on matching.
 
 ## A result can come from the fallback instead
 
-The frequently-ordered type answers with `fallbackUsed`. When it is `true`, nothing was found that was actually bought alongside the product in question, and the block fell back to what sells most.
+The frequently-ordered type answers with `fallbackUsed`. When it is `true`, nothing was found that was actually bought alongside the item in question, and the block fell back to what sells most.
 
-That is the fastest answer to "why are these suggestions unrelated": the block is working, the order history simply has nothing to say about that product yet. Report it rather than reconfiguring the block.
+That is the fastest answer to "why are these suggestions unrelated": the block is working, the order history simply has nothing to say about that item yet. Report it rather than reconfiguring the block.
 
 ## Context dependent output
 
@@ -68,15 +68,15 @@ So "the block is empty" from an admin's own browser is usually correct behaviour
 
 ## Previewing a block
 
-There is a preview operation that returns what a block would produce, and it accepts a simulated context — a target product, a simulated visitor, cart or wishlist contents, and audience overrides.
+There is a preview operation that returns what a block would produce, and it accepts a simulated context — a target item, a simulated visitor, cart or wishlist contents, and audience overrides.
 
 Three things to know:
 
 - It requires a specific admin permission. Without it the preview answers 403 while the rest of the block operations work.
 - Its response reports which audience rule was applied, whether a fallback was used, and any warnings. Those warnings are the fastest route to why a block is empty.
-- It also reports, card by card, which selection signals put each product there — matched attributes and how many, closeness to the source, whether the product sits in the source's own section, how many orders it shared with the source, which cart item produced it. Read that before changing settings: it distinguishes a block filled by the rule you wrote from one filled by a substitution.
+- It also reports, card by card, which selection signals put each item there — matched attributes and how many, closeness to the source, whether the item sits in the source's own section, how many orders it shared with the source, which cart item produced it. Read that before changing settings: it distinguishes a block filled by the rule you wrote from one filled by a substitution.
 
-A block whose contents are computed per source product needs that source passed in, otherwise the preview answers empty and says so in the warnings rather than failing. A block whose contents are hand-picked ignores the source and previews the shelf.
+A block whose contents are computed per source item needs that source passed in, otherwise the preview answers empty and says so in the warnings rather than failing. A block whose contents are hand-picked ignores the source and previews the shelf.
 
 ```text
 cms_api_search { "query": "blocks preview" }
@@ -90,7 +90,7 @@ Four things about that list decide the outcome, and none is visible in the schem
 
 - **The first matching rule wins.** The rules are scanned in the order they are stored; the rest are not consulted. They do not combine, so a second rule cannot narrow the first — write one rule per audience, in the order you want them tried.
 - **A rule naming no sections is skipped entirely.** It does not mean "applies everywhere". An empty list is how a rule silently stops doing anything.
-- **The sections a rule names are exact**, and do not include what sits under them. Naming a branch keeps only the products attached to that branch page itself, which for a grouping page is usually none — the block then answers empty for exactly the audience the rule was written for. List the sections the products actually sit in.
+- **The sections a rule names are exact**, and do not include what sits under them. Naming a branch keeps only the items attached to that branch page itself, which for a grouping page is usually none — the block then answers empty for exactly the audience the rule was written for. List the sections the items actually sit in.
 - **A rule applies whether the block's contents are hand-picked or computed.** A shelf you assembled by hand is filtered for the visitor the same way a computed one is, so a rule you added for one block type behaves the same on the others.
 
 When a rule matches, the visitor sees the block narrowed to that rule's sections. When none matches, the block answers unfiltered — and so does a visitor whose attribute holds no value, unless a rule tests for presence or absence, which such a visitor can still match.

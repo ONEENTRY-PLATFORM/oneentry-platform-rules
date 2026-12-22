@@ -27,7 +27,7 @@ Titles and descriptive content live under `localizeInfos`, keyed by locale code:
 { "localizeInfos": { "en_US": { "title": "Summer sale" } } }
 ```
 
-Required on a product, effectively required on a page. Never hardcode `en_US`: read the active locales and write every one the content is meant to appear in. The one structure that is **not** locale keyed is an option's extra value.
+Required on an item, effectively required on a page. Never hardcode `en_US`: read the active locales and write every one the content is meant to appear in. The one structure that is **not** locale keyed is an option's extra value.
 
 → `mcp/docs/api/locales`
 
@@ -75,7 +75,7 @@ Blocks, forms, menus, templates, general types and modules carry a `marker` or `
 
 Every instance arrives populated: user groups, modules, general types, attribute set and field types, locales, block types, the singleton settings. **List first, create second** — the dangerous duplicates (user groups, modules, attribute set types, settings) succeed silently.
 
-Two lists start **empty**: product statuses and template previews. Nothing reports their absence, yet without them no product is sellable and no upload gets a preview. There, create.
+Two lists start **empty**: item statuses and template previews. Nothing reports their absence, yet without them no item is sellable and no upload gets a preview. There, create.
 
 → `mcp/docs/api/baseline-data`
 
@@ -103,14 +103,14 @@ One route works and the obvious alternative does not.
 
 - **Create a form** — wrapped in `newForm`, with `type`; nothing else reports it missing.
 - **Replace an attribute set schema** — the schema object itself. Wrapped as `{ "schema": … }` it answers 200 and destroys it.
-- **Update a product** — never send `forms`; the schema takes it, the save does not.
+- **Update an item** — never send `forms`; the schema takes it, the save does not.
 - **Create a menu** — `pagesIds` is a flat set; nesting and labels come later.
-- **Set a product status** — `statusId`, in the product update or in bulk `set-status`.
+- **Set an item status** — `statusId`, in the item update or in bulk `set-status`.
 - **Upload a file** — `cms_upload_file` or `cms_import_file_from_url`; `cms_api_call` sends JSON only.
 
-## List products and other calls whose input is split
+## List items and other calls whose input is split
 
-`POST /products/all` is the only way to list products, and its input is split: **paging and `langCode` in the query, the body an array of filters** — `[]` for none. Sent in the body they are ignored, and the 400 blames `langCode` for a value you never sent. Copy `example` from `cms_api_describe` whole, and prefer `curatedBody` where it appears.
+`POST /items/all` (`/products/all` on older instances) is the only way to list items, and its input is split: **paging and `langCode` in the query, the body an array of filters** — `[]` for none. Sent in the body they are ignored, and the 400 blames `langCode` for a value you never sent. Copy the described `example` whole.
 
 A 5xx outside these two lists means stop and report it, with the operation id and the request.
 
@@ -118,7 +118,7 @@ A 5xx outside these two lists means stop and report it, with the operation id an
 
 Two cases where the habit is not enough:
 
-- **A batch write** can miss one entity while every response reports success. Re-read **all** of them — for products, by ids in one call — and retry the mismatches. Calculated values such as ratings arrive after a delay: wait, then check again.
+- **A batch write** can miss one entity while every response reports success. Re-read **all** of them — for items, by ids in one call — and retry the mismatches. Calculated values such as ratings arrive after a delay: wait, then check again.
 - **A field that exists for the admin panel** — an option's extra value, a field setting — comes back from every read exactly as sent, while the panel still shows it empty. Get a human to look, or report the check as incomplete and say what is unverified.
 
 → `mcp/docs/api/bulk-content-migration#panel-facing-fields-cannot-be-verified-by-reading`

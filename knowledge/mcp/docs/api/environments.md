@@ -73,7 +73,7 @@ So `dev_env` and `stage2` are names; `Dev_env`, `1env`, `dev-env`, `dev__env` an
 
 ## What the two sets share and what they do not
 
-Separate per environment: pages, products, blocks, menus, forms and their submissions, visitors, orders, attribute sets — content and operational records alike. Each answers its own listings, and an id means nothing outside the set it came from.
+Separate per environment: pages, items, blocks, menus, forms and their submissions, visitors, orders, attribute sets — content and operational records alike. Each answers its own listings, and an id means nothing outside the set it came from.
 
 The sender address of event e-mails is separate too. A write that names an environment changes the sender for that environment only; the main set and the other environments keep theirs. Read it back in the environment that will send the mail.
 
@@ -91,7 +91,7 @@ Deleting an environment gives that space back. Once the removal finishes, the fi
 
 → `mcp/docs/api/settings#the-record-limit-and-what-it-feels-like`
 
-→ `mcp/docs/api/files-and-uploads#no-file-type-is-refused`
+→ `mcp/docs/api/files-and-uploads#which-files-an-upload-refuses`
 
 ## Application tokens belong to one environment
 

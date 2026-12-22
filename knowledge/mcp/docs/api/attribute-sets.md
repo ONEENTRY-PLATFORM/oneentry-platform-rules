@@ -2,13 +2,13 @@
 
 An attribute set is the schema attached to an entity: which custom fields it has, of which types, with which markers. You cannot write attribute values correctly without reading the set first.
 
-This is where most failed payloads on this API come from, so read it before your first product or page write.
+This is where most failed payloads on this API come from, so read it before your first item or page write.
 
 → `mcp/docs/server/payload-conventions#attributessets-is-two-levels-deep` · `mcp/docs/api/attribute-types`
 
 ## What a set is
 
-A named collection of attributes, belonging to an **attribute set type** that says what kind of entity it can be attached to — products, pages, blocks, forms, orders, users, groups, events, admins, discounts.
+A named collection of attributes, belonging to an **attribute set type** that says what kind of entity it can be attached to — items, pages, blocks, forms, orders, users, groups, events, admins, discounts.
 
 An entity references a set by `attributeSetId`. Every attribute in that set is a field the entity can carry.
 
@@ -42,7 +42,7 @@ There is one route that addresses a value by marker instead, and it is the only 
 
 `marker` is the attribute's **identifier inside the set** — not the `<type>_id<id>` key and not a position in the schema. The route resolves it against whatever set the record itself carries, which is why the caller does not need to know that set. `langCode` is a query parameter and falls back to `en_US` when omitted.
 
-`type` is a closed list: `products`, `pages`, `blocks`, `forms`, `events`, `templates`, `admins`. Any other value answers `400`. Users, orders, discounts and template previews are not reachable this way — read those entities whole.
+`type` is a closed list: `items`, `pages`, `blocks`, `forms`, `events`, `templates`, `admins`. Any other value answers `400`. Users, orders, discounts and template previews are not reachable this way — read those entities whole.
 
 Two answers look alike and mean different things:
 
@@ -57,7 +57,7 @@ Being authenticated is not enough. Reading a value of `admins` requires `admins.
 
 There are marker-addressed **writes** under `/system` as well, one for a single record and one for several. They are the counterpart of this read and not of an ordinary entity update: they name the set explicitly and take values as a locale-keyed list of marker, type and value. Read their shape with `cms_api_describe` before using one, and reach for the entity's own update when you are changing more than an attribute.
 
-Both writes require the update permission of the section named in `type` — the same key as an ordinary update of that entity: `catalog.products.update`, `pages.update`, `blocks.update`, `forms.update`, `events.update`, `settings.templates.update`, `settings.templatePreview.update`, `admins.update`. The multi-record write carries a `type` per item and is refused whole, changing nothing, when any one of them is not permitted.
+Both writes require the update permission of the section named in `type` — the same key as an ordinary update of that entity: `catalog.items.update`, `pages.update`, `blocks.update`, `forms.update`, `events.update`, `settings.templates.update`, `settings.templatePreview.update`, `admins.update`. The multi-record write carries a `type` per item and is refused whole, changing nothing, when any one of them is not permitted.
 
 Everything else in this document still holds. `attributesSets` on the entity itself is never keyed by marker, and no amount of marker support on these routes changes that.
 
@@ -96,7 +96,7 @@ Both differ between instances. Resolve them against the instance you are connect
 
 ## Attribute set types are provisioned
 
-The set types themselves — for products, pages, blocks, forms, users, groups, orders, events, admins, discounts, and a system one — come with the instance. Their names are **not unique**, so creating a duplicate succeeds silently and leaves an ambiguous type that resolution by name will then pick arbitrarily.
+The set types themselves — for items, pages, blocks, forms, users, groups, orders, events, admins, discounts, and a system one — come with the instance. Their names are **not unique**, so creating a duplicate succeeds silently and leaves an ambiguous type that resolution by name will then pick arbitrarily.
 
 Resolve by name and use what is there. Never create a set type.
 
@@ -274,7 +274,7 @@ The route also answers `404` for an unknown set and `400` when the body is not a
 
 The caller's own rights decide which records are written; the rest are skipped without an error, and `updated` counts only what was written:
 
-- records of a section are written only with that section's update permission (`catalog.products.update`, `pages.update`, `blocks.update`, `forms.update`, `users.update` and so on);
+- records of a section are written only with that section's update permission (`catalog.items.update`, `pages.update`, `blocks.update`, `forms.update`, `users.update` and so on);
 - with a record scope on the section (`catalog.scope`, `pages.scope`, …), only records inside it are written;
 - a `read` or `hidden` field rule on `attributesSets` or `localizeInfos` of the section leaves that part of each record as it was;
 - an attribute in `attributeIdentifiers` that the caller may only read or not see answers `403` with `code: FIELD_DENIED` and `fields` naming it, and nothing is written.
@@ -315,4 +315,4 @@ Report a `queued` copy as started, not as finished, until the status says otherw
 4. Dry run.
 5. Send, then **read the entity back by id** and confirm the values are present.
 
-→ `mcp/docs/api/products` · `mcp/docs/api/pages`
+→ `mcp/docs/api/items` · `mcp/docs/api/pages`

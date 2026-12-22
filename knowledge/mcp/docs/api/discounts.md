@@ -4,7 +4,7 @@ A discount reduces what a customer pays, according to conditions evaluated when 
 
 Discounts affect money, so treat every change here as a business decision that needs a human's agreement.
 
-→ `mcp/docs/api/orders` · `mcp/docs/api/products`
+→ `mcp/docs/api/orders` · `mcp/docs/api/items`
 
 ## The three enums
 
@@ -13,12 +13,12 @@ A discount payload is largely shaped by three closed vocabularies:
 | Field | Values |
 |---|---|
 | Discount type | `NONE`, `PERCENTAGE`, `FIXED_AMOUNT`, `FIXED_PRICE` |
-| Applicability | `TO_PRODUCT`, `TO_ORDER` |
+| Applicability | `TO_ITEM`, `TO_ORDER` |
 | Kind | `DISCOUNT`, `BONUS`, `PERSONAL_DISCOUNT` |
 
 `PERCENTAGE` takes a percentage off. `FIXED_AMOUNT` subtracts a sum. `FIXED_PRICE` replaces the price outright — the one most often chosen by mistake, because a "fixed" discount usually means the second.
 
-`TO_PRODUCT` applies per matching item; `TO_ORDER` applies once to the order total. The same numbers under the two settings produce very different amounts.
+`TO_ITEM` applies per matching item; `TO_ORDER` applies once to the order total. The same numbers under the two settings produce very different amounts.
 
 ## Finding the operations
 
@@ -31,13 +31,13 @@ Read a working discount on the instance before creating one. It is the fastest w
 
 ## Conditions decide what a discount applies to
 
-A discount carries conditions narrowing which products or orders it touches — selected products, selected categories, attribute comparisons, thresholds.
+A discount carries conditions narrowing which items or orders it touches — selected items, selected categories, attribute comparisons, thresholds.
 
 Two things follow:
 
 - Conditions over attributes work only on **indexed** attributes. A condition on a non-indexed attribute matches nothing, silently, and the discount appears not to work.
 - A discount with no conditions applies broadly. That is occasionally intended and usually not.
-- A category entry in a condition or in `exclusions` is `{"id": <category>, "isNested": <bool>}`. With `isNested: true` it covers the category and every subcategory below it; with `false` or omitted, only products placed directly in that category. Send `isNested: true` when the brief says "this section and everything in it".
+- A category entry in a condition or in `exclusions` is `{"id": <category>, "isNested": <bool>}`. With `isNested: true` it covers the category and every subcategory below it; with `false` or omitted, only items placed directly in that category. Send `isNested: true` when the brief says "this section and everything in it".
 - A `SUBSCRIBED` condition limits a discount to newsletter subscribers: `mcp/docs/api/subscriber-discounts#add-a-discount-for-subscribers`.
 
 → `mcp/docs/api/index-attributes`
@@ -48,9 +48,9 @@ Whether several discounts can apply to one order at the same time is an instance
 
 So the effect of adding a discount depends on the setting as well as on the discount. Check it before promising a human what the total will be.
 
-When discounts stack, `maxDiscountValue` caps the whole reduction, not each discount on its own: product discounts and order discounts together never take more than that percentage off the original price of the items. With a 30% cap, a product discounted by 30% gets nothing more from a 20% order discount. Predict a total from the cap first, then from the individual discounts.
+When discounts stack, `maxDiscountValue` caps the whole reduction, not each discount on its own: item discounts and order discounts together never take more than that percentage off the original price of the items. With a 30% cap, an item discounted by 30% gets nothing more from a 20% order discount. Predict a total from the cap first, then from the individual discounts.
 
-Gifts follow the same rule: only a discount that is applied gives its gift. With stacking off, that is the highest-priority discount of each product and the highest-priority order discount, so a lower-priority discount adds no gift even when its conditions match. `allowGiftStacking` is a separate setting and only decides what happens when several applied discounts give the same gift product: off, it is given once; on, its quantity adds up, one per discount. Different gift products from applied discounts are all given in both cases.
+Gifts follow the same rule: only a discount that is applied gives its gift. With stacking off, that is the highest-priority discount of each item and the highest-priority order discount, so a lower-priority discount adds no gift even when its conditions match. `allowGiftStacking` is a separate setting and only decides what happens when several applied discounts give the same gift item: off, it is given once; on, its quantity adds up, one per discount. Different gift items from applied discounts are all given in both cases.
 
 → `mcp/docs/api/settings`
 
@@ -80,7 +80,7 @@ If a human wants an existing order adjusted, that is a refund or a manual change
 
 1. Read an existing discount to see the shape.
 2. Choose the three enum values deliberately, and say in plain words what they mean before sending — "20% off each matching item" or "£5 off the order once".
-3. Add conditions, and check them against one product that should match and one that should not.
+3. Add conditions, and check them against one item that should match and one that should not.
 4. Provide localized labels for every active locale; customers see them.
 5. Dry run, show the human the resulting configuration, then send.
 
@@ -132,7 +132,7 @@ State the discount in words first: "fifteen per cent off the first order for som
 
 - **a coupon** is the gate — where coupons exist, the conditions apply only when one is used;
 - **single use** is `isReusable: false`, which either operation accepts — do not leave it to the default;
-- **conditions** narrow which products, categories or totals are touched.
+- **conditions** narrow which items, categories or totals are touched.
 
 One line to check before calling it configured: a discount that is not meant for everyone cannot have both `conditions` and its coupon list empty.
 
@@ -141,7 +141,7 @@ One line to check before calling it configured: a discount that is not meant for
 - **Choosing `FIXED_PRICE` when `FIXED_AMOUNT` was meant.** One sets the price, the other reduces it.
 - **Confusing per-item and per-order applicability.** Very different totals.
 - **Conditioning on a non-indexed attribute.** Silently matches nothing.
-- **Omitting `isNested` on a parent category.** The discount then skips every product in its subcategories.
+- **Omitting `isNested` on a parent category.** The discount then skips every item in its subcategories.
 - **Creating a discount with no conditions and no coupons.** It applies to everything, for everyone.
 - **Creating a coupon from a supplied code and calling it one-shot.** It is reusable unless you send `isReusable: false`.
 - **Leaving `isReusable` to the default when the brief says otherwise.** The two operations default in opposite directions.

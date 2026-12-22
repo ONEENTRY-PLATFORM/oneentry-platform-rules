@@ -2,14 +2,14 @@
 
 `PUT /api/admin/system/update-attribute-values` changes the value of one or more attributes on one record without sending the rest of it, and `PUT /api/admin/system/update-multiple-attribute-values` does the same for several records in one call. Both are permanently confirm-gated by this server: dry-run, show the target, then repeat with the token.
 
-Read this before changing a single value on a product, an order, a user or a form submission, or when a value write answers `400`.
+Read this before changing a single value on an item, an order, a user or a form submission, or when a value write answers `400`.
 
 → `mcp/docs/server/confirm-and-dry-run` · `mcp/operating-rules#attribute-values-are-two-level-and-locale-keyed`
 
 ## What one value write looks like
 
 ```json
-{ "type": "products", "id": 101, "attributeSetIdentifier": "dish",
+{ "type": "items", "id": 101, "attributeSetIdentifier": "dish",
   "attributeValues": { "en_US": [{ "marker": "weight", "type": "integer", "value": "280" }] } }
 ```
 
@@ -35,11 +35,11 @@ The attribute a user signs in with is refused: the write answers `400` saying th
 
 On success it answers one entry per item, echoing it with `updated: true`.
 
-## A value write moves the product revision
+## A value write moves the item revision
 
-Writing a value of a product counts as a change to it, so the product's `revision` grows. A product update sent afterwards with the `X-Product-Revision` you read before the value write answers `409` and writes nothing. Re-read the product and send its new `revision`.
+Writing a value of an item counts as a change to it, so the item's `revision` grows. An item update sent afterwards with the `X-Item-Revision` you read before the value write answers `409` and writes nothing. Re-read the item and send its new `revision`.
 
-→ `mcp/docs/api/products#update-a-product`
+→ `mcp/docs/api/items#update-an-item`
 
 ## When the new value can be read
 
@@ -50,6 +50,6 @@ Once the write has answered, a related-data plan over the record already returns
 - **Choosing the attribute set for an order or a user.** It is the set of the record's form; read `attributeSetIdentifier`.
 - **Changing a sign-in login here.** It answers `400`; use the user update.
 - **Retrying the valid half of a refused batch.** Nothing was written; resend the whole batch.
-- **Updating a product with the revision read before a value write.** It answers `409`.
+- **Updating an item with the revision read before a value write.** It answers `409`.
 
 → `mcp/docs/api/attribute-sets#two-levels-always` · `mcp/docs/api/forms-and-form-data#fields-are-attributes`

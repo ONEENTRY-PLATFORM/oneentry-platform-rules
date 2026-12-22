@@ -50,7 +50,7 @@ A public read answers `503` with a JSON body and a `Retry-After` header when too
 requests are in flight for the instance at that moment:
 
 ```text
-GET /api/content/products/103?langCode=en_US
+GET /api/content/items/103?langCode=en_US
   x-app-token: <app token>
   → 503 Retry-After: 1
     {"statusCode":503,"message":"Content API is temporarily overloaded, retry shortly"}
@@ -99,7 +99,7 @@ Under load a public call can answer `405` with a short HTML page instead of JSON
 route and method that answer normally moments later. It carries no `Retry-After`:
 
 ```text
-POST /api/content/products/vector/search?langCode=en_US
+POST /api/content/items/vector/search?langCode=en_US
   x-app-token: <app token>
   → 405 Content-Type: text/html
     <html><head><title>405 Not Allowed</title></head>…
@@ -123,7 +123,7 @@ limit from the one above: that one counts reads in flight at the same moment, th
 counts reads over a fixed window. Over the ceiling a read answers:
 
 ```text
-GET /api/content/products/103?langCode=en_US
+GET /api/content/items/103?langCode=en_US
   x-app-token: <app token>
   → 429 Retry-After: 10
     {"statusCode":429,"message":"Too many requests, retry after the indicated delay"}
@@ -181,7 +181,7 @@ So check the work through the public route the site itself will call, with the l
 
 ## A hidden page block or form answers 404
 
-The Content API does not serve a page, block or form whose `isVisible` is `false`, the same way it never serves a hidden product. A read by id, URL or marker answers `404` with the message of a record that does not exist, and so does every route under a hidden block's marker. Lists, menus, the blocks of a page or product, quick search and search by meaning leave the record out. The children route of a hidden page answers `404`; its visible children stay readable on their own.
+The Content API does not serve a page, block or form whose `isVisible` is `false`, the same way it never serves a hidden item. A read by id, URL or marker answers `404` with the message of a record that does not exist, and so does every route under a hidden block's marker. Lists, menus, the blocks of a page or item, quick search and search by meaning leave the record out. The children route of a hidden page answers `404`; its visible children stay readable on their own.
 
 - The Admin API still reads and edits the record. An admin read that works says nothing about the site.
 - A change of visibility, by hand or by a publication date, applies at once to reads by id, URL or marker. A list can show the previous state for a few seconds.

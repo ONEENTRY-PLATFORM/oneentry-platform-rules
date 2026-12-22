@@ -36,7 +36,7 @@ The admin panel socket may also send a `projectExport` event with `action` `comp
 
 ## What the project export archive contains
 
-- One CSV file per kind of data: pages, products, blocks, forms and their submissions, users, orders and their items, payments, discounts, menus and menu items, collections and their rows, templates, attribute sets and attributes, languages, settings.
+- One CSV file per kind of data: pages, items, blocks, forms and their submissions, users, orders and their items, payments, discounts, menus and menu items, collections and their rows, templates, attribute sets and attributes, languages, settings.
 - `README.csv` lists every file and every column with its meaning, the export date and the format version.
 - `files/` holds the uploaded files and images; a CSV cell that refers to a file holds its path inside the archive, such as `files/<name>`.
 
@@ -44,7 +44,7 @@ Files are UTF-8 with a byte-order mark, so spreadsheet programs keep non-Latin t
 
 ## How rows of a project export link to each other
 
-Every row has a `ref` column, an opaque id made for the export. Other files point at it: `parent` of a page or menu item, `categories` of a product, `pages` and `products` of a block, `form` and `user` of a submission, `user` of an order, `order` and `product` of an order item, `order` of a payment, `menu` and `page` of a menu item. A list of refs is separated by `;`.
+Every row has a `ref` column, an opaque id made for the export. Other files point at it: `parent` of a page or menu item, `categories` of an item, `pages` and `items` of a block, `form` and `user` of a submission, `user` of an order, `order` and `item` of an order item, `order` of a payment, `menu` and `page` of a menu item. A list of refs is separated by `;`.
 
 A `ref` stays the same between exports of an unchanged project, so two archives can be compared row by row. Internal ids never appear.
 

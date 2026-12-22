@@ -1,14 +1,14 @@
 # Rating forms and reviews
 
-Reviews and star ratings are a **form of type `rating`** bound to the entity being rated. The platform stores the reviews and calculates the average; a product carries no rating field of its own.
+Reviews and star ratings are a **form of type `rating`** bound to the entity being rated. The platform stores the reviews and calculates the average; an item carries no rating field of its own.
 
 Read this before writing a rating anywhere, and before importing reviews from another system. The settings that make a rating work live in a place searching for "rating" does not obviously lead to.
 
-→ `mcp/docs/api/forms-and-form-data` · `mcp/docs/api/products`
+→ `mcp/docs/api/forms-and-form-data` · `mcp/docs/api/items`
 
 ## Never store a rating as an entity attribute
 
-A `rating` attribute and a `reviews_count` attribute on a product are two numbers that go stale the moment a visitor writes a review, and they make the platform's own calculation disagree with the catalogue.
+A `rating` attribute and a `reviews_count` attribute on an item are two numbers that go stale the moment a visitor writes a review, and they make the platform's own calculation disagree with the catalogue.
 
 The rule is the general one: **if the platform can calculate it, it calculates it.** The site reads the aggregate; nothing multiplies, averages or counts on the way to a page. If such attributes exist from an earlier import, remove them — and remove the values they left on the entities, which outlive the attribute.
 
