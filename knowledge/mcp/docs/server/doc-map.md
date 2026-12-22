@@ -79,6 +79,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/list-options-and-extra-values` | A field a visitor picks from, or an option that needs an image or a colour |
 | `mcp/docs/api/general-types` | Creating an entity that needs a type |
 | `mcp/docs/api/pages` | Working with the page tree |
+| `mcp/docs/api/page-marker-addresses` | Reading pages by marker on the Content API |
 | `mcp/docs/api/page-listing-filters` | Listing chosen pages by id, or narrowing a level of the tree by type or condition |
 | `mcp/docs/api/blocks` | Creating or attaching blocks |
 | `mcp/docs/api/block-types` | A dynamic block is empty, or you are configuring one |
@@ -343,6 +344,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which parameters filter and page the journal listing | `mcp/docs/api/journal#reading-the-journal` |
 | Why did deleting a menu item leave its children behind | `mcp/docs/api/menus#delete-a-menu-or-an-item` |
 | Why did deleting a parent page not delete its children | `mcp/docs/api/pages#delete-a-page` |
+| How do I read a page by marker, and why does it answer 405 | `mcp/docs/api/page-marker-addresses` |
 | How do I add a block to many pages without detaching others | `mcp/docs/api/blocks#adding-a-block-to-many-pages-or-items-at-once` |
 | Why did my block attachment by marker fail | `mcp/docs/api/pages#attaching-blocks` |
 | Why is my block still nested after I sent blockPages | `mcp/docs/api/blocks#a-bare-page-id-in-blockpages-keeps-the-nesting` |
