@@ -1,14 +1,14 @@
-# Content approval of pages products menus and blocks
+# Content approval of pages items menus and blocks
 
-An instance can put pages, products, menus and blocks through content approval. A record inside an approval flow is checked by a moderator before the site shows it. This document covers how approval changes the ordinary write operations of those areas and what the site serves meanwhile. Flows, statuses, items and comments have their own operations, which you find with `cms_api_search { "query": "content-approval" }`.
+An instance can put pages, items, menus and blocks through content approval. A record inside an approval flow is checked by a moderator before the site shows it. This document covers how approval changes the ordinary write operations of those areas and what the site serves meanwhile. Flows, statuses, approval requests and comments have their own operations, which you find with `cms_api_search { "query": "content-approval" }`.
 
-Read it when a page, product, menu or block write answers `409 APPROVAL_LOCKED` or `403 APPROVAL_NOT_AUTHOR`, or a record saved through the Admin API is missing from the site.
+Read it when a page, item, menu or block write answers `409 APPROVAL_LOCKED` or `403 APPROVAL_NOT_AUTHOR`, or a record saved through the Admin API is missing from the site.
 
 → `mcp/docs/api/version-history#autosaves-and-approval-milestones` · `mcp/docs/api/environment-transfer#a-target-entity-under-approval-is-skipped`
 
 ## Which records are inside a flow
 
-A flow covers sections of the page tree for pages, catalog pages for products, and chosen menus and blocks. A record is inside the flow when it was created in a covered section after the flow existed, or moved into one later. Records that were already there when the flow was created stay outside it, and so does a record that is older than the flow and is moved into its section.
+A flow covers sections of the page tree for pages, catalog pages for items, and chosen menus and blocks. A record is inside the flow when it was created in a covered section after the flow existed, or moved into one later. Records that were already there when the flow was created stay outside it, and so does a record that is older than the flow and is moved into its section.
 
 A menu or block chosen in a flow joins it at once, in the flow's final status: it counts as published.
 
@@ -19,7 +19,7 @@ To see where a record stands, read `GET /content-approval/items/by-entity/{entit
 A record waiting in review, or published, cannot be changed. The call answers `409` with `code: APPROVAL_LOCKED` and changes nothing:
 
 - update and delete, one record or many at once;
-- visibility, publication schedule, page config, product status, template and category moves, removing a product from a category;
+- visibility, publication schedule, page config, item status, template and category moves, removing an item from a category;
 - writes of attribute values;
 - adding, changing or removing a custom menu item;
 - rolling back to an earlier version.
@@ -50,7 +50,7 @@ The ordinary reads of the record show the published content the whole time. Read
 
 ## Finding records by approval state
 
-On newer instances the admin lists of products, pages, blocks and menus return `approval` on each record: the status, `isFinal`, and `newVersion: true` while a new version is being prepared. It is `null` outside every flow. The same lists take `approvalStatusIds`, `approvalIsFinal` and `approvalNewVersion` in the query. A record with a new version in progress still counts as final in the `approvalIsFinal` filter, because the site serves it.
+On newer instances the admin lists of items, pages, blocks and menus return `approval` on each record: the status, `isFinal`, and `newVersion: true` while a new version is being prepared. It is `null` outside every flow. The same lists take `approvalStatusIds`, `approvalIsFinal` and `approvalNewVersion` in the query. A record with a new version in progress still counts as final in the `approvalIsFinal` filter, because the site serves it.
 
 ## Changing positions is never locked
 
@@ -64,14 +64,14 @@ No change to the permission map fixes this. The account has to be made an author
 
 ## Refused with 403 when creating inside a flow
 
-Creating a page or product in a section a flow covers is open only to the flow's authors and moderators. Any other account gets `403` with `code: APPROVAL_NOT_AUTHOR_HERE`, and nothing is created. A record an author creates there starts as a draft of the flow and does not show on the site.
+Creating a page or item in a section a flow covers is open only to the flow's authors and moderators. Any other account gets `403` with `code: APPROVAL_NOT_AUTHOR_HERE`, and nothing is created. A record an author creates there starts as a draft of the flow and does not show on the site.
 
-## Moving a page or product into a flow section
+## Moving a page or item into a flow section
 
 Moving a record into a section a flow covers puts it into the flow, when the record is newer than the flow. That holds for every way of moving:
 
 - a page: `PUT /pages/{id}` with a new `parentId`, `PUT /pages/move`, `PUT /pages/{id}/position`;
-- a product: `PUT /products/{id}` with new `productPages`, `POST /products/category/{id}/move`.
+- an item: `PUT /items/{id}` with new `itemPages`, `POST /items/category/{id}/move`.
 
 For an author or moderator the move succeeds. The record becomes a draft of the flow and disappears from the site until it is published. Any other account gets `403 APPROVAL_NOT_AUTHOR_HERE`, and nothing moves. Before such a move, tell the human the record will go offline.
 
@@ -80,14 +80,14 @@ For an author or moderator the move succeeds. The record becomes a draft of the 
 The Content API does not serve a record of a flow until it is published:
 
 - a read by id, URL or marker answers `404`, the same as a record that does not exist;
-- the children of a page, menus, quick search, the product list of a category and its `total` leave it out;
-- a product in a category page that is not published answers `404` as well, even when the product itself is outside every flow.
+- the children of a page, menus, quick search, the item list of a category and its `total` leave it out;
+- an item in a category page that is not published answers `404` as well, even when the item itself is outside every flow.
 
 The Admin API is unchanged and reads every record. An admin read that works says nothing about the site. Do not switch visibility or repeat the write to make the record appear. It appears when a moderator publishes it.
 
 ## Rolling back an import that holds a record under approval
 
-Deleting an import history entry checks every product, page and child page the entry would remove. One of them in review or published answers `409 APPROVAL_LOCKED`. A draft of a flow the caller is not an author of answers `403 APPROVAL_NOT_AUTHOR`. In both cases nothing is removed, including the records that are not locked.
+Deleting an import history entry checks every item, page and child page the entry would remove. One of them in review or published answers `409 APPROVAL_LOCKED`. A draft of a flow the caller is not an author of answers `403 APPROVAL_NOT_AUTHOR`. In both cases nothing is removed, including the records that are not locked.
 
 ## Common mistakes with approval
 

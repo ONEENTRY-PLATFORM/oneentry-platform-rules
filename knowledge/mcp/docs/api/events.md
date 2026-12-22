@@ -47,10 +47,10 @@ A template also has to say who it is for. `whom` must be one of four values, and
 ```json
 { "moduleId": 3,
   "localizeInfos": { "en_US": {
-    "title": "New product published",
-    "subject": "A new product is live",
-    "template": "<p>{{ product.title }} is now available.</p>",
-    "push": "{{ product.title }} is now available" } } }
+    "title": "New item published",
+    "subject": "A new item is live",
+    "template": "<p>{{ item.title }} is now available.</p>",
+    "push": "{{ item.title }} is now available" } } }
 ```
 
 `subject` is the mail subject, `template` the mail body, `push` the push body. A `mailing` field exists on the operation and carries the recurrence of a repeating mailing, nothing a human reads — a subject written there is stored and never used.

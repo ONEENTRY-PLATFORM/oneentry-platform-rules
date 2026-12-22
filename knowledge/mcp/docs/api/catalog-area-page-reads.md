@@ -17,7 +17,7 @@ With `"admins.modules": ["catalog"]` and no `pages.get`, two reads answer `200`:
 
 These are exactly the rows a `catalog_page` listing returns, so a catalogue editor can walk the tree level by level with `parentId` and open any row it was shown.
 
-The area grants reading only. Writing products and categories still needs the matching `catalog.*` keys.
+The area grants reading only. Writing items and categories still needs the matching `catalog.*` keys.
 
 ## What stays behind pages.get
 
@@ -36,8 +36,8 @@ Grant the area and the write keys the editor needs, and leave `pages.get` out:
 ```json
 {
   "admins.modules": ["catalog"],
-  "catalog.products.create": true,
-  "catalog.products.update": true
+  "catalog.items.create": true,
+  "catalog.items.update": true
 }
 ```
 

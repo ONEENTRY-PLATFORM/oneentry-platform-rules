@@ -10,7 +10,7 @@ Read it before taking a snapshot or rolling a record back, and when one of these
 
 | Operation | Call | Does |
 |---|---|---|
-| `AdminEntityVersionsController_createVersion` | `POST /entity-versions` with `{"entityName": "products", "entityId": 12}` | stores the record as it is now |
+| `AdminEntityVersionsController_createVersion` | `POST /entity-versions` with `{"entityName": "items", "entityId": 12}` | stores the record as it is now |
 | `AdminEntityVersionsController_getVersions` | `GET /entity-versions/{entityName}/{entityId}` | lists the snapshots, newest first |
 | `AdminEntityVersionsController_getVersion` | `GET /entity-versions/{entityName}/{entityId}/{version}` | one snapshot; `404` when that version does not exist |
 | `AdminEntityVersionsController_restoreVersion` | `POST /entity-versions/{entityName}/{entityId}/{version}/restore` | overwrites the record with the snapshot |
@@ -21,9 +21,9 @@ Only the most recent snapshots are kept per record; older ones drop off as new o
 
 `entityName` takes exactly these values:
 
-`admins` · `attributes_sets` · `blocks` · `discounts` · `forms` · `menus` · `order_statuses` · `orders_storage` · `pages` · `payment_accounts` · `product_statuses` · `products` · `template_previews` · `templates` · `user_groups` · `users` · `users_auth_providers`
+`admins` · `attributes_sets` · `blocks` · `discounts` · `forms` · `menus` · `order_statuses` · `orders_storage` · `pages` · `payment_accounts` · `item_statuses` · `items` · `template_previews` · `templates` · `user_groups` · `users` · `users_auth_providers`
 
-An instance that calls products items takes `items` and `item_statuses` in place of `products` and `product_statuses`, and `catalog.items.*` keys in the tables below (`mcp/docs/api/product-and-item-names#products-not-found-or-index-attributes-come-back-empty`).
+An older instance takes `products` and `product_statuses` in place of `items` and `item_statuses`, and `catalog.products.*` keys in the tables below (`mcp/docs/api/older-product-names#products-not-found-or-index-attributes-come-back-empty`).
 
 Any other value answers `400` on all four operations, for every account. There is no other kind of record to snapshot; do not guess a name.
 
@@ -43,8 +43,8 @@ Taking a snapshot and rolling back need the **update** permission of that kind o
 | `orders_storage` | `orders.storage.get` | `orders.storage.update` |
 | `pages` | `pages.get` | `pages.update` |
 | `payment_accounts` | `payments.accounts.get` | `payments.accounts.update` |
-| `product_statuses` | `catalog.status.update` | `catalog.status.update` |
-| `products` | `catalog.products.get` | `catalog.products.update` |
+| `item_statuses` | `catalog.status.update` | `catalog.status.update` |
+| `items` | `catalog.items.get` | `catalog.items.update` |
 | `template_previews` | `settings.templatePreview.update` | `settings.templatePreview.update` |
 | `templates` | `settings.templates.update` | `settings.templates.update` |
 | `user_groups` | `userGroups.get` | `userGroups.update` |
@@ -65,21 +65,21 @@ A rollback is checked field by field against the keys an ordinary change of that
 |---|---|---|
 | `pages` | parent page | `pages.move` |
 | `pages` | visibility | `pages.switching` |
-| `products` | visibility | `catalog.products.switching` |
-| `products` | status | `catalog.products.editStatus` |
-| `products` | template | `catalog.products.setTemplate` |
+| `items` | visibility | `catalog.items.switching` |
+| `items` | status | `catalog.items.editStatus` |
+| `items` | template | `catalog.items.setTemplate` |
 
 Without the key the rollback answers `403` with `code: PERMISSION_DENIED` and the missing key in `permission`, and nothing is restored — not the guarded field, and not the other fields of the snapshot. A snapshot whose value for the field matches the current one needs no extra key. Ask for the key named in `permission`, then roll back again.
 
-## Rolling back a product or order status
+## Rolling back an item or order status
 
-A rollback of `product_statuses` or `order_statuses` follows the same rules as an ordinary update of that status:
+A rollback of `item_statuses` or `order_statuses` follows the same rules as an ordinary update of that status:
 
 - **The default flag is not rolled back.** `isDefault` keeps its current value, because only one status may be the default of a catalog or of an order storage axis. To change the default, update the status itself.
-- **A marker held by another status is refused.** When the snapshot's `identifier` now belongs to a different status, the rollback answers `400` with the same message as an update onto that marker (`Product's status with this identifier already exists` / `Order's status with this identifier already exists`), and nothing changes. Rename or delete the other status first.
+- **A marker held by another status is refused.** When the snapshot's `identifier` now belongs to a different status, the rollback answers `400` with the same message as an update onto that marker (`Item's status with this identifier already exists` / `Order's status with this identifier already exists`), and nothing changes. Rename or delete the other status first.
 - **Status maps follow the restored marker.** When rolling back an order status brings back an older `identifier`, every trigger of that storage's status map that pointed at the current marker is moved to the restored one, exactly as an update that renames the status does.
 
-→ `mcp/docs/api/order-status-triggers#where-the-status-maps-live` · `mcp/docs/api/product-statuses#what-making-a-status-the-default-changes`
+→ `mcp/docs/api/order-status-triggers#where-the-status-maps-live` · `mcp/docs/api/item-statuses#what-making-a-status-the-default-changes`
 
 ## Rolling back an order storage
 
@@ -99,7 +99,7 @@ Every snapshot in a list or a single read carries `kind`:
 
 Only autosaves count against the number of snapshots kept per record. Taking more drops the oldest autosaves and leaves the milestones in place, so a list can hold more snapshots than the limit.
 
-A snapshot of a page, product or block also records its links in `data._related`: for a page `blocks`, for a product `productPages` and `blocks`, for a block the `pages` it is on. This is for reading only. A rollback restores the record's own fields and leaves its links as they are now, so a block attached after the snapshot stays attached. Re-attach or detach by hand after the rollback.
+A snapshot of a page, item or block also records its links in `data._related`: for a page `blocks`, for an item `itemPages` and `blocks`, for a block the `pages` it is on. This is for reading only. A rollback restores the record's own fields and leaves its links as they are now, so a block attached after the snapshot stays attached. Re-attach or detach by hand after the rollback.
 
 A record in review or published cannot be rolled back; see `mcp/docs/api/content-approval#refused-with-409-because-the-record-is-under-approval`.
 

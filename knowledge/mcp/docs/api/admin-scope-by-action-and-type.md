@@ -52,7 +52,7 @@ Checking whether a marker is free is not a read of a record and is never refused
 | Key | Values |
 |---|---|
 | `discounts.types.scope` | `DISCOUNT`, `BONUS`, `PERSONAL_DISCOUNT` |
-| `blocks.types.scope` | block types such as `common_block`, `product_block`, `slider_block` |
+| `blocks.types.scope` | block types such as `common_block`, `item_block`, `slider_block` |
 
 The value is a list of types, or the same per-action object with types instead of ids. The full list of types for each key is in `scopes[].values` of `AdminsController_getPermissionsCatalog`.
 

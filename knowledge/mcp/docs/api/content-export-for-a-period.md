@@ -19,7 +19,7 @@ The key alone exports nothing. Each module also needs its own read keys, listed 
 | Module | Files | Keys needed |
 |---|---|---|
 | `pages` | `pages.csv` | `pages.get` |
-| `products` | `products.csv` | `catalog.products.get` |
+| `items` | `items.csv` | `catalog.items.get` |
 | `blocks` | `blocks.csv` | `blocks.get` |
 | `forms` | `forms.csv` | `forms.get` |
 | `formData` | `form_data.csv` | `forms.data.read` |
@@ -45,7 +45,7 @@ A requested module the admin cannot read is skipped silently. When none of the r
 
 The archive is built in the background, as with the project export.
 
-1. `AdminContentExportController_request` (`POST /api/admin/export/content`) with `{ "modules": ["pages", "products"], "dateFrom": "2026-11-01", "dateTo": "2026-11-30", "dateField": "updated" }` answers `202` with `id`, `status: "waiting"`, `modules`, `dateField`, `dateFrom` and `dateTo`.
+1. `AdminContentExportController_request` (`POST /api/admin/export/content`) with `{ "modules": ["pages", "items"], "dateFrom": "2026-11-01", "dateTo": "2026-11-30", "dateField": "updated" }` answers `202` with `id`, `status: "waiting"`, `modules`, `dateField`, `dateFrom` and `dateTo`.
 2. Poll `AdminContentExportController_get` (`GET /api/admin/export/content/{id}`) until `status` is `completed` or `failed`. The status values, `files` with row counts and `expiresAt` read as in the project export.
 3. `AdminContentExportController_download` (`GET /api/admin/export/content/{id}/download`) returns the ZIP.
 

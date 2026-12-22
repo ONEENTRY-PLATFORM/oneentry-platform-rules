@@ -14,7 +14,7 @@ Human-readable content sits under `localizeInfos`, keyed by locale:
 { "localizeInfos": { "en_US": { "title": "Summer sale", "content": "…" } } }
 ```
 
-Required when creating a product, and effectively required on pages — an entity with no localized title is unusable in the admin panel even where the API accepts it.
+Required when creating an item, and effectively required on pages — an entity with no localized title is unusable in the admin panel even where the API accepts it.
 
 Write every locale the instance has active. Content written for only one locale appears blank to anyone using another, bar the reads in `mcp/docs/api/locales#which-content-reads-fall-back-to-another-language`.
 
@@ -55,7 +55,7 @@ The defence is a habit, not a check: after creating or updating an entity with a
 Two different numbers, easy to confuse:
 
 - `attributeSetId` — which attribute set this entity uses. Read it from an existing entity of the same kind, or list the sets.
-- the attribute set **type** id — which audience the set belongs to, for instance products or pages. It is instance data, not a constant, and there is no lookup you can hardcode against.
+- the attribute set **type** id — which audience the set belongs to, for instance items or pages. It is instance data, not a constant, and there is no lookup you can hardcode against.
 
 Resolve both against the instance. An id copied from another instance points somewhere else or nowhere.
 
@@ -110,16 +110,16 @@ For those fields, copy the shape from the schema's `example`. Do not infer struc
 Reading an entity **by id** reflects your write immediately. Lists and search responses may not, for a few seconds.
 
 ```text
-POST  /products …            → 201, id 512
-POST  /products/all …        → 512 is not in the list yet
-GET   /products/512          → there it is
+POST  /items …            → 201, id 512
+POST  /items/all …        → 512 is not in the list yet
+GET   /items/512          → there it is
 ```
 
 That is normal, not a failure.
 
 ## What status a POST that only reads answers
 
-Many reads are addressed with `POST` because their filter travels in the body: product and page listings, submission listings, counts, semantic search, a refund preview. A call that only reads answers `200`. `201` is the answer of a call that created something.
+Many reads are addressed with `POST` because their filter travels in the body: item and page listings, submission listings, counts, semantic search, a refund preview. A call that only reads answers `200`. `201` is the answer of a call that created something.
 
 Accept any 2xx and judge the call by its body. Some instances still answer `201` to these reads, so code that compares the status with one digit reports a working listing as a failure.
 
@@ -135,7 +135,7 @@ The known cases, all of them relationship fields:
 | form | `formModuleConfigs` | deletes every binding and the submissions made against them |
 | user | `formData`, `notificationData` | replaces them with empty values |
 
-Everything else merges — products, pages, blocks, `generalTypeId`, `attributeSetId`. The rule is not "PUT always replaces", and treating it that way makes you resend fields you have not read and get wrong.
+Everything else merges — items, pages, blocks, `generalTypeId`, `attributeSetId`. The rule is not "PUT always replaces", and treating it that way makes you resend fields you have not read and get wrong.
 
 Where a field merges, an **explicitly empty** value still means what it says: `blockPages: []` detaches a block from every page, and a `parentId` of `null` moves a page to the root. Absent and empty are two different instructions.
 
@@ -149,7 +149,7 @@ An entity can often be read more than one way, and the ways do not always agree.
 
 Checking your write through the endpoint you wrote to therefore proves very little: you see your own input echoed back, including input that is the wrong shape and that no consumer will ever read.
 
-So when a document names a *consumer* read — `/forms/marker/{marker}` for form fields, the listing operation for a product status — verify through that one. `cms_api_describe` names it under `verifyWith` where the pairing is known.
+So when a document names a *consumer* read — `/forms/marker/{marker}` for form fields, the listing operation for an item status — verify through that one. `cms_api_describe` names it under `verifyWith` where the pairing is known.
 
 → `mcp/docs/api/silent-no-ops` · `mcp/docs/api/verification-recipes`
 

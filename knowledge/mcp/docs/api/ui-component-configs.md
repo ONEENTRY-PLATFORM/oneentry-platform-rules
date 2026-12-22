@@ -38,7 +38,7 @@ Tab and section keys are admin panel identifiers — short strings such as `"1"`
 
 `AdminUiComponentConfigsController_findScreens` answers with the table and form catalog plus every key a template already exists for. A record page or a section tab panel is in that answer only once someone has saved a template for it, so the list is not the full set of keys.
 
-Record pages: `admin-page`, `content-page`, `catalog-product-page`, `collection-page`, `template-page`, `block-page`, `blocks-slide-edit-page-layout`, `form-page`, `event-page`, `discount-page`, `order-page`, `user-page`, `user-group-page`, `user-auth-provider-page`, `user-permission-page`.
+Record pages: `admin-page`, `content-page`, `catalog-item-page`, `collection-page`, `template-page`, `block-page`, `blocks-slide-edit-page-layout`, `form-page`, `event-page`, `discount-page`, `order-page`, `user-page`, `user-group-page`, `user-auth-provider-page`, `user-permission-page`.
 
 Section tab panels: `catalog-navigation`, `orders-navigation`, `payments-navigation`, `users-navigation`.
 

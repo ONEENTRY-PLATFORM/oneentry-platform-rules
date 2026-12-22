@@ -59,7 +59,7 @@ An accordion of twelve questions is one attribute with twelve items. Three ways 
 
 ## An attribute title is text a visitor will read
 
-The title of an attribute is not a note for a developer — it is displayed. If a product page says "Color", the attribute is titled `Color`, not `Variant name` or `Option 1`, and the wording comes from the source rather than being improved on the way.
+The title of an attribute is not a note for a developer — it is displayed. If an item page says "Color", the attribute is titled `Color`, not `Variant name` or `Option 1`, and the wording comes from the source rather than being improved on the way.
 
 Read a set's titles in order once it is built. If `attribute13`, `Field 2` or `Other` is among them, the set is not ready to be shown to anyone.
 
@@ -87,8 +87,8 @@ List them when you report the result, with the reason. The same goes for a place
 
 ## What a customer looks at when reviewing
 
-Not the API responses. They open the admin panel and check whether objects are named clearly, whether content sits in separate fields rather than in one editor, whether a product behaves as a product, and whether the platform calculates what it can calculate.
+Not the API responses. They open the admin panel and check whether objects are named clearly, whether content sits in separate fields rather than in one editor, whether an item behaves as an item, and whether the platform calculates what it can calculate.
 
 Which is why the model is worth an hour of thought before the first write, and why a technically successful import can still be rejected on sight.
 
-→ `mcp/docs/api/products` · `mcp/docs/api/rating-forms-and-reviews`
+→ `mcp/docs/api/items` · `mcp/docs/api/rating-forms-and-reviews`

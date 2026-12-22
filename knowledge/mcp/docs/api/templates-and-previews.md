@@ -13,7 +13,7 @@ A named rendering definition with a type saying what it renders — a page, a bl
 That label is **`title`, a plain string and not localized**. A template has no `localizeInfos` at all, which makes it one of the few entities here whose human-readable name is not keyed by locale. It is required at creation:
 
 ```text
-POST /templates   { "identifier": "product-wide", "title": "Wide product page", "generalTypeId": 4 }
+POST /templates   { "identifier": "item-wide", "title": "Wide item page", "generalTypeId": 4 }
 ```
 
 Leave `title` out — or send `localizeInfos` in its place, expecting the usual convention — and the create answers `400 title should not be empty`.

@@ -84,34 +84,34 @@ The finished job reports both, together with rows skipped for an empty name: `sk
 
 ## Number and price cells
 
-A cell mapped onto a number attribute, or onto the attribute marked as the product price, is read as a number written the way spreadsheets write it. Spaces between digit groups are dropped, a single comma is the decimal separator, and when both a comma and a dot appear the right-most one is. So `100,50` imports as `100.50` and `1 200,00` as `1200.00`.
+A cell mapped onto a number attribute, or onto the attribute marked as the item price, is read as a number written the way spreadsheets write it. Spaces between digit groups are dropped, a single comma is the decimal separator, and when both a comma and a dot appear the right-most one is. So `100,50` imports as `100.50` and `1 200,00` as `1200.00`.
 
-A cell that is not a number after that, such as `12 USD` or `abc`, and a negative price, is imported empty. It is never turned into `0`, because a price of zero sells the product for free. The run still succeeds and lists the cell in `warnings` with `reason` `invalid_number` or `negative_price`, its row, column header and original value. An empty number cell stays empty.
+A cell that is not a number after that, such as `12 USD` or `abc`, and a negative price, is imported empty. It is never turned into `0`, because a price of zero sells the item for free. The run still succeeds and lists the cell in `warnings` with `reason` `invalid_number` or `negative_price`, its row, column header and original value. An empty number cell stays empty.
 
-After a catalog run, read `warningsCount`: a non-zero value means some products have no price or an empty number field. Fix the cells in the file and run the import again.
+After a catalog run, read `warningsCount`: a non-zero value means some items have no price or an empty number field. Fix the cells in the file and run the import again.
 
 ## Starting an import needs the rights of what it writes
 
 A run writes as the account that starts it, so besides the right to import it needs the rights the same write needs by hand. Without them the start answers `403` naming the missing permissions:
 
-- **Catalog and content imports** need `catalog.products.create`. A template that matches existing records by a unique key also needs `catalog.products.update`. A run that only uploads additional files needs `catalog.products.update` alone.
+- **Catalog and content imports** need `catalog.items.create`. A template that matches existing records by a unique key also needs `catalog.items.update`. A run that only uploads additional files needs `catalog.items.update` alone.
 - **Order imports** need `orders.storage.order.update`.
 - **User imports** need `users.create`, and **form submission imports** need `forms.data.update`.
 
 An unknown storage type is refused with `400`.
 
-Scope applies too. A catalog-scoped account imports only into a category inside its scope, an order-scoped one only into a storage it may reach; otherwise `403`. A row whose unique key matches a product outside the catalog scope is not applied and is listed in `skipped` with `reason` `out_of_scope`.
+Scope applies too. A catalog-scoped account imports only into a category inside its scope, an order-scoped one only into a storage it may reach; otherwise `403`. A row whose unique key matches an item outside the catalog scope is not applied and is listed in `skipped` with `reason` `out_of_scope`.
 
 → `mcp/docs/api/admins-and-permissions`
 
 ## Rolling back an import needs the rights of what it removes
 
-Deleting an entry from the import history rolls the run back: the records it created are removed, products with or without a category. Products it only updated stay, and a listed attribute set goes only once no product uses it. That call checks the caller against every section the entry holds records of, not just the right to import.
+Deleting an entry from the import history rolls the run back: the records it created are removed, items with or without a category. Items it only updated stay, and a listed attribute set goes only once no item uses it. That call checks the caller against every section the entry holds records of, not just the right to import.
 
-- **The delete right of each section.** An entry that created products needs the product delete right, one that created pages needs the page delete right, and so on for statuses, users, form submissions, orders and attribute sets. A missing right answers `403` with `PERMISSION_DENIED` and the `permission` it lacks. Nothing is removed.
-- **The records must be in the caller's scope.** Pages must be in the caller's page scope, orders in a storage they may reach, form submissions in a form they may reach. A product is removed whole, so every category it sits in must be in the caller's catalog scope. One record outside scope answers `403` with `SCOPE_DENIED`, and nothing is removed.
+- **The delete right of each section.** An entry that created items needs the item delete right, one that created pages needs the page delete right, and so on for statuses, users, form submissions, orders and attribute sets. A missing right answers `403` with `PERMISSION_DENIED` and the `permission` it lacks. Nothing is removed.
+- **The records must be in the caller's scope.** Pages must be in the caller's page scope, orders in a storage they may reach, form submissions in a form they may reach. An item is removed whole, so every category it sits in must be in the caller's catalog scope. One record outside scope answers `403` with `SCOPE_DENIED`, and nothing is removed.
 
-- **No record under content approval.** A product, page or child page of the entry that is in review or published refuses the whole rollback with `409 APPROVAL_LOCKED` — see `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval`.
+- **No record under content approval.** An item, page or child page of the entry that is in review or published refuses the whole rollback with `409 APPROVAL_LOCKED` — see `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval`.
 
 So an account that may import is not automatically an account that may undo an import. Read the history entry first to see which sections it touches, and roll back with an account that holds the delete rights and scope for all of them.
 

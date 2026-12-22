@@ -40,7 +40,7 @@ Entries are alphabetical within each group.
 
 **attribute set** — the schema attached to an entity: which attributes it has, of which types. Read it before building an attribute payload.
 
-**attribute set type** — which audience a set belongs to, such as products or pages. Provisioned with the instance; never create one.
+**attribute set type** — which audience a set belongs to, such as items or pages. Provisioned with the instance; never create one.
 
 **attributesSets** — the payload field holding attribute **values**, keyed by locale and then by `<type>_id<attribute id>`. Two levels, always.
 
@@ -54,15 +54,15 @@ Entries are alphabetical within each group.
 
 **Developer API** — a separate surface, not exposed through this server. Accounts flagged as developer accounts are rejected by the Admin API.
 
-**general type** — the classification of a page, block, product, form, order or discount. Provisioned, resolved by name, and unique.
+**general type** — the classification of a page, block, item, form, order or discount. Provisioned, resolved by name, and unique.
 
 **guest group** — the user group with identifier `guest`, normally id 1, that nearly every Content API permission is attached to. Unauthenticated access is decided by its rules. A few are left unattached, among them `GET /api/content/system/api-stat`, and answer `403` until a group is granted them.
 
 **identifier** — a stable string name on templates, menus, order statuses, modules and groups. Interchangeable in practice with *marker*, which is the word used on blocks, forms and general types.
 
-**isSync** — a read-only boolean on product reads saying whether the indexed values for the requested locale are current. `false` beside an empty `attributeValues` means "not published yet", not "no values"; beside a populated one it means the version you are reading is older than the latest write.
+**isSync** — a read-only boolean on item reads saying whether the indexed values for the requested locale are current. `false` beside an empty `attributeValues` means "not published yet", not "no values"; beside a populated one it means the version you are reading is older than the latest write.
 
-**item** — the word newer instances use for a product, in addresses, fields and permission keys. In an order, a menu or a list response it can also be an ordinary entry.
+**item** — a catalogue entity: what a site lists, prices and sells. Older instances and older briefs call it a *product* (`mcp/docs/api/older-product-names`). In an order, a menu, a filter or a list response the word can also mean an ordinary entry.
 
 **langCode / locale code** — a code such as `en_US`. Read the active ones from the instance; never hardcode.
 
@@ -91,7 +91,7 @@ Entries are alphabetical within each group.
 The word carries three senses here, and searching for it lands on the wrong one more often than not. This corpus keeps them apart by spelling:
 
 - **catalog** (American) — the **operation** catalog: the list of Admin API operations this server can call. Documented in `mcp/docs/server/api-catalog`.
-- **catalogue** (British) — the **product** catalogue: products, their pages, their statuses and filters. Documented in `mcp/docs/api/products`.
+- **catalogue** (British) — the **item** catalogue: items, their pages, their statuses and filters. Documented in `mcp/docs/api/items`.
 - **`catalog`** in backticks — a literal identifier: the admin panel module named `catalog`, and the `catalog_page` general type.
 
-If a search for "catalog" returns nothing but server documentation and you wanted products, search for **products** — that is the word that names the entity, and the entity is what the documents are organised around.
+If a search for "catalog" returns nothing but server documentation and you wanted items, search for **items** — that is the word that names the entity, and the entity is what the documents are organised around.

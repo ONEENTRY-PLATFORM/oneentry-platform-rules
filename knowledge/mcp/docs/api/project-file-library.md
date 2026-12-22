@@ -20,7 +20,7 @@ Read it before deleting files you did not upload yourself, and when a file you k
 
 Files stored under forms, orders, users, admins or payments are visible only to an administrator whose `admins.modules` includes that section. For anyone else such a file is absent from the list, and reading or deleting it by id answers `404`, as if it did not exist.
 
-Files of pages, products, blocks and the library itself are visible to anyone holding `files.read`.
+Files of pages, items, blocks and the library itself are visible to anyone holding `files.read`.
 
 A missing file in the list is therefore often a missing section, not a missing file. Check the account's `admins.modules` before concluding the file is gone.
 

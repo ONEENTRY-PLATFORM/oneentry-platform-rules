@@ -70,9 +70,9 @@ Module identifiers are unique: creating or renaming a module to an identifier an
 
 ## General types
 
-General types classify pages, blocks, products, forms, orders and discounts. Expect to find, addressed by name:
+General types classify pages, blocks, items, forms, orders and discounts. Expect to find, addressed by name:
 
-`product`, `product_preview`, `common_page`, `catalog_page`, `error_page`, `external_page`, `common_block`, `product_block`, `similar_products_block`, `form`, `order`, `service`, `discount`, plus one per dynamic block type.
+`item`, `item_preview`, `common_page`, `catalog_page`, `error_page`, `external_page`, `common_block`, `item_block`, `similar_items_block`, `form`, `order`, `service`, `discount`, plus one per dynamic block type.
 
 The name **is unique**, so creating one of these fails. Ids are neither contiguous nor the same between instances, so **resolve a general type by name, never by a remembered id**.
 
@@ -82,7 +82,7 @@ The name **is unique**, so creating one of these fails. Ids are neither contiguo
 
 Attribute set types say what an attribute set can be attached to. Expect:
 
-`forAdmins`, `forBlocks`, `forOrders`, `forPages`, `forProducts`, `forUsers`, `forForms`, `forUserGroups`, `forEvents`, `forDiscounts`, `system`
+`forAdmins`, `forBlocks`, `forOrders`, `forPages`, `forItems`, `forUsers`, `forForms`, `forUserGroups`, `forEvents`, `forDiscounts`, `system`
 
 Their names are **not unique**, so a duplicate is one of the silent kind. Resolve by name and use what is there.
 
@@ -126,7 +126,7 @@ Upgraded instances also carry payment-axis statuses, identified by an existing n
 
 ## What may be missing on a minimal instance
 
-Starter content is not part of the baseline. On a minimal instance these may simply not exist: pages, products, order storages and their statuses, payment accounts, authentication providers, menus, the `user` group, and the default attribute set block templates expect.
+Starter content is not part of the baseline. On a minimal instance these may simply not exist: pages, items, order storages and their statuses, payment accounts, authentication providers, menus, the `user` group, and the default attribute set block templates expect.
 
 If something the human asked you to use is absent, say so and ask — reconstructing a starter project by hand produces something that looks right and behaves differently.
 
@@ -134,12 +134,12 @@ If something the human asked you to use is absent, say so and ask — reconstruc
 
 Two lists differ from the starter content above: they are **always empty on a fresh instance**, and the entity they serve is incomplete without them. Here "list first, create second" resolves to *create*.
 
-- **product statuses** — no product can reach a sellable state, and the bulk status call can only write `NULL`;
+- **item statuses** — no item can reach a sellable state, and the bulk status call can only write `NULL`;
 - **template previews** — every uploaded image is stored without a `previewLink`, and nothing says so.
 
 Neither is seeded, neither reports its own absence, and both carry full admin CRUD precisely because they are meant to be created per project.
 
-→ `mcp/docs/api/product-statuses` · `mcp/docs/api/templates-and-previews`
+→ `mcp/docs/api/item-statuses` · `mcp/docs/api/templates-and-previews`
 
 ## Every needless record consumes instance quota
 
@@ -155,7 +155,7 @@ cms_api_search { "query": "general types" }
 cms_api_search { "query": "modules", "method": "get" }
 cms_api_search { "query": "user groups", "method": "get" }
 cms_api_search { "query": "attributes sets types" }
-cms_api_search { "query": "product statuses", "method": "get" }
+cms_api_search { "query": "item statuses", "method": "get" }
 cms_api_search { "query": "template previews", "method": "get" }
 ```
 

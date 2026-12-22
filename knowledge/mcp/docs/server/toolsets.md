@@ -15,12 +15,14 @@ The server runs the `catalog` toolset. It is the default in remote mode; `full` 
 | Area | Tools |
 |---|---|
 | Pages | `cms_pages_list`, `cms_page_get`, `cms_page_create`, `cms_page_update`, `cms_page_delete` |
-| Products | `cms_products_list`, `cms_product_get`, `cms_product_create`, `cms_product_update`, `cms_product_delete` |
+| Items | `cms_items_list`, `cms_item_get`, `cms_item_create`, `cms_item_update`, `cms_item_delete` |
 | Blocks | `cms_blocks_list`, `cms_block_get`, `cms_block_update` |
 | Menus | `cms_menus_list`, `cms_menu_get`, `cms_menu_update` |
 | Forms | `cms_forms_list`, `cms_form_submissions_list` |
 | Orders | `cms_order_storages_list`, `cms_orders_list`, `cms_order_get`, `cms_order_set_status` |
 | Users | `cms_users_list`, `cms_user_get` |
+
+Servers up to version 0.1.26 name the item tools `cms_products_list`, `cms_product_get` and so on. They work on the same entity.
 
 Each tool runs one operation and names its operation id in its description. Pass that id to `cms_api_describe` to get the body shape. The allow level, the permission check, the confirmation and the audit log work exactly as they do for `cms_api_call`.
 

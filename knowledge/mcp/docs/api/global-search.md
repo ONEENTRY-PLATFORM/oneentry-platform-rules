@@ -1,6 +1,6 @@
 # Global search
 
-A cross-entity search that answers "where is this thing" across pages, products, blocks, forms, orders and the rest, rather than searching one listing at a time. There is an admin-side address and a public one, and this document covers both.
+A cross-entity search that answers "where is this thing" across pages, items, blocks, forms, orders and the rest, rather than searching one listing at a time. There is an admin-side address and a public one, and this document covers both.
 
 It is a lookup tool, not a reporting tool. For anything you need exhaustively, use the entity's own listing with filters — and know its limits before you promise a customer a site search built on it.
 
@@ -8,7 +8,7 @@ It is a lookup tool, not a reporting tool. For anything you need exhaustively, u
 
 ## What it is for
 
-Given a word a human used — a product name, a page title, an order reference — global search finds the entities matching it and tells you what kind each one is. From there you fetch the entity properly through its own operation.
+Given a word a human used — an item name, a page title, an order reference — global search finds the entities matching it and tells you what kind each one is. From there you fetch the entity properly through its own operation.
 
 That is the intended shape of the workflow: search to locate, then read to work.
 
@@ -53,7 +53,7 @@ Inside that mode an empty group is kept rather than dropped, so the shape of the
 
 ## What the public search covers
 
-The public address searches four kinds only — **products, pages, blocks and discounts** — and only records that are visible. A kind outside that set is dropped silently rather than refused, so asking for one and nothing else returns an empty answer, or the drilldown `400` above when `limit` is set.
+The public address searches four kinds only — **items, pages, blocks and discounts** — and only records that are visible. A kind outside that set is dropped silently rather than refused, so asking for one and nothing else returns an empty answer, or the drilldown `400` above when `limit` is set.
 
 Results follow the caller's read rights. When the reading group cannot read `/api/content/blocks`, the blocks group is left out, whatever `visibility` says; include or exclude lists on that record narrow the blocks returned. The search record's own `additionalData`, keyed by kind, filters markers too — `{"blocks": {"identifiers": [...], "isExclude": true, "isInclude": false}}`. With `isExclude` the listed markers are removed; with `isInclude` only the listed markers are kept; an entry with neither flag set does not filter.
 
@@ -66,14 +66,14 @@ Its permission record must be linked to the reading group. It is provisioned lin
 `types` is a closed vocabulary, and a name outside it answers `400` naming `types`. Whether that message also lists the accepted names depends on the instance version, so read them here:
 
 ```text
-pages products blocks forms orders discounts collections filters
+pages items blocks forms orders discounts collections filters
 users user_groups users_auth_providers admins
 menus events subscriptions workflows slides templates
-attributes attributes_sets product_relations_templates
+attributes attributes_sets item_relations_templates
 payment_accounts ai_provider_accounts custom_modules files
 ```
 
-They are not the names of the entities' own routes, and a near neighbour is not accepted: `modules` and `form_data` are not kinds, and product statuses and order statuses are not searchable at all. A `400` here is a name to correct, never a sign the kind was refused for want of a permission — an unreachable kind is dropped in silence instead.
+They are not the names of the entities' own routes, and a near neighbour is not accepted: `modules` and `form_data` are not kinds, and item statuses and order statuses are not searchable at all. A `400` here is a name to correct, never a sign the kind was refused for want of a permission — an unreachable kind is dropped in silence instead.
 
 Drilldown mode is the exception that makes reachability visible. `limit` with a single `types` value answers `400 Drilldown mode (limit/offset) requires exactly one accessible type` when that kind is not reachable for you, and `200` when it is, whether or not anything matched. That is the cheapest way to tell "nothing matched" apart from "you cannot search this".
 
@@ -82,7 +82,7 @@ Drilldown mode is the exception that makes reachability visible. `limit` with a 
 A kind is searched for an administrator only when both of these hold, and otherwise it is dropped in silence:
 
 - the admin panel section that owns the kind is among the administrator's sections;
-- the administrator holds the read key that the kind's own read routes require: `pages.get` for `pages`, `menu.get` for `menus`, `settings.attributesSets.get` for `attributes_sets` and `attributes`, `catalog.products.get` for `products`, `blocks.get` for `blocks` and `slides`, and likewise for every other kind whose reads are keyed.
+- the administrator holds the read key that the kind's own read routes require: `pages.get` for `pages`, `menu.get` for `menus`, `settings.attributesSets.get` for `attributes_sets` and `attributes`, `catalog.items.get` for `items`, `blocks.get` for `blocks` and `slides`, and likewise for every other kind whose reads are keyed.
 
 Search never shows a title the administrator could not open: if reading the record by id answers `403`, the kind is absent from search too. Granting the section alone is not enough. `templates`, `ai_provider_accounts` and `custom_modules` need no key, because their reads need none.
 
@@ -99,7 +99,7 @@ Six of those kinds are not content but configuration, and they behave alike:
 | `ai_provider_accounts` | the platform settings section |
 | `custom_modules` | the platform settings section |
 | `users_auth_providers` | the users section |
-| `product_relations_templates` | the catalogue section, **and** holds `catalog.products.get` and `catalog.products.updateRelationTemplate` |
+| `item_relations_templates` | the catalogue section, **and** holds `catalog.items.get` and `catalog.items.updateRelationTemplate` |
 
 Each of them also needs its read key, as above: `filter.get`, `payments.accounts.get`, `usersAuthProvider.get`; the two platform-settings kinds need none. Relation templates want two keys, the catalogue read and the right to edit templates, and without either the group is dropped in silence rather than refused. An administrator with no sections at all finds nothing anywhere.
 
@@ -138,19 +138,19 @@ Everything the standalone search does applies to this group too: the settings th
 
 ## Results tell you what matched
 
-A result identifies the entity, its kind, and which field the match came from. Use that: a product matched on its title is a different signal from one matched on a description fragment, and the field tells you whether the match is the one the human meant.
+A result identifies the entity, its kind, and which field the match came from. Use that: an item matched on its title is a different signal from one matched on a description fragment, and the field tells you whether the match is the one the human meant.
 
 ## Searching one kind by title alone
 
-Each of pages, blocks and products also carries a quick search — `GET /api/content/pages/quick/search?name=…&langCode=…` — which matches the title in the requested language and returns identifiers and titles, nothing else. It takes `name`, not `q`, and on pages an optional `url` narrows it to one branch.
+Each of pages, blocks and items also carries a quick search — `GET /api/content/pages/quick/search?name=…&langCode=…` — which matches the title in the requested language and returns identifiers and titles, nothing else. It takes `name`, not `q`, and on pages an optional `url` narrows it to one branch.
 
 It is the cheap answer to "find the page called roughly this" and it does not cap its answer in groups of five.
 
-On products the public quick search leaves out products with `isVisible: false`, so an empty answer for a hidden product does not mean the product is gone. The admin `GET /api/admin/products/quick/search` still returns hidden products; use it to confirm one exists.
+On items the public quick search leaves out items with `isVisible: false`, so an empty answer for a hidden item does not mean the item is gone. The admin `GET /api/admin/items/quick/search` still returns hidden items; use it to confirm one exists.
 
 ## Semantic search over one kind of entity
 
-Separately, seven kinds carry a `POST /{kind}/vector/search` route that matches by meaning rather than by word — products, pages, orders, users, discounts, admins and form data. It answers the question the word search cannot: "something like this", where the human's wording and the stored wording share no words.
+Separately, seven kinds carry a `POST /{kind}/vector/search` route that matches by meaning rather than by word — items, pages, orders, users, discounts, admins and form data. It answers the question the word search cannot: "something like this", where the human's wording and the stored wording share no words.
 
 **It exists on the Content API only.** Every admin variant of the address answers `405`, for all seven kinds, so this server cannot run a search by meaning at all. The call goes to the public address with an application token, exactly as the site would make it — and it is granted to the guest group by default:
 

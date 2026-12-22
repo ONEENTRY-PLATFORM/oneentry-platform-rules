@@ -58,11 +58,11 @@ Assert: the child sits under the right parent; the ordering reflects what you se
 
 Then delete the parent and see what happens to the child, which is worth knowing before doing it to real content.
 
-## Products
+## Items
 
-Create a product against a known attribute set and parent page, with a price attribute and a status. Read the statuses first — on a fresh instance there are none and the first one has to be created.
+Create an item against a known attribute set and parent page, with a price attribute and a status. Read the statuses first — on a fresh instance there are none and the first one has to be created.
 
-Assert: the product reads back by id with its attributes populated **and `statusId` not null**; it appears in the listing operation, allowing a few seconds; a filter on an indexed attribute finds it and a filter on a non-indexed one does **not** — an asymmetry worth seeing once.
+Assert: the item reads back by id with its attributes populated **and `statusId` not null**; it appears in the listing operation, allowing a few seconds; a filter on an indexed attribute finds it and a filter on a non-indexed one does **not** — an asymmetry worth seeing once.
 
 Call the listing the way it wants — paging and `langCode` in the query, an array body — and see the `400` once by sending them in the body, so the misleading `langCode` message is familiar rather than surprising.
 
@@ -128,7 +128,7 @@ Assert the negative too: creating a permission for a path the group already has 
 
 ## Verifying a batch rather than a sample
 
-After writing the same field across many entities, read them **all** back — for products, with the read that takes a list of ids, so it is one call rather than one per entity.
+After writing the same field across many entities, read them **all** back — for items, with the read that takes a list of ids, so it is one call rather than one per entity.
 
 Assert: every id you wrote is in the response and carries the value. Retry the ones that do not, then read again. A batch write can miss one entity while every response reports success, so the count of successful calls is not the count of stored values.
 

@@ -52,7 +52,7 @@ The process holds no credentials. Each client supplies its own when it initialis
 
 ## Why credentials are never tool arguments
 
-Anything an agent can pass as a tool argument, a prompt injection can also cause it to pass. Connection headers are set by the client when the transport is established, before any model output exists, so an instruction hidden in a page title or a product description cannot reach them.
+Anything an agent can pass as a tool argument, a prompt injection can also cause it to pass. Connection headers are set by the client when the transport is established, before any model output exists, so an instruction hidden in a page title or an item description cannot reach them.
 
 The same reasoning is why the password cannot be a command-line flag: argv is readable by other processes on the machine.
 

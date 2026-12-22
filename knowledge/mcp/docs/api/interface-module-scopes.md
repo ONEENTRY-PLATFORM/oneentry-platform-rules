@@ -22,11 +22,11 @@ An id that is not of the right kind answers `400` naming it — a common page in
 
 ## Catalogue scope
 
-`scope.sort` is `null` or `{ key, order }` with the `sortKey` and `sortOrder` values of the product listing. `scope.filter` holds product-filter conditions in the body shape of the category product listing.
+`scope.sort` is `null` or `{ key, order }` with the `sortKey` and `sortOrder` values of the item listing. `scope.filter` holds item-filter conditions in the body shape of the category item listing.
 
 A `pat` condition in a catalogue filter is read as a pattern in which `*` is any one character and `_` a whitespace, and every other character keeps its pattern meaning. A mask that is not a valid pattern, such as `(`, answers `400` naming the condition when the module is saved.
 
-→ `mcp/docs/api/products#filtering-a-product-list`
+→ `mcp/docs/api/items#filtering-an-item-list`
 
 ## Pages scope
 
@@ -95,7 +95,7 @@ An empty value (`""` or `[]`) counts as not filled for `exs`, `nexs` and `same` 
 
 None of these restrict an operation; they are what the panel offers inside the module.
 
-- **Catalogue.** `productCategories.mode` is `module` (the default), `all` or `list`, with `categoryIds` only for `list`. `productDefaults` is `null` or any of `statusId`, `templateId` (a product template), `attributeSetId` (a `forProducts` set) and `isVisible`. `productStatusIds` is `null` or distinct product status ids, and must contain `productDefaults.statusId` when both are set.
+- **Catalogue.** `itemCategories.mode` is `module` (the default), `all` or `list`, with `categoryIds` only for `list`. `itemDefaults` is `null` or any of `statusId`, `templateId` (an item template), `attributeSetId` (a `forItems` set) and `isVisible`. `itemStatusIds` is `null` or distinct item status ids, and must contain `itemDefaults.statusId` when both are set.
 - **Pages.** `pageDefaults` is `null` or `parentId` (a root or a page below one), `pageType` (one of `pageCreateTypes` when that is set), `isVisible`, a page `templateId` and a `forPages` `attributeSetId`. `pageCreateTypes` is `null` for all types or distinct types; it is independent of `scope.pageTypes`, so a page created in a module may not appear in it. `pageDeleteFlags` is `null` for all delete options or a list of them, `[]` for none.
 - **Orders.** `orderStatusIdentifiers` is `null` for all, `[]` for none, or statuses of the module's storages that the panel offers to set.
 - **Payments.** `orderLinkModuleId` is `null` or a positive integer naming the orders module the panel links to; whether it exists is not checked.

@@ -37,7 +37,7 @@ Add a condition of type `SUBSCRIBED` to the discount:
 - `entityIds` lists form markers; a subscription to any of them matches.
 - `value` is optional. `minDays` is a whole number of days, `0` or more, counted from the subscription date.
 - A marker that is not a `data` form, or a `minDays` that is negative or not a whole number, answers `400`.
-- The condition works in product prices and in order totals. A guest never matches it, and an unsubscribe stops it on the next price read.
+- The condition works in item prices and in order totals. A guest never matches it, and an unsubscribe stops it on the next price read.
 
 ## List the newsletters a user is subscribed to
 

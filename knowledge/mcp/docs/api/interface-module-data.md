@@ -10,9 +10,9 @@ Read this when answering "what does this module show", when exporting a module's
 
 | Base | Operation | Body |
 |---|---|---|
-| catalogue | `POST /products/page/{id}` | the module's `scope.filter` |
-| catalogue | `POST /products/counts-by-pages` | `{ pageIds, filter }`; answers product counts keyed by page id |
-| catalogue | `POST /products/quick/search` | `{ pageIds, isNested, filter, id }` |
+| catalogue | `POST /items/page/{id}` | the module's `scope.filter` |
+| catalogue | `POST /items/counts-by-pages` | `{ pageIds, filter }`; answers item counts keyed by page id |
+| catalogue | `POST /items/quick/search` | `{ pageIds, isNested, filter, id }` |
 | pages | `POST /pages/paginated` | `{ types, filter }` with `parentId` in the query |
 | pages | `POST /pages/quick/search` | `{ pageIds, isNested, types, filter, id }` |
 | orders | `POST /orders-storage/orders/paginated` | `{ storageIds, filter }` |
@@ -26,7 +26,7 @@ Paging and `langCode` stay in the query.
 
 ## An empty filter answers 400
 
-`filter: []` answers `400 filter must be a non-empty array of conditions or null` on the pages, orders, payments and users operations. The product operations read `[]` as no conditions. To say "no conditions" everywhere, leave the `filter` key out.
+`filter: []` answers `400 filter must be a non-empty array of conditions or null` on the pages, orders, payments and users operations. The item operations read `[]` as no conditions. To say "no conditions" everywhere, leave the `filter` key out.
 
 ## An id that no longer exists returns nothing
 

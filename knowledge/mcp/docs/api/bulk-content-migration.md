@@ -18,16 +18,16 @@ A batch write that reports success can still have missed one object: the respons
 
 After a batch, **re-read every entity you touched** and compare the field you set. Retry only the ones that do not match. A sample check scales the wrong way: one miss in a hundred is a handful of empty fields in a catalogue of thousands, and the customer finds them.
 
-Do that re-reading on the **admin** side, by id. Attribute values publish behind the write, and under a bulk run that lag is minutes: on the public side a product written seconds ago can come back with an empty `attributeValues`, or be missing from the listing and answer `404` by id, while the admin read already holds every value. Close the step by re-reading the records whose `isSync` is still `false`, bounded by a number of attempts — never by rewriting everything the public side did not show you. Rewriting is the expensive answer to a wait, and on a create it leaves a duplicate.
+Do that re-reading on the **admin** side, by id. Attribute values publish behind the write, and under a bulk run that lag is minutes: on the public side an item written seconds ago can come back with an empty `attributeValues`, or be missing from the listing and answer `404` by id, while the admin read already holds every value. Close the step by re-reading the records whose `isSync` is still `false`, bounded by a number of attempts — never by rewriting everything the public side did not show you. Rewriting is the expensive answer to a wait, and on a create it leaves a duplicate.
 
 → `mcp/docs/api/silent-no-ops` · `mcp/docs/api/index-attributes#what-issync-tells-you-and-what-attributevalues-does-not`
 
 ## Read many entities in one call
 
-Verifying by id, one request per entity, is what makes agents give up and check a sample. For products there is a read that takes a list of ids and returns them together — use it, compare in one pass, and re-write the mismatches.
+Verifying by id, one request per entity, is what makes agents give up and check a sample. For items there is a read that takes a list of ids and returns them together — use it, compare in one pass, and re-write the mismatches.
 
 ```text
-cms_api_search { "query": "products by ids", "mutating": false }
+cms_api_search { "query": "items by ids", "mutating": false }
 ```
 
 Where no batch read exists for an entity kind, page the listing and compare against it rather than skipping the check.
@@ -70,7 +70,7 @@ A re-uploaded gallery leaves the previous files in storage, consuming quota, unt
 
 | line | example |
 |---|---|
-| written | 120 products, 30 collections |
+| written | 120 items, 30 collections |
 | verified by re-reading | 119 of 120 |
 | retried | 1, after a write that answered success and stored nothing |
 | deliberately empty | stock quantity — the source does not publish it, placeholder agreed |

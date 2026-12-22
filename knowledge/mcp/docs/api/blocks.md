@@ -1,6 +1,6 @@
 # Blocks
 
-A block is a reusable content unit attached to pages: a banner, a text section, a product carousel, a slider. One block can appear on many pages, which is what makes it worth being a separate entity.
+A block is a reusable content unit attached to pages: a banner, a text section, an item carousel, a slider. One block can appear on many pages, which is what makes it worth being a separate entity.
 
 Blocks are addressed by marker, and their behaviour is decided by their general type.
 
@@ -59,16 +59,16 @@ Attachment also works from this side, through `blockPages` — see the next sect
 
 → `mcp/docs/api/content-modelling#attribute-first-block-second-new-set-last`
 
-## Adding a block to many pages or products at once
+## Adding a block to many pages or items at once
 
-`AdminBlocksController_attach`, `POST /blocks/{id}/attach`, **adds** a block to the pages and catalogue products you name and leaves its existing placement alone. Use it for a selection. `blockPages` in a block update is the complete placement, so sending only the selected pages there detaches the block from all the others.
+`AdminBlocksController_attach`, `POST /blocks/{id}/attach`, **adds** a block to the pages and catalogue items you name and leaves its existing placement alone. Use it for a selection. `blockPages` in a block update is the complete placement, so sending only the selected pages there detaches the block from all the others.
 
 ```json
 { "pageIds": [12, 15], "itemIds": [104], "isNested": false }
 ```
 
 - The answer is `201` with the number of new links, `{ "pages": 2, "items": 1 }`. A target the block is already on counts as nothing, so `0` is not a failure.
-- `isNested: true` also puts the block on the products of a catalogue page. It applies to every page of the call, those already linked included. Send pages that need different values in separate calls. Leaving it out does not clear nesting that is already set.
+- `isNested: true` also puts the block on the items of a catalogue page. It applies to every page of the call, those already linked included. Send pages that need different values in separate calls. Leaving it out does not clear nesting that is already set.
 - An id that does not exist answers `400` naming it, and so do two empty lists and a list of more than 1000 ids.
 - The call needs its own key, `blocks.attach`.
 
@@ -113,12 +113,12 @@ The most reliable way to configure an unfamiliar block type is to read a working
 
 ## Which block settings are keyed by locale
 
-Three keys of the settings object, `customSettings`, are written per locale, the same way as `localizeInfos`: `productConfig`, `condition` and `similarProductRules`.
+Three keys of the settings object, `customSettings`, are written per locale, the same way as `localizeInfos`: `itemConfig`, `condition` and `similarItemRules`.
 
 ```json
 {
   "customSettings": {
-    "productConfig": {
+    "itemConfig": {
       "en_US": { "quantity": 4, "countElementsPerRow": 4 },
       "de_DE": { "quantity": 8, "countElementsPerRow": 4 }
     },
@@ -131,20 +131,20 @@ Three keys of the settings object, `customSettings`, are written per locale, the
 
 An admin read returns the whole map. A public read returns only the entry for the requested `langCode`, without the locale key.
 
-Nothing is taken from another locale. On a locale with no entry, a public read answers `{}` for `productConfig` and `condition` and `[]` for `similarProductRules`, and the block's product list on that locale has no filter and no item limit. A site in several languages needs these keys set for each of them.
+Nothing is taken from another locale. On a locale with no entry, a public read answers `{}` for `itemConfig` and `condition` and `[]` for `similarItemRules`, and the block's item list on that locale has no filter and no item limit. A site in several languages needs these keys set for each of them.
 
 → `mcp/docs/server/payload-conventions#localizeinfos-is-keyed-by-locale-code`
 
 ## Blocks that fill themselves
 
-The dynamic block types — trending, recently viewed, recommendations, cart and wishlist companions, and the rest — do not hold a product list. They compute their contents when a site asks, from the block's settings and the visitor's context.
+The dynamic block types — trending, recently viewed, recommendations, cart and wishlist companions, and the rest — do not hold an item list. They compute their contents when a site asks, from the block's settings and the visitor's context.
 
 Two consequences when one looks empty:
 
 - There may be nothing wrong with the block. The rule behind it may simply match nothing for that visitor.
 - Editing the block's own content will not change what it shows. Change the settings or the underlying relation.
 
-→ `mcp/docs/api/block-types` · `mcp/docs/api/similar-product-blocks` · `mcp/docs/api/product-relations`
+→ `mcp/docs/api/block-types` · `mcp/docs/api/similar-item-blocks` · `mcp/docs/api/item-relations`
 
 ## Delete a block
 
@@ -160,8 +160,8 @@ A deleted block leaves those pages without it, silently.
 - **Editing content on a dynamic block.** Its contents come from settings, not from its own body.
 - **Patching a position field.** Use the position operation.
 - **A one-level attribute map.** Accepted, stored empty. Read back.
-- **A `productConfig` with no locale key.** Accepted, then reads empty publicly on every locale.
-- **Settings for one locale only.** The other locales show the unfiltered, unlimited product list.
+- **An `itemConfig` with no locale key.** Accepted, then reads empty publicly on every locale.
+- **Settings for one locale only.** The other locales show the unfiltered, unlimited item list.
 - **Creating a block for a single page.** That is what an attribute is for.
 - **Checking only the admin read after attaching.** Read the page publicly too.
 

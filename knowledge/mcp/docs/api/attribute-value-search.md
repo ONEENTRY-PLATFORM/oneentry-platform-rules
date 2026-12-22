@@ -11,7 +11,7 @@ Read this when a human gives you a value — a category name, a phone number —
 The call takes `q`, `langCode` and optionally `types`, with the same names and kinds as the global search. It answers one row per pair of record kind and attribute where the value was found:
 
 ```json
-{ "query": "soups", "items": [{ "type": "products",
+{ "query": "soups", "items": [{ "type": "items",
   "attribute": { "identifier": "category", "title": "Category" },
   "attributeSetIds": [65], "records": 10, "sample": "Soups" }] }
 ```

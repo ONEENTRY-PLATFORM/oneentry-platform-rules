@@ -27,7 +27,7 @@ The errors listing answers `{ "items": [...], "total": <number> }`, newest first
                "statusCode": 400,
                "method": "DELETE",
                "path": "/api/content/users/me/cart/items/999",
-               "errorMessage": "productId must be an integer" } ],
+               "errorMessage": "itemId must be an integer" } ],
   "total": 74 }
 ```
 
@@ -51,7 +51,7 @@ What you do send is checked. A value that is not ISO 8601 answers `400 Invalid p
 
 Every token is checked. Anything other than `4xx`, `5xx` or a code from 400 to 599 answers `400` with a message naming the token, for example `Invalid statusCodes item "junk": expected 4xx, 5xx or a code 400-599`. One bad token in a longer list refuses the whole call, so `statusCodes=4xx,junk` is a `400`, not a filter on `4xx`. Codes below 400, such as `200`, are refused too: only refused requests are recorded here.
 
-`path` matches anywhere inside the recorded path, not just at its start, and ignores case: `path=cart` finds `/api/content/users/me/cart/items/999`. It is a plain substring. `%`, `_` and `\` are matched as those characters, so `path=products_all` finds only paths that contain that exact text.
+`path` matches anywhere inside the recorded path, not just at its start, and ignores case: `path=cart` finds `/api/content/users/me/cart/items/999`. It is a plain substring. `%`, `_` and `\` are matched as those characters, so `path=items_all` finds only paths that contain that exact text.
 
 ## One error on its own carries the request context
 

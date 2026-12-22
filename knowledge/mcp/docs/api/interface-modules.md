@@ -67,17 +67,17 @@ A screen copies no section, so it has no records of its own. Its widgets read th
 
 ## Settings that only change what the panel offers
 
-These keys never restrict an operation; the product, page, order, payment and user operations do not read them. They decide what the panel pre-fills or offers inside the module.
+These keys never restrict an operation; the item, page, order, payment and user operations do not read them. They decide what the panel pre-fills or offers inside the module.
 
 | Base | Keys |
 |---|---|
-| `catalog` | `productCategories`, `productDefaults`, `productStatusIds` |
+| `catalog` | `itemCategories`, `itemDefaults`, `itemStatusIds` |
 | `pages` | `pageDefaults`, `pageCreateTypes`, `pageDeleteFlags` |
 | `orders` | `orderStatusIdentifiers` |
 | `payments` | `orderLinkModuleId` |
 | `users` | `newUserGroupIds` |
 
-So an agent creating a product for a module's admin must set the status, template and attribute set itself; the module's `productDefaults` will not be applied by the create.
+So an agent creating an item for a module's admin must set the status, template and attribute set itself; the module's `itemDefaults` will not be applied by the create.
 
 → `mcp/docs/api/interface-module-scopes#panel-settings-of-each-base`
 
@@ -97,7 +97,7 @@ Whether a module with that identifier exists is not checked. A template saved fo
 - **Sending a partial `config` to the update.** Everything you leave out is removed.
 - **Trying to rename through the update.** `identifier` is fixed; the update answers `400`.
 - **Switching a module to another base.** `config.base` is fixed; create a new module instead.
-- **Expecting `productDefaults` or `newUserGroupIds` to apply to an API write.** Only the panel reads them.
+- **Expecting `itemDefaults` or `newUserGroupIds` to apply to an API write.** Only the panel reads them.
 - **Looking for interface modules in the module listing.** Only the `interface-modules` section is there.
 - **Reading `/my` as the full list.** It returns only the caller's modules.
 

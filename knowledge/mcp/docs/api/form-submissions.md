@@ -1,6 +1,6 @@
 # Reading form submissions
 
-What visitors submitted against a form: how the listing is called, how to narrow it to one page or one product, and what comes back. The listing has one supported method and two filters that are easy to confuse with each other.
+What visitors submitted against a form: how the listing is called, how to narrow it to one page or one item, and what comes back. The listing has one supported method and two filters that are easy to confuse with each other.
 
 Read this when a listing returns everything, nothing, or a shape you did not expect. Both operator read routes are permission-gated and the public read is gated by a flag on the form itself, so a `403` has two possible causes — start with the next section, then with the one on public reads.
 
@@ -82,9 +82,9 @@ So a `403` on the public read means one of two things, and the message tells you
 
 → `mcp/docs/api/forms-and-form-data#an-update-drops-every-config-you-do-not-send-back`
 
-## Reading the submissions of one page or product
+## Reading the submissions of one page or item
 
-`entityIdentifier` in the filter body is what separates one entity's submissions from another's. Send the same value the submission was made with as `moduleEntityIdentifier`: a page's textual identifier, a product's numeric id, a login for a user or an admin.
+`entityIdentifier` in the filter body is what separates one entity's submissions from another's. Send the same value the submission was made with as `moduleEntityIdentifier`: a page's textual identifier, an item's numeric id, a login for a user or an admin.
 
 An integer value is matched against the entity's internal id as well as against that text, so an id copied out of a listing keeps working. A value too long to be an id — a phone number used as a login, say — is compared as text only, which is the correct reading of it.
 
@@ -107,7 +107,7 @@ The body accepts these keys, the scope keys below, and no others:
 
 Any other key answers `400 property <name> should not exist`, so a misspelled key is refused rather than dropped: a `400` here is telling you the key is wrong, not the value. The narrowing that is not in the body is `formModuleConfigId`, and neither is pagination: `formModuleConfigId`, `limit`, `offset`, `langCode` and the mode flags are query parameters, refused in the body like any other unknown key. A `400` naming one of them is about where you sent it, not about the listing lacking it.
 
-The keys that narrow to a branch of pages, a category or a group of users — `pageIds`, `isNested`, `productFilter`, `pageTypes`, `pageFilter`, `userGroupIds`, `userAuthProviderIds`, `userFilter` — have their own rules.
+The keys that narrow to a branch of pages, a category or a group of users — `pageIds`, `isNested`, `itemFilter`, `pageTypes`, `pageFilter`, `userGroupIds`, `userAuthProviderIds`, `userFilter` — have their own rules.
 
 → `mcp/docs/api/form-submission-scope-filters#keys-that-narrow-submissions-to-a-module`
 
@@ -141,7 +141,7 @@ It narrows the listing to a single module binding, in both the plain and the ext
 
 The two halves of this call are checked differently, and that asymmetry is the trap: the body refuses an unknown key, the query string ignores one. A mistyped parameter name narrows nothing, answers `200`, and gives you the form's whole listing back — which reads as a binding that holds everything. Compare the total against the unnarrowed listing before believing it.
 
-It **cannot** separate the entities of one form. A form has one config per module, so every page or product bound through that module shares the same config id; `entityIdentifier` is what tells them apart. Reach for `formModuleConfigId` when a form is bound to several modules and you want one of them.
+It **cannot** separate the entities of one form. A form has one config per module, so every page or item bound through that module shares the same config id; `entityIdentifier` is what tells them apart. Reach for `formModuleConfigId` when a form is bound to several modules and you want one of them.
 
 ## What a submission carries
 

@@ -28,7 +28,7 @@ There is **no argument for a file** here. The body is always serialised as JSON,
 
 ## Send a request header such as a revision
 
-Some updates check a header before they save: `X-Product-Revision` or `X-Item-Revision`, `X-Payment-Account-Revision`, `X-Draft-Revision`. Pass it in `headers`:
+Some updates check a header before they save: `X-Item-Revision` or `X-Item-Revision`, `X-Payment-Account-Revision`, `X-Draft-Revision`. Pass it in `headers`:
 
 ```json
 { "opId": "AdminItemsController_update", "path": { "id": 42 },

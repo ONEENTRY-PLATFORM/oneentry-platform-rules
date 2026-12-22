@@ -64,7 +64,7 @@ A site renders a form from its definition — field markers, types and labels re
 
 ## A form must be bound before it accepts submissions
 
-A form on its own is a definition. What lets a submission exist is a **module config** — the object binding the form to a module (pages, products, users…) and to entities inside it. Every submission names the config it was made against, so a form with no config accepts nothing and the failure is a flat `400`.
+A form on its own is a definition. What lets a submission exist is a **module config** — the object binding the form to a module (pages, items, users…) and to entities inside it. Every submission names the config it was made against, so a form with no config accepts nothing and the failure is a flat `400`.
 
 Creating a form does not create one: the create operation has no field for it, so a fresh form has none and the first submission fails. Say that in your plan rather than discovering it later. The config comes from the **form update**, which carries a `formModuleConfigs` array the create body does not have:
 
@@ -86,7 +86,7 @@ Creating a form does not create one: the create operation has no field for it, s
 
 So the path from nothing to a stored submission is four calls: **create** the form wrapped under `newForm` with an explicit `type`; **update** it with `formModuleConfigs`, the step with no operation of its own that people miss; **read it back** and take `formModuleConfigs[].id`, which is the only way to learn the `formModuleConfigId`; **create the submission**, naming both the form and that config.
 
-A submission body needs `formIdentifier` (the form's marker), `formModuleConfigId`, `moduleEntityIdentifier` (the entity the submission is *for* — a textual identifier, a numeric id for products, a login for users and admins) and the locale-keyed `formData`.
+A submission body needs `formIdentifier` (the form's marker), `formModuleConfigId`, `moduleEntityIdentifier` (the entity the submission is *for* — a textual identifier, a numeric id for items, a login for users and admins) and the locale-keyed `formData`.
 
 **`formIdentifier` and `formModuleConfigId` must describe the same form.** They are compared, so a mismatch — or a config id matching nothing, which is what an unbound form gives you — answers `400 Incorrect formIdentifier for provided config`. The message names `formIdentifier`; the wrong one is usually the config id.
 
@@ -162,7 +162,7 @@ A required field reads whitespace as nothing. A marker sent as `"   "` or `"\t\n
 
 ## Reading submissions
 
-Submissions are read by the form's marker, with a `POST` whose filter travels in the body — there is no `GET` of that route. The narrowing to one page or product is a key in that body; the narrowing to one module binding is a query parameter beside it, and sending it in the body answers `400`.
+Submissions are read by the form's marker, with a `POST` whose filter travels in the body — there is no `GET` of that route. The narrowing to one page or item is a key in that body; the narrowing to one module binding is a query parameter beside it, and sending it in the body answers `400`.
 
 → `mcp/docs/api/form-submissions`
 

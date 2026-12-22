@@ -91,7 +91,7 @@ Written flat, without the locale level, it reaches the same place a flat `valida
 
 Three ways to attach a picture to an option, one that works, and the API response cannot tell them apart. Use `extended`.
 
-## Why extra values are missing from a product read
+## Why extra values are missing from an item read
 
 Reading an entity returns only `title` and `value` for the selected options, with `additionalFields` empty:
 
