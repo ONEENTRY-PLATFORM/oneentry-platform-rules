@@ -6,7 +6,7 @@ The entity itself is the same, and so is every rule about it. `catalog` keeps it
 
 → `mcp/docs/api/products` · `mcp/docs/api/admins-and-permissions`
 
-## How to tell which names an instance uses
+## List catalog items or products under the right name
 
 ```text
 cms_api_search { "query": "items" }
@@ -24,7 +24,7 @@ cms_api_search { "query": "items" }
 | `/pages/{pageId}/products/{productId}/position` | `/pages/{pageId}/items/{itemId}/position` |
 | `/blocks/{marker}/similar-products` | `/blocks/{marker}/similar-items` |
 
-A newer instance still serves the older operations, marked deprecated. They do the same work, so a call written with them succeeds. Prefer the newer ones in anything you write now, and take the exact operation id from `cms_api_search`: a method name can change too, as in `AdminItemsController_setStatusForItems`.
+A newer instance still serves the older operations, marked deprecated. They do the same work. Prefer the newer ones in anything you write now, and take the exact operation id from `cms_api_search`: a method name can change too, as in `AdminItemsController_setStatusForItems`.
 
 ## Why a field you expect is missing from a response
 
@@ -40,7 +40,7 @@ So a block saved with `productConfig` is stored correctly and reads back as `ite
 
 In a request body the common older field names are still accepted. Do not rely on that for every field: read the record and send back the names it uses.
 
-## Values that find nothing under the old word
+## Products not found or index attributes come back empty
 
 The older type value is not translated in these calls:
 
@@ -54,6 +54,10 @@ The first one is the trap. An empty list there reads as "no attribute is indexed
 
 General types and attribute set types are renamed too: `item`, `item_preview`, `item_block`, `similar_items_block`, `forItems`. Resolve them from the listing rather than by the older name.
 
+## An admin lacks a product permission on a newer instance
+
+A server up to version 0.1.26 refuses the older product operations there, before anything is sent, with a message such as `Admin #12 lacks the "catalog.products.update" permission`. The grant exists under the newer name, so asking for it does not help. Call the newer operation, `AdminItemsController_update` here, or update the server.
+
 ## Granting a product permission answers 400
 
 The keys are `catalog.items.*` on a newer instance: `catalog.items.get`, `catalog.items.update`, `catalog.items.editStatus` and so on. A permission map holding a `catalog.products.*` key answers `400 Unknown admin permission(s)` and nothing is saved, the other keys of the map included.
@@ -66,4 +70,4 @@ Take the keys from `AdminsController_getPermissionsCatalog`, never from memory. 
 
 A newer instance accepts the revision of a product in `X-Item-Revision` or in `X-Product-Revision`, on either address, and answers `409` to a stale one. The new value comes back in `X-Item-Revision` only, so read that header. An older instance knows only `X-Product-Revision`.
 
-→ `mcp/docs/api/products#update-a-product` · `mcp/docs/server/cms-api-call#a-request-header-cannot-be-sent` · `mcp/docs/api/index-attributes`
+→ `mcp/docs/api/products#update-a-product` · `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision` · `mcp/docs/api/index-attributes`

@@ -34,7 +34,7 @@ Newer instances let an author or moderator of the flow prepare a new version whi
 
 1. `POST` creates the version as a copy of the record. The approval item moves to the starting status of the flow.
 2. `GET` reads it. Its counter is in `draft.revision`.
-3. `PUT` changes it, with the same body as an ordinary update of the record. Send the counter in the `X-Draft-Revision` header to be refused with `409 APPROVAL_DRAFT_REVISION_CONFLICT` instead of overwriting a colleague; this server cannot set it, so read the version again just before you write (`mcp/docs/server/cms-api-call#a-request-header-cannot-be-sent`).
+3. `PUT` changes it, with the same body as an ordinary update of the record. Send the counter in the `X-Draft-Revision` header to be refused with `409 APPROVAL_DRAFT_REVISION_CONFLICT` instead of overwriting a colleague; a server without a `headers` argument cannot set it, so there read the version again just before you write (`mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision`).
 4. The version then goes through review like any draft. Moving the approval item to the final status, `POST /content-approval/items/{id}/move`, copies it into the record.
 
 `DELETE` drops the version and leaves the record as it is.

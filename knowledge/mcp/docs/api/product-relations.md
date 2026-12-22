@@ -32,7 +32,7 @@ Ask which one the human means before configuring anything. The two produce visib
 A condition names an attribute and a comparison. Consequences:
 
 - The attribute must exist in the products' attribute set, and you need its identity from that set — the same read you do before writing any attribute value.
-- Only **indexed** attributes are usable: the markers that `GET /api/admin/index-attributes?type=products` returns, plus `price`. On an instance that calls products items the value is `type=items`; `products` answers an empty list there (`mcp/docs/api/product-and-item-names#values-that-find-nothing-under-the-old-word`). Creating or updating a template whose condition names any other marker answers `400` naming it, and nothing is written.
+- Only **indexed** attributes are usable: the markers that `GET /api/admin/index-attributes?type=products` returns, plus `price`. On an instance that calls products items the value is `type=items`; `products` answers an empty list there (`mcp/docs/api/product-and-item-names#products-not-found-or-index-attributes-come-back-empty`). Creating or updating a template whose condition names any other marker answers `400` naming it, and nothing is written.
 - `conditions` is an array of objects. Each one either pairs `attributeMarker` with a `conditionMarker`, or narrows by `pageUrls`, `statusMarker`, `title` or `ids`. An unknown `conditionMarker`, half of the attribute pair, or an object that narrows by nothing answers `400` naming the element. Empty-string fields count as absent.
 - An attribute can drop out of the index after a template was saved. That template then matches nothing rather than erroring, which reads as "no related products", and its next update answers `400` until the condition is changed.
 

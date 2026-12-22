@@ -23,7 +23,7 @@ Only the most recent snapshots are kept per record; older ones drop off as new o
 
 `admins` · `attributes_sets` · `blocks` · `discounts` · `forms` · `menus` · `order_statuses` · `orders_storage` · `pages` · `payment_accounts` · `product_statuses` · `products` · `template_previews` · `templates` · `user_groups` · `users` · `users_auth_providers`
 
-An instance that calls products items takes `items` and `item_statuses` in place of `products` and `product_statuses`, and `catalog.items.*` keys in the tables below (`mcp/docs/api/product-and-item-names#values-that-find-nothing-under-the-old-word`).
+An instance that calls products items takes `items` and `item_statuses` in place of `products` and `product_statuses`, and `catalog.items.*` keys in the tables below (`mcp/docs/api/product-and-item-names#products-not-found-or-index-attributes-come-back-empty`).
 
 Any other value answers `400` on all four operations, for every account. There is no other kind of record to snapshot; do not guess a name.
 

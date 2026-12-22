@@ -27,9 +27,9 @@ PUT /payments/accounts/12
 
 The create answer has no `revision`, so read the account by id before the first guarded update. Pass the value as the string you received and do not calculate with it.
 
-This server cannot set the header, so its own updates run unchecked. Read the account immediately before the update instead.
+Pass it in the `headers` argument of `cms_api_call`. A server without that argument updates unchecked, so there read the account immediately before the update.
 
-→ `mcp/docs/server/cms-api-call#a-request-header-cannot-be-sent`
+→ `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision`
 
 ## Attribute values on a payment account
 

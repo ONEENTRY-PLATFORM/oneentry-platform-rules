@@ -324,7 +324,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | Why does saving flows answer 409 | `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration` |
-| Why was a revision header I passed not checked | `mcp/docs/server/cms-api-call#a-request-header-cannot-be-sent` |
+| How to send a revision header with an update | `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision` |
 | Why is what I just wrote missing from a list or a public read | `mcp/docs/api/index-attributes#when-a-written-value-becomes-searchable` |
 | How do I know when a value is public | `mcp/docs/api/index-attributes#how-to-tell-when-a-value-is-public` |
 | How far behind is indexing right now | `mcp/docs/api/index-attributes#how-far-behind-the-instance-is-right-now` |
@@ -427,7 +427,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I order products on a page and why did my reorder do nothing | `mcp/docs/api/pages#ordering-products-on-a-page` |
 | Why does granting a product permission answer 400 | `mcp/docs/api/product-and-item-names#granting-a-product-permission-answers-400` |
 | Where did the products operations or fields go | `mcp/docs/api/product-and-item-names#which-operations-replace-the-product-ones` |
-| Why does the index list no attributes for products | `mcp/docs/api/product-and-item-names#values-that-find-nothing-under-the-old-word` |
+| Why does a product call say I lack a permission I hold | `mcp/docs/api/product-and-item-names#an-admin-lacks-a-product-permission-on-a-newer-instance` |
+| Why does the index list no attributes for products | `mcp/docs/api/product-and-item-names#products-not-found-or-index-attributes-come-back-empty` |
 | Why does a product have no price field on the site | `mcp/docs/api/product-price-types#why-a-public-product-has-no-price-field` |
 | Why is my product price still the old number | `mcp/docs/api/products#prices-and-the-price-attribute` |
 | Why does a buyer see a different price than the admin | `mcp/docs/api/product-price-types#which-price-a-buyer-gets` |
