@@ -91,7 +91,7 @@ Deleting an environment gives that space back. Once the removal finishes, the fi
 
 → `mcp/docs/api/settings#the-record-limit-and-what-it-feels-like`
 
-→ `mcp/docs/api/files-and-uploads#no-file-type-is-refused`
+→ `mcp/docs/api/files-and-uploads#which-files-an-upload-refuses`
 
 ## Application tokens belong to one environment
 

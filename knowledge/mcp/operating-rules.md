@@ -110,7 +110,7 @@ One route works and the obvious alternative does not.
 
 ## List products and other calls whose input is split
 
-`POST /products/all` is the only way to list products, and its input is split: **paging and `langCode` in the query, the body an array of filters** — `[]` for none. Sent in the body they are ignored, and the 400 blames `langCode` for a value you never sent. Copy `example` from `cms_api_describe` whole, and prefer `curatedBody` where it appears.
+`POST /products/all` (`/items/all` on newer instances) is the only way to list products, and its input is split: **paging and `langCode` in the query, the body an array of filters** — `[]` for none. Sent in the body they are ignored, and the 400 blames `langCode` for a value you never sent. Copy the described `example` whole.
 
 A 5xx outside these two lists means stop and report it, with the operation id and the request.
 

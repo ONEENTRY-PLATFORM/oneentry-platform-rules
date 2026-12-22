@@ -35,6 +35,14 @@ A boolean key refuses anything but `true` and `false` — `"yes"` answers `400` 
 
 → `mcp/docs/api/admins-and-permissions#personal-settings-live-on-the-admin-account` · `mcp/docs/api/admin-sign-in#turning-the-second-factor-on`
 
+## Why a human uses an entity name you cannot find
+
+A project can rename the main entities for the people who work in it: products become lessons, administrators become teachers. The names are in `user.entityNames` of `GET /settings-general`, keyed by language and entity, each with `singular` and `plural`.
+
+They change only what a human sees. Addresses, field names and permission keys keep the original words, so "add a lesson" still means creating a product. When a request names something no document mentions, read this setting before asking, and answer the human in their words.
+
+Two entities cannot share a name: the update answers `400` naming both, and the default name of an entity nobody renamed counts too.
+
 ## One general setting can be read without a token
 
 `GET /api/admin/settings-general/public` answers `200` with exactly one field and nothing else:

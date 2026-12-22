@@ -59,6 +59,21 @@ Attachment also works from this side, through `blockPages` — see the next sect
 
 → `mcp/docs/api/content-modelling#attribute-first-block-second-new-set-last`
 
+## Adding a block to many pages or products at once
+
+`AdminBlocksController_attach`, `POST /blocks/{id}/attach`, **adds** a block to the pages and catalogue products you name and leaves its existing placement alone. Use it for a selection. `blockPages` in a block update is the complete placement, so sending only the selected pages there detaches the block from all the others.
+
+```json
+{ "pageIds": [12, 15], "itemIds": [104], "isNested": false }
+```
+
+- The answer is `201` with the number of new links, `{ "pages": 2, "items": 1 }`. A target the block is already on counts as nothing, so `0` is not a failure.
+- `isNested: true` also puts the block on the products of a catalogue page. It applies to every page of the call, those already linked included. Send pages that need different values in separate calls. Leaving it out does not clear nesting that is already set.
+- An id that does not exist answers `400` naming it, and so do two empty lists and a list of more than 1000 ids.
+- The call needs its own key, `blocks.attach`.
+
+Older instances do not have this operation. There, read `blockPages`, add your pages to the array and send it back whole.
+
 ## What an update does to the pages a block is on
 
 `blockPages` distinguishes absent from empty, and the two mean opposite things:
@@ -141,6 +156,7 @@ A deleted block leaves those pages without it, silently.
 
 - **Addressing a block by id across instances.** Use the marker.
 - **Attaching a block that does not exist yet.** Create first, attach second.
+- **Sending only the new pages in `blockPages`.** It detaches the rest; use the attach call.
 - **Editing content on a dynamic block.** Its contents come from settings, not from its own body.
 - **Patching a position field.** Use the position operation.
 - **A one-level attribute map.** Accepted, stored empty. Read back.

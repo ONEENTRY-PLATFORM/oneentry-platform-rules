@@ -26,11 +26,35 @@ A record waiting in review, or published, cannot be changed. The call answers `4
 
 `reason` is `ready` when the author has sent the record for review and `published` when it is published. `entityType` names the area and `ids` the locked records. In a call over several ids one locked record refuses the whole call.
 
-Do not retry, and do not delete and recreate the record. Tell the human which records are locked. A `ready` record becomes editable again when its author withdraws it, with `DELETE /content-approval/items/{id}/ready`. A `published` one becomes editable when a moderator moves it back to a draft status, and it then leaves the site until it is published again.
+Do not retry, and do not delete and recreate the record. Tell the human which records are locked. A `ready` record becomes editable again when its author withdraws it, with `DELETE /content-approval/items/{id}/ready`. A `published` one is edited through a new version, which keeps the record on the site; see the next section. Moving it back to a draft status also makes it editable, but takes it off the site until it is published again.
+
+## Editing a published record without taking it offline
+
+Newer instances let an author or moderator of the flow prepare a new version while the site keeps serving the current one. The four areas share the same calls, `/content-approval/drafts/{pages|items|blocks|menus}/{id}`:
+
+1. `POST` creates the version as a copy of the record. The approval item moves to the starting status of the flow.
+2. `GET` reads it. Its counter is in `draft.revision`.
+3. `PUT` changes it, with the same body as an ordinary update of the record. Send the counter in the `X-Draft-Revision` header to be refused with `409 APPROVAL_DRAFT_REVISION_CONFLICT` instead of overwriting a colleague; this server cannot set it, so read the version again just before you write (`mcp/docs/server/cms-api-call#a-request-header-cannot-be-sent`).
+4. The version then goes through review like any draft. Moving the approval item to the final status, `POST /content-approval/items/{id}/move`, copies it into the record.
+
+`DELETE` drops the version and leaves the record as it is.
+
+| Answer | Meaning |
+|---|---|
+| `409 APPROVAL_DRAFT_EXISTS` | there is a version already; read it and edit that |
+| `409 APPROVAL_NOT_PUBLISHED` | the record is not published; edit it directly |
+| `404 APPROVAL_DRAFT_NOT_FOUND` | the record has no new version |
+| `409 APPROVAL_LOCKED` with `hasDraft: true` | you wrote to the record; write to its version |
+
+The ordinary reads of the record show the published content the whole time. Read the version to check your edit.
+
+## Finding records by approval state
+
+On newer instances the admin lists of products, pages, blocks and menus return `approval` on each record: the status, `isFinal`, and `newVersion: true` while a new version is being prepared. It is `null` outside every flow. The same lists take `approvalStatusIds`, `approvalIsFinal` and `approvalNewVersion` in the query. A record with a new version in progress still counts as final in the `approvalIsFinal` filter, because the site serves it.
 
 ## Changing positions is never locked
 
-The position operations run as usual on records in review or published. A page moved to another parent through its position operation stays in its flow, with the same status, and stays hidden from the site if it was hidden.
+The position operations run as usual on records in review or published. The exception is the order of blocks on a page while a new version of the page exists: that order is part of the version, and the call answers `409`. A page moved to another parent through its position operation stays in its flow, with the same status, and stays hidden from the site if it was hidden.
 
 ## Refused with 403 on a draft you are not an author of
 
@@ -68,6 +92,7 @@ Deleting an import history entry checks every product, page and child page the e
 ## Common mistakes with approval
 
 - **Retrying `409 APPROVAL_LOCKED`.** It stays locked until the author withdraws it or a moderator moves it to a draft status.
+- **Moving a published record to draft to fix a typo.** The site loses it meanwhile. Create a new version.
 - **Reading it as the `409` of a stale revision.** That one carries no `code`. Re-reading the record does not unlock an approval lock.
 - **Granting permissions to fix `APPROVAL_NOT_AUTHOR`.** Flow membership decides, not the permission map.
 - **Moving a page into a flow section without warning.** It goes offline until published.

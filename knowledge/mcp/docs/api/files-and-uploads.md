@@ -63,17 +63,24 @@ The public files route is unaffected. It is governed by the user group's own fil
 
 → `mcp/docs/api/admins-and-permissions#a-key-can-exist-without-any-admin-holding-it`
 
-## No file type is refused
+## Which files an upload refuses
 
-There is no allowlist of extensions and no setting that introduces one. Every part sent is stored whatever its name says it is — a document, a page, a vector image, a name carrying no extension at all — and it is served back under a content type read off that name. Only content a browser shows without a document context opens in place: raster images (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, TIFF, HEIC/HEIF), audio, video, PDF and plain text. Every other type — HTML, SVG, any XML-based format such as RSS, Atom or MathML, JSON, archives, office documents — is served as a download (`Content-Disposition: attachment`): opening its `downloadLink` saves the file instead of displaying it, while an SVG placed in an `<img>` tag or a CSS background still displays as an image. Image previews keep the type of their source image and open in place, unless their preview template writes WebP (`mcp/docs/api/webp-previews`).
+Newer instances refuse two kinds of file with `400`, on the admin route, the public route and the project file library alike, and store nothing:
 
-Three limits apply on the way in, and they are the whole list:
+- **an empty file** of 0 bytes, always;
+- **an executable**, judged by its extension in any letter case: `exe`, `msi`, `bat`, `cmd`, `ps1`, `vbs`, `sh`, `jar`, `apk`, `dmg`, `deb`, `rpm` and the like. The one exception is an extension that some attribute on the instance lists in its `checkingFilesValidator.extensions`.
+
+Do not rename an executable to get it through, and do not add the extension to an attribute on your own: that opens it for every upload on the instance, the public one included. Ask the human.
+
+There is no other allowlist. Any other part is stored whatever its name says it is — a document, a page, a vector image, a script with the extension `js`, a name carrying no extension at all. Older instances store executables and empty files too. A stored file is served back under a content type read off that name. Only content a browser shows without a document context opens in place: raster images (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, TIFF, HEIC/HEIF), audio, video, PDF and plain text. Every other type — HTML, SVG, any XML-based format such as RSS, Atom or MathML, JSON, archives, office documents — is served as a download (`Content-Disposition: attachment`): opening its `downloadLink` saves the file instead of displaying it, while an SVG placed in an `<img>` tag or a CSS background still displays as an image. Image previews keep the type of their source image and open in place, unless their preview template writes WebP (`mcp/docs/api/webp-previews`).
+
+Three more limits apply on the way in:
 
 - the maximum upload size configured on the instance, applied per file. Over it the answer is `400` and the message names the setting;
 - the instance's storage allowance. Over it the answer is `400` as well, and nothing is kept;
 - the permission that governs the route — `files.create` on the admin one.
 
-What a particular field accepts is decided on the attribute instead. A file attribute carries validators holding the extensions and the size bounds a person picking a file is held to — those are stored for the editing panel and are not applied to a submitted value, so a file sent through the API is never measured against them. Read them as the project's own rule and check the file yourself before sending it.
+What a particular field accepts is decided on the attribute instead. A file attribute carries validators holding the extensions and the size bounds a person picking a file is held to — those are stored for the editing panel and are not applied to a submitted value, so a file sent through the API is never measured against them, apart from the executable exception above. Read them as the project's own rule and check the file yourself before sending it.
 
 → `mcp/docs/api/attribute-sets#the-validator-name-comes-from-a-fixed-list`
 
@@ -225,7 +232,7 @@ Do not assume a link you obtained on one instance works on another, and do not c
 - **Assuming the singular value shape.** It changes with the count.
 - **Re-uploading to check the first upload worked.** Read the record; uploads cost quota.
 - **Treating a stripped value as data loss.** The metadata is all there.
-- **Expecting the instance to refuse a file type.** It refuses none; the attribute's validators are the project's rule.
+- **Expecting the instance to refuse a file the attribute does not allow.** It refuses only empty and executable files; the attribute's validators are the project's rule.
 - **Changing folder values or the field name when an upload answers `503`.** The instance's storage is unavailable for a while; nothing was stored and no quota was used. Retry the same call after a pause, and report it to the instance operator if it persists.
 - **Reading a `403` on upload or delete as a problem with the file.** The admin routes need `files.create` and `files.delete`.
 - **Assembling a path inside `type`, `id` or `entity`.** Each is a single folder name; on either upload any character outside Latin letters, digits, `_` and `-` is a `400`, an encoded separator included.

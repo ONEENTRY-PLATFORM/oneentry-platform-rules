@@ -25,6 +25,20 @@ There is **no argument for a file** here. The body is always serialised as JSON,
 
 → `mcp/docs/server/cms-upload-file` · `mcp/docs/api/files-and-uploads#uploading-goes-through-two-tools-of-its-own`
 
+## A request header cannot be sent
+
+`cms_api_call` sends `path`, `query` and `body`, and has no argument for a header. `cms_api_describe` may still list a parameter with `location` of `header`, even as required; a value for it has nowhere to go, and the call is sent without it.
+
+This matters for the optional edit checks that travel in a header, such as `X-Product-Revision`, `X-Item-Revision`, `X-Payment-Account-Revision` and `X-Draft-Revision`. Through this server those updates run **without** the check, and the last write wins. So:
+
+1. Read the record immediately before the update, not minutes earlier.
+2. Compare it with what you showed the human. If it changed, stop and show the new state.
+3. Send the smallest body that makes the change, then read the record back.
+
+Checks that travel in the body work as documented: `expectedVersion` on an order, `version` on a page, `rev` on flows.
+
+→ `mcp/docs/api/order-change-conflicts` · `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration`
+
 ## Calling a read operation
 
 ```json

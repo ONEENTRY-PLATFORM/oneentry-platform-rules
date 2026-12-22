@@ -21,15 +21,17 @@ A setting present in a higher source wins outright; there is no merging of indiv
 
 | Flag | Meaning | Default |
 |---|---|---|
-| `--base-url <url>` | Admin API base URL, must contain `/api/admin` | `http://localhost:3003/api/admin` |
+| `--base-url <url>` | Admin API base URL, its path must end with `/api/admin` | `http://localhost:3003/api/admin` |
 | `--environment <name>` | Data environment every call works in; `public` or an empty value means the main data set | none — the main data set |
 | `--allow <level>` | `read`, `write` or `destructive` | `read` |
+| `--toolset <set>` | `full` or `catalog`: the generic search and call tools, or one tool per common task | `full` locally, `catalog` with `--http` |
 | `--login <login>` | Admin login; the password comes from the environment | none |
 | `--audit <path>` | JSONL audit log; required in remote mode | none |
 | `--http` | Serve Streamable HTTP instead of stdio | off |
 | `--port <n>` | HTTP port | `8931` |
 | `--host <addr>` | HTTP bind address | `127.0.0.1` |
 | `--allowed-origins a,b` | Comma-separated Origin allowlist | empty |
+| `--allow-private-base-url` | Accept an `http` or private-network base URL in remote mode | off |
 | `--request-timeout <ms>` | Per-request timeout to the Admin API | `30000` |
 | `--max-response-bytes <n>` | Response cap handed to the model | `24576` |
 | `--knowledge-repo <owner/name>` | Documentation repository | `ONEENTRY-PLATFORM/oneentry-platform-rules` |
@@ -52,6 +54,8 @@ A setting present in a higher source wins outright; there is no merging of indiv
 | `ONEENTRY_CMS_PASSWORD` | *(environment only)* |
 | `ONEENTRY_CMS_TOKEN` | *(environment only)* — a pre-issued access token instead of login and password, and the only option when the instance asks for a second factor and no human can be prompted for the code |
 | `ONEENTRY_MCP_ALLOW` | `--allow` |
+| `ONEENTRY_MCP_TOOLSET` | `--toolset` |
+| `ONEENTRY_MCP_ALLOW_PRIVATE_BASE_URL` | `--allow-private-base-url` |
 | `ONEENTRY_MCP_AUDIT_PATH` | `--audit` |
 | `ONEENTRY_MCP_PORT`, `ONEENTRY_MCP_HOST` | `--port`, `--host` |
 | `ONEENTRY_MCP_ALLOWED_ORIGINS` | `--allowed-origins` |
@@ -84,12 +88,15 @@ There is no `.env` support. A `.env` file next to the server is not read.
 
 ## The base URL must point at the Admin API
 
-The URL must contain `/api/admin`, and a trailing slash is stripped. Anything else is a startup error:
+The path must end with `/api/admin`; a proxy prefix before it is fine, and a trailing slash is stripped. A query string, a fragment or credentials in the URL are refused. Anything else is a startup error:
 
 ```text
-baseUrl must point at the Admin API (…/api/admin), got "https://your-instance.example".
-This server intentionally exposes the Admin API only.
+baseUrl must point at the Admin API (http(s)://host/…/api/admin), got
+"https://your-instance.example": the path must be /api/admin, optionally behind
+a proxy prefix. This server intentionally exposes the Admin API only.
 ```
+
+Remote mode also refuses an address that is not `https` or that resolves into a private or loopback network, because admin credentials travel to it. `--allow-private-base-url` lifts that for development, or for a server deployed next to its instance.
 
 This is a guarantee rather than a convention: the Content and Developer APIs cannot be reached through this server at any allow level.
 

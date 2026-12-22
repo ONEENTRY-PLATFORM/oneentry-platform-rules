@@ -40,6 +40,14 @@ The catalogue price range (`attributeMarker: "price"` in a filter) and the `addi
     "opt_small": { "title": "Small wholesale", "value": 90 } } }
 ```
 
+## Why a public product has no price field
+
+On newer instances every product read carries `isProduct`. It is `true` when the product's attribute set has a visible price attribute. It follows the set, so there is nothing to write.
+
+With `isProduct: false` the Content API leaves `price` out altogether, along with `prices`; the Admin API still returns `price`. With `isProduct: true` and no `price`, the product has no price value yet.
+
+So a site reads `price` only when `isProduct` is `true`, and treats a missing one as no price, never as zero. To make a record sellable, give its attribute set a price attribute.
+
 ## Which price a buyer gets
 
 Bind a price type to a user group with the group's `priceMarker` — the marker of a price attribute. A buyer then gets, in this order:

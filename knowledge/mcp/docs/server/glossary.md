@@ -62,6 +62,8 @@ Entries are alphabetical within each group.
 
 **isSync** — a read-only boolean on product reads saying whether the indexed values for the requested locale are current. `false` beside an empty `attributeValues` means "not published yet", not "no values"; beside a populated one it means the version you are reading is older than the latest write.
 
+**item** — the word newer instances use for a product, in addresses, fields and permission keys. In an order, a menu or a list response it can also be an ordinary entry.
+
 **langCode / locale code** — a code such as `en_US`. Read the active ones from the instance; never hardcode.
 
 **lexorank** — the string ordering scheme used by parent-scoped position fields. Sorts as text; never sort it numerically or patch it directly.

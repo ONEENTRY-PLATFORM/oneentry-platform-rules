@@ -21,6 +21,12 @@ It binds to loopback by default and prints one line to standard error on startup
 
 The transport is Streamable HTTP on `/mcp`: `POST` to initialise and to send requests, `GET` for the event stream, `DELETE` to close a session.
 
+## Remote mode publishes a different set of tools
+
+With `--http` the default toolset is `catalog`: one tool per common task, and no `cms_api_search` or `cms_api_call`. Start the server with `--toolset full` to publish the generic ones.
+
+→ `mcp/docs/server/toolsets`
+
 ## The audit log is mandatory here
 
 Remote mode refuses to start without `--audit`:
