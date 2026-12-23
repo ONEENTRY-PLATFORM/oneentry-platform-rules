@@ -113,6 +113,7 @@ An item carries `type`, `id`, `identifier`, a `title` where the record has one, 
 
 - **File names.** Nothing is matched by the name of a file, and the attribute types that hold files, images, groups of images, JSON and captcha values are excluded from matching.
 - **Fields marked as passwords.** Excluded from every mode.
+- **Values of hidden attributes.** An attribute with `isVisible: false` in its attribute set finds no record of any kind, for every administrator. For users the sign-up form of their own provider decides, so one marker can be searchable for some users and not for others. The attribute itself is still found by its title under the kind `attributes`.
 - **Content in another language.** It does not translate.
 - **Anything unindexed.** What is searchable follows the same indexing rules as everything else.
 
