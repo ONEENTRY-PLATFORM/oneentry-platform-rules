@@ -28,7 +28,7 @@ There is **no argument for a file** here. The body is always serialised as JSON,
 
 ## Send a request header such as a revision
 
-Some updates check a header before they save: `X-Item-Revision` (`X-Product-Revision` on older instances), `X-Payment-Account-Revision`, `X-Draft-Revision`. Pass it in `headers`:
+Some updates check a header before they save: `X-Item-Revision` (`X-Product-Revision` on older instances), `X-Payment-Account-Revision`, `X-User-Revision`, `X-Draft-Revision`. Pass it in `headers`:
 
 ```json
 { "opId": "AdminItemsController_update", "path": { "id": 42 },
@@ -45,7 +45,7 @@ The names an operation takes are in `paramsByLocation.headers` of `cms_api_descr
 
 Checks that travel in the body work on every version: `expectedVersion` on an order, `version` on a page, `rev` on flows.
 
-→ `mcp/docs/api/order-change-conflicts` · `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration`
+→ `mcp/docs/api/order-change-conflicts` · `mcp/docs/api/user-change-conflicts` · `mcp/docs/api/workflows#a-save-replaces-the-whole-configuration`
 
 ## Calling a read operation
 
