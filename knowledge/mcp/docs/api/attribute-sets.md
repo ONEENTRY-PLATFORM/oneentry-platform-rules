@@ -63,7 +63,17 @@ Everything else in this document still holds. `attributesSets` on the entity its
 
 ## A value left from a set the record no longer uses
 
-Pointing an entity at a different `attributeSetId` changes which set it uses and nothing else: values written under the previous set stay in the record, and reads may keep returning them under the previous set's markers. The admin panel shows only the current set, so such a value can be live on a storefront and absent from the panel.
+Pointing an entity at a different `attributeSetId` starts its attributes afresh. Attribute ids restart in every set, so `string_id12` of the previous set and `string_id12` of the new one are unrelated attributes; the update therefore does not carry values across. Each locale in the body is decided on its own:
+
+| the locale in your `attributesSets` | what is stored for it |
+|---|---|
+| every value in it equals what the record already held | nothing — the locale is emptied |
+| at least one value differs, or a key is new | the locale exactly as you sent it |
+| the whole field is left out | nothing, in every locale |
+
+So the plain "read, change the set, send it back" update clears the values, and that is intended. To fill the new set in the same call, send only its own attribute keys: a locale with one new value and the rest echoed is stored whole, echoes included. If the new values happen to equal the old ones exactly, that locale is emptied; send them again in a second update, when the set no longer changes.
+
+A record changed to another set earlier may still hold values from the previous one, and reads may keep returning them under its markers. The admin panel shows only the current set, so such a value can be live on a storefront and absent from the panel.
 
 The marker-addressed read reaches it: a marker the current set does not carry answers `200` with the value still stored for it. The counterpart clears it — `AdminSystemController_clearOneAttributeValue`, `DELETE /system/attribute-value/{type}/{id}/{marker}`, answering `true`:
 
@@ -75,7 +85,7 @@ GET    /system/attribute-value/pages/113/body?langCode=en_US  → 404
 
 The `DELETE` is a content change, so it asks for the section's **update** permission — `pages.update` for the example above, `admins.update` on an admin — and never a delete permission: the value goes, the record stays.
 
-Attribute ids restart in every set, so one `<type>_id<id>` key can belong to a live attribute of the current set and to a different marker of a previous one. A key the current set claims is live content: the previous set's marker answers `404` for it and the `DELETE` refuses it. Change that value through the current set's own marker instead, and read the current set before concluding a value is a leftover.
+One `<type>_id<id>` key can belong to a live attribute of the current set and to a different marker of a previous one. A key the current set claims is live content: the previous set's marker answers `404` for it and the `DELETE` refuses it. Change that value through the current set's own marker instead, and read the current set before concluding a value is a leftover.
 
 ## Two levels always
 
