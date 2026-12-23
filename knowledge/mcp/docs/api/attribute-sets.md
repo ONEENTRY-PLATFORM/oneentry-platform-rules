@@ -73,6 +73,8 @@ Pointing an entity at a different `attributeSetId` starts its attributes afresh.
 
 So the plain "read, change the set, send it back" update clears the values, and that is intended. To fill the new set in the same call, send only its own attribute keys: a locale with one new value and the rest echoed is stored whole, echoes included. If the new values happen to equal the old ones exactly, that locale is emptied; send them again in a second update, when the set no longer changes.
 
+An admin whose field rules restrict an attribute of the current set cannot move a record that holds a value of it to another set: the update answers `403` and nothing is stored.
+
 A record changed to another set earlier may still hold values from the previous one, and reads may keep returning them under its markers. The admin panel shows only the current set, so such a value can be live on a storefront and absent from the panel.
 
 The marker-addressed read reaches it: a marker the current set does not carry answers `200` with the value still stored for it. The counterpart clears it — `AdminSystemController_clearOneAttributeValue`, `DELETE /system/attribute-value/{type}/{id}/{marker}`, answering `true`:
