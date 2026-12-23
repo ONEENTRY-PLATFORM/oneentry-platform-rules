@@ -41,6 +41,7 @@ The values are compared with the form's fields before anything is stored, on bot
 
 - a `marker` the form does not have, or a `type` that is not that field's own, answers `400`. Read the form's attribute set first and copy both from it;
 - a `string`, `integer`, `real`, `float`, `json` or `barcode` value of the wrong kind, such as a list on a text line, answers `400` naming the marker;
+- the same `marker` twice in one locale answers `400`. Send each field once per locale;
 - markup in a plain value is cleaned, so what you read back can be shorter than what you sent. Fields of type `text` and `textWithHeader` keep theirs, and a list value that is one of the field's own options is kept as it is.
 
 An edit is checked the same way, except that entries you send back exactly as they were read are accepted. So an old submission can be returned whole after its form changed. The exception is a sensitive value you were allowed to read in clear: once its field has left the form, sending that value back answers `400`.
