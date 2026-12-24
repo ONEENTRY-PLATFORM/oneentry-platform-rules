@@ -127,13 +127,14 @@ Accept any 2xx and judge the call by its body. Some instances still answer `201`
 
 Most updates merge: a field you leave out is left as it was. **Some do not**, and on those an omitted field is applied as "set it to nothing". Nothing in the schema distinguishes the two, and both answer `200`.
 
-The known cases, all of them relationship fields:
+The known cases:
 
 | entity | field | what omitting it does |
 |---|---|---|
 | menu item | parent reference | flattens the item to the top level |
 | form | `formModuleConfigs` | deletes every binding and the submissions made against them |
 | user | `formData`, `notificationData` | replaces them with empty values |
+| any entity with an attribute set | `attributesSets`, only when the same update changes `attributeSetId` | empties the attribute values |
 
 Everything else merges — items, pages, blocks, `generalTypeId`, `attributeSetId`. The rule is not "PUT always replaces", and treating it that way makes you resend fields you have not read and get wrong.
 
@@ -141,7 +142,7 @@ Where a field merges, an **explicitly empty** value still means what it says: `b
 
 The habit that covers all of it: **read the entity, change what you meant to change, send it back whole**. Then read it again and check the fields that were *not* in your body. A menu that reorganised itself and a form whose submissions disappeared are the same one cause.
 
-→ `mcp/docs/api/menus` · `mcp/docs/api/forms-and-form-data` · `mcp/docs/api/silent-no-ops`
+→ `mcp/docs/api/menus` · `mcp/docs/api/forms-and-form-data` · `mcp/docs/api/attribute-sets` · `mcp/docs/api/silent-no-ops`
 
 ## Verify with the read your consumer uses
 

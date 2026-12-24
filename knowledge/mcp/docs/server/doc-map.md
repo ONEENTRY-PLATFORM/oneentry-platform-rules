@@ -402,6 +402,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Question | Go to |
 |---|---|
 | Why did my attributes come back empty | `mcp/docs/api/attribute-sets#two-levels-always` |
+| Why did the attribute values disappear when I changed the attribute set | `mcp/docs/api/attribute-sets#a-value-left-from-a-set-the-record-no-longer-uses` |
 | Does an empty `attributeValues` mean no values or not published yet | `mcp/docs/api/index-attributes#what-issync-tells-you-and-what-attributevalues-does-not` |
 | How long do I keep re-reading while `isSync` is false | `mcp/docs/api/index-attributes#an-unpublished-item-can-be-missing-rather-than-empty` |
 | How do I read one attribute value without the set | `mcp/docs/api/attribute-sets#reading-one-value-by-its-attribute-marker` |
