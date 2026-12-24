@@ -68,13 +68,13 @@ The limit is checked before the code is looked at, so once it trips the call ans
 
 ## Resetting a forgotten admin password
 
-Three calls, all without a session. `POST /api/admin/auth/send-code` with `{"email": "..."}` answers `201` with `{"codeLength": n}` for any address, whether or not an administrator has it, so the answer never confirms that an account exists. When one does, a code of `n` digits is mailed to it. `n` is the instance setting `user.adminPasswordResetCodeLength`, 8 when unset. The code is valid for 15 minutes, and asking again replaces it: only the newest code works. Older instances answer a bare `true` here; treat that as 8 digits.
+Three calls, all without a session. `POST /api/admin/auth/send-code` with `{"email": "..."}` answers `201` with `{"codeLength": n}` for any address, whether or not an administrator has it, so the answer never confirms that an account exists. When one does, a code of `n` digits is mailed to it. `n` is the instance setting `user.adminPasswordResetCodeLength`, 8 when unset. The code is valid for 15 minutes, and each request answered `201` replaces it: only the newest code works. Older instances answer a bare `true` here; treat that as 8 digits.
 
 `POST /api/admin/auth/verify-code` with `email` and `code` checks the code without spending it. Send `code` as a string of digits exactly as mailed: a code may start with zeros, and a number would drop them. `POST /api/admin/auth/change-password` with `email`, `code` and the new `password` sets the password and spends the code; sending the same code again answers `400 Invalid code`, as does an expired or replaced one. An address no administrator has gets the same `400 Invalid code` from both calls, so neither of them confirms that an account exists either.
 
 A completed reset signs the administrator out of every session and then answers like `POST /api/admin/auth/login`. With the second factor off the body carries a token pair beside `login` and `userId`. With the second factor on it is the challenge described above, with no `accessToken`, and the sign-in finishes through `POST /api/admin/auth/login/mfa`. Branch on `mfaRequired` here too.
 
-Wrong codes count against the recovery attempt limit, which answers `429` with `Retry-After`. A new password that falls short of the instance requirements answers `400 PASSWORD_POLICY` and leaves the code usable.
+Wrong codes and code requests are limited separately; over either limit the call answers `429` with `Retry-After`. A new password that falls short of the instance requirements answers `400 PASSWORD_POLICY` and leaves the code usable.
 
 → `mcp/docs/server/authentication#why-sign-in-answers-429` · `mcp/docs/api/admin-account-ownership#no-operation-sets-another-admin-password` · `mcp/docs/api/admin-password-requirements#which-calls-check-the-password`
 

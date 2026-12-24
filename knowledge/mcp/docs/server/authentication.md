@@ -79,6 +79,8 @@ Repeated failed sign-ins are limited per instance. Too many failures for one log
 
 Admin password recovery is limited the same way. Too many wrong recovery codes for one e-mail address, or from one client address, make the code-verification and password-change calls answer 429 with the same `Retry-After`; a correct code clears the count for that e-mail. The guidance below applies to them too — a recovery code cannot be found by trying values in a loop.
 
+Requests for a recovery code have their own limit, per e-mail address and per client address, and every request counts, whether or not an administrator has that address. Over it `POST /api/admin/auth/send-code` answers 429 with `Retry-After`, mails nothing and leaves the last mailed code valid until it expires. Use that code instead of asking again.
+
 What to do:
 
 - Wait at least `Retry-After` seconds. Never retry sign-in in a loop; every failed attempt counts.
