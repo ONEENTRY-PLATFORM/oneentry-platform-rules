@@ -15,7 +15,9 @@ Set `isSensitive: true` on the attribute in the schema of an attribute set whose
   "position": 1, "isSensitive": true } }
 ```
 
-The flag also covers submissions saved **before** it was set. The schema update that switches it on hides that field in every stored submission of the forms built on the set, and answers only once they are all hidden. Switching the flag off later does not reveal anything: submissions saved while it was on keep answering `value: null` as described below.
+The flag also covers submissions saved **before** it was set. The schema update that switches it on hides that field in every stored submission of the forms built on the set, and answers only once they are all hidden. Switching the flag off later does not reveal anything: submissions saved while it was on keep answering `value: null` as described below. The same holds for orders and user profiles, and for a user's `notificationData.email` or `notificationData.phoneSMS` copied from such a field.
+
+After the flag is off, a record can still be saved back as it was read: a hidden value sent as `null`, or a revealed value sent back unchanged, stays hidden. A **different** value counts as a new one and is visible to everyone who can read the record. To keep the replacement hidden, switch the flag on before you write it.
 
 → `mcp/docs/api/attribute-sets#the-schema-key-is-attribute-and-the-id`
 
