@@ -72,6 +72,7 @@ The form of an auth provider takes its fields from a `forUsers` set, so a sensit
 - Admin user reads (`GET /users`, `GET /users/{id}`, `POST /users/all`, `POST /users/paginated`, `POST /users/search`) answer `value: null` with `isSensitive: true`. When the field is the notification e-mail or SMS field of the form, `notificationData.email` or `notificationData.phoneSMS` is `null` as well.
 - An admin holding `forms.data.readSensitive` gets the values. Each such read adds a journal entry with `moduleName` `USER`, `action` `READ`, `journalingEvent` `formDataSensitiveViewed` and a `delta` of `userIds` and `markers`, without values.
 - `PUT /users/{id}` with the field at `value: null` keeps the stored value, so a card can be saved back as read.
+- The same call keeps a hidden `notificationData.email` or `notificationData.phoneSMS` when it comes back as `null`, as an empty string or not at all. A new address is written. Clearing it takes an admin holding `forms.data.readSensitive`; for anyone else the call answers `200` and the address stays.
 - The field may be the login field or a notification field. Sign-in and notifications keep working, but the login itself is the user's `identifier` and is shown and searchable as before.
 - `POST /users/all` and interface module scopes answer `400` for a filter on a sensitive field. The users export has no column for it.
 - Users imported into the provider get the field hidden in the same way, and switching the flag on hides it for users who signed up earlier.
