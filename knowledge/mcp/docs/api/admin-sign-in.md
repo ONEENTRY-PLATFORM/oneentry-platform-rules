@@ -89,12 +89,14 @@ POST /api/admin/auth/refresh
 { "userId": 7, "accessToken": "…", "refreshToken": "…" }
 ```
 
-The refresh token is **single use**. The one you sent stops working the moment the new pair is issued, so store the `refreshToken` out of every answer — keeping the one from the original sign-in means the second renewal fails even though the first succeeded.
+The refresh token is **single use**. The one you sent stops working the moment the new pair is issued, so store the `refreshToken` out of every answer.
+
+Renew once and share the result. When several calls send the same token at the same time, one answers `201` and the rest answer `401`; the pair from the `201` works.
 
 Two refusals, and they are not interchangeable:
 
 - `400` naming `refreshToken` — the field is missing or empty. A malformed call; fix the body and send it again.
-- `401 Refresh token invalid` — the token is unknown, already spent, or was invalidated for the account. Terminal for that token. The only way forward is a fresh sign-in; retrying cannot succeed.
+- `401 Refresh token invalid` — the token is unknown, already spent, or was invalidated for the account. Terminal for that token; retrying cannot succeed. Use the pair from a renewal that already succeeded; without one, sign in again.
 
 Expect the `401` rather than a `400` for a dead token, and never read it as the access token having expired — that is a different call failing for a different reason. A permission change made on the account invalidates its refresh token too.
 
