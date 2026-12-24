@@ -141,7 +141,7 @@ Steps 1–3 are field validation, steps 4–5 are the form itself, so **field er
 Two consequences worth planning around:
 
 - **A typeless form can never accept a submission.** Step 4 rejects anything that is not `data` or `rating`, and a form created without `type` is `null` — the create-schema trap, surfacing as a submission failure.
-- **On the admin API, steps 1–3 do not run.** Field validation belongs to the visitor route, so a missing required field is stored rather than rejected and the config check is the first thing you meet. A `400` there is about the binding, and an accepted submission is no evidence that a visitor's would pass.
+- **On the admin API, only part of steps 1–3 runs.** A marker the form does not have, a `type` that differs from the field's, or a scalar value of the wrong kind answers `400`. Required fields, captcha, validators and list membership are not checked there, so an accepted submission is no evidence that a visitor's would pass. → `mcp/docs/api/form-submissions#creating-or-editing-a-submission-needs-a-write-key`
 
 ## An empty value is not the same as no value
 
