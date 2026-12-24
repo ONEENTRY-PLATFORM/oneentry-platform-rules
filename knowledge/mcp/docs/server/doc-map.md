@@ -151,6 +151,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/code-only-sign-in` | Making a sign-in provider accept one-time codes only, or a password sign-in answering 400 that password authorization is disabled |
 | `mcp/docs/api/password-reset` | A visitor cannot sign in and needs a new password |
 | `mcp/docs/api/disabling-a-user` | Disabling or archiving a site user, or a disabled user's sign-in answering 401 or 400 |
+| `mcp/docs/api/user-change-conflicts` | Updating a site user a colleague may be changing, or a 409 on a user update |
 | `mcp/docs/api/admins-and-permissions` | An operation was refused for lack of a permission |
 | `mcp/docs/api/admin-page-scope` | Delegating one branch of the page tree, or a page write refused for an admin who holds the key |
 | `mcp/docs/api/admin-permission-catalog` | Building a permission map for a new admin, or finding which key a 403 names |
@@ -516,6 +517,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How does a site know to show a code form instead of a password field | `mcp/docs/api/code-only-sign-in#how-a-site-knows-to-show-a-code-form` |
 | How do I issue an application token | `mcp/docs/api/application-tokens#issuing-an-application-token` |
 | How do I delete a key from a visitor state object | `mcp/docs/api/content-api-sign-in-and-cart#removing-a-key-from-the-visitor-state-object` |
+| Why does a user update answer 409 | `mcp/docs/api/user-change-conflicts#what-to-do-after-a-409-on-a-user-update` |
 | Does disabling a user sign them out | `mcp/docs/api/disabling-a-user#disabling-signs-the-user-out-everywhere` |
 | How many hours a day did an admin spend in the panel | `mcp/docs/api/admin-time-in-system#reading-hours-per-admin-per-day` |
 | Why did an open session stop growing | `mcp/docs/api/admin-time-in-system#what-counts-as-time-in-the-system` |
