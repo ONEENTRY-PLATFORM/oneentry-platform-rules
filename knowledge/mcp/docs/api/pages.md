@@ -127,6 +127,8 @@ So the only safe shape is read-then-write, and the only proof is a read-back. A 
 
 An update merges: `parentId`, `attributesSets` and `generalTypeId` are all left as they are when the body does not carry them, so an edit to a page's content leaves it where it is in the tree.
 
+`templateId` must name an existing template made for pages. An id that does not exist, or a template made for items or blocks, answers `400` naming the id, and nothing is written. Leave the key out to keep the template, send `null` to remove it. Deleting a template clears it on every page that used it: such a page reads back `templateId: null`, and an update that still carries the old id is accepted, saves the other fields and leaves the page without a template.
+
 `parentId: null` is a different instruction. It means "move this page to the root", and it also decrements the former parent's `childrenCount` and recomputes the position — so never send `null` as a stand-in for "no opinion".
 
 Read the page, change what you meant to change, send it back, then read it again and check `parentId` — not the fields you set, the ones you did not.
