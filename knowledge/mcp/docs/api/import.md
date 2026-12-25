@@ -113,6 +113,8 @@ Deleting an entry from the import history rolls the run back: the records it cre
 
 - **No record under content approval.** An item, page or child page of the entry that is in review or published refuses the whole rollback with `409 APPROVAL_LOCKED` — see `mcp/docs/api/content-approval#rolling-back-an-import-that-holds-a-record-under-approval`.
 
+- **No record open in another admin's editor.** An open item, page or child page of the entry refuses the whole rollback with `400` and `code: RECORD_BEING_EDITED` — see `mcp/docs/api/pages#delete-refused-with-400-because-someone-has-it-open`.
+
 So an account that may import is not automatically an account that may undo an import. Read the history entry first to see which sections it touches, and roll back with an account that holds the delete rights and scope for all of them.
 
 The right to import does not let an account write into sections directly. Creating, changing and deleting records outside a run still needs the section's own rights.

@@ -345,6 +345,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Which parameters filter and page the journal listing | `mcp/docs/api/journal#reading-the-journal` |
 | Why did deleting a menu item leave its children behind | `mcp/docs/api/menus#delete-a-menu-or-an-item` |
 | Why did deleting a parent page not delete its children | `mcp/docs/api/pages#delete-a-page` |
+| Why does deleting a page or item answer 400 RECORD_BEING_EDITED | `mcp/docs/api/pages#delete-refused-with-400-because-someone-has-it-open` |
 | How do I read a page by marker, and why does it answer 405 | `mcp/docs/api/page-marker-addresses` |
 | How do I add a block to many pages without detaching others | `mcp/docs/api/blocks#adding-a-block-to-many-pages-or-items-at-once` |
 | Why did my block attachment by marker fail | `mcp/docs/api/pages#attaching-blocks` |
