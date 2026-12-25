@@ -218,7 +218,7 @@ A page or a catalog item that another admin has open in the editor cannot be del
 
 `ids` are the open records and `editors` the logins of the admins working in them. For an item the message says `Item is being edited`. A page delete whose `flag` takes children or items along is refused for an open child page or item too, so the id may not be one you sent.
 
-There is no override. Tell the human who has the record open, and repeat the call once they have closed it. After a lost connection the record is free again within about twenty seconds. The calling admin's own open editor does not block the call.
+There is no override. Tell the human who has the record open, and repeat the call once they have closed it. After a lost connection the record is usually free again within twenty seconds, and at the latest within about a minute and a half. The calling admin's own open editor does not block the call.
 
 ## Common mistakes
 
