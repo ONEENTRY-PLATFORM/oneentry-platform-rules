@@ -27,13 +27,15 @@ GET /journal?moduleName=AUTH&result=FAILURE&from=2026-01-01T00:00:00.000Z&to=202
 | `adminEmailConfirmed` | a code for a new e-mail address was submitted, accepted or not |
 | `adminAllSessionsRevoked` | someone signed every administrator out, or was refused with `403` |
 
-`adminPasswordChanged` with `result: FAILURE` and an `error` that starts with `503` is a changed password: only the second-factor message that follows could not be sent. Do not ask the human to repeat the reset.
+`result` is the outcome of the change itself. A reset that answered `503` because the second-factor message could not be sent has still changed the password, and its entry says `SUCCESS`. Do not ask the human to repeat that reset.
+
+These entries belong to the main project. A listing read with `x-environment` set to another environment does not contain them.
 
 ## The admin on a refused sign-in is the target
 
 These calls are made without a session, so the entry names the account the attempt was made **against**. An `adminSignInFailed` entry for an administrator does not mean that administrator typed the password. Compare `ipAddress` with the addresses in their session traffic before drawing a conclusion.
 
-`admin: null` means the attempt matched no account. The text that was typed is not in the entry, so an unknown login cannot be recovered from it.
+`admin: null` means the attempt matched no single account. The text that was typed is not in the entry, so an unknown login cannot be recovered from it.
 
 `adminAllSessionsRevoked` is the exception: that call needs a session, and its `admin` is the one who made it.
 
