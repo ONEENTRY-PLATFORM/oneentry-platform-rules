@@ -145,6 +145,10 @@ This route removes each item from that category only. An item that also sits in 
 
 The sibling `DELETE /api/admin/items/delete/multi` is the one to avoid: the same body answers `200 false` and deletes nothing, and a bare array or a query string answers `400` saying `ids must be a non-empty array`. For one item, the single-delete operation needs no category.
 
+Each of these answers `400` with `code: RECORD_BEING_EDITED`, and deletes nothing, while another admin has one of the items open in the editor. Taking an item out of one of several categories is not a deletion and goes through.
+
+→ `mcp/docs/api/pages#delete-refused-with-400-because-someone-has-it-open`
+
 Whichever you use, this is a destructive call: dry-run it, show the human the target, and count what is about to go.
 
 → `mcp/docs/server/confirm-and-dry-run`

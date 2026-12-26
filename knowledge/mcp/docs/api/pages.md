@@ -202,6 +202,24 @@ So the default is not the safe option, it is the one with the least obvious cons
 
 `DELETE /user-groups/{id}` follows the same pattern with two values, `self_only` and `with_children`, and the same default — so child groups lose their parent unless you say otherwise.
 
+## Delete refused with 400 because someone has it open
+
+A page or a catalog item that another admin has open in the editor cannot be deleted. The call answers `400` and nothing changes, not even the records in the same request that nobody has open:
+
+```json
+{
+  "statusCode": 400,
+  "message": "Page is being edited",
+  "code": "RECORD_BEING_EDITED",
+  "ids": [104],
+  "editors": ["editor-login"]
+}
+```
+
+`ids` are the open records and `editors` the logins of the admins working in them. For an item the message says `Item is being edited`. A page delete whose `flag` takes children or items along is refused for an open child page or item too, so the id may not be one you sent.
+
+There is no override. Tell the human who has the record open, and repeat the call once they have closed it. After a lost connection the record is usually free again within twenty seconds, and at the latest within about a minute and a half. The calling admin's own open editor does not block the call.
+
 ## Common mistakes
 
 - **Hardcoding a locale.** A page written only in `en_US` is blank in every other active language.
