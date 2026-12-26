@@ -91,6 +91,7 @@ A hidden field is not searchable, because a match would confirm its value.
 - The quick search of items, pages and blocks matches on the title only. With `localizeInfos` hidden for that area it answers `403` with `FIELD_DENIED`; use the paginated list instead.
 - The global search does not match on a hidden title, admin e-mail or page URL, and leaves that value out of the item. An item whose title is hidden carries the record's marker as `title`.
 - Filter items whose record has a hidden title come back with `localizeInfos: null`.
+- Order lists, refund request lists and the order export answer `403` with `FIELD_DENIED` when filtered by a hidden or masked order status or payment account. Their titles are concealed along with them.
 
 → `mcp/docs/api/global-search`
 
