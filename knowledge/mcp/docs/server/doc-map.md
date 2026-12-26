@@ -554,3 +554,4 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why does a refund answer 400 when its preview worked | `mcp/docs/api/orders#why-a-refund-answers-400-when-its-preview-worked` |
 | What does an issued refund answer | `mcp/docs/api/orders#what-an-issued-refund-answers` |
 | How do I refund an order paid in stages | `mcp/docs/api/orders#refunding-an-order-paid-in-stages` |
+| Why does an order preview or an order read by storage marker answer 405 | `mcp/docs/api/orders#buyer-order-addresses-on-the-admin-api` |
