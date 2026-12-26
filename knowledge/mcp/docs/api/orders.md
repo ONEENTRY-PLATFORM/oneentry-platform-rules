@@ -171,6 +171,18 @@ Starting a payment follows the same rule. `POST /api/content/payments/sessions` 
 
 A `404` from any of these calls therefore does not prove the order is missing. Look the order up through the Admin API before reporting that it does not exist, and never create it again.
 
+## Buyer order addresses on the Admin API
+
+Some order addresses serve a signed-in visitor and exist on the Content API only. On the Admin API these three answer `405`, whatever the body or the marker:
+
+- `POST /orders-storage/orders/preview`
+- `GET /orders-storage/marker/{marker}/orders`
+- `GET /orders-storage/marker/{marker}/orders/{id}`
+
+The two reads answer `403` first when the admin lacks `orders.storage.get`. Do not retry any of them with another key or body. Read orders by the storage id instead: `GET /orders-storage/{id}/orders` for the list and `GET /orders-storage/{id}/order/{orderId}` for one order.
+
+`GET /orders-storage/marker/{marker}/order-statuses` works on the Admin API and follows `orders.storage.scope`: a storage outside the scope answers `403` with `SCOPE_DENIED`.
+
 ## Verifying an order change
 
 Read the order back by id, check the axis you changed, and check that the axes you did not change are untouched. Then check it appears correctly in the listing you would use to find it — allowing a few seconds, because listings lag.
