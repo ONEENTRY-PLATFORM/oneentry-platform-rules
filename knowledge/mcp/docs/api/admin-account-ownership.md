@@ -34,6 +34,8 @@ To give another administrator a way back in, start the ordinary reset for their 
 
 An update of your own account that carries `password` must also carry `currentPassword`. Missing or wrong, the update answers `403` and the password stays as it was. With the right value the new password applies and your session continues.
 
+The same goes for your own `login` and `email`: an update that changes either needs `currentPassword`, or it answers `403` and stores nothing. A whole-account update that sends both back as you read them needs no password. After five wrong passwords in 15 minutes the update answers `429` with `Retry-After`, even with the right one; wait, do not retry. An access token alone is not enough for these changes, so ask the human for the password.
+
 ```json
 { "login": "editor", "email": "editor@your-instance.example",
   "password": "new-secret", "currentPassword": "old-secret" }
@@ -68,6 +70,7 @@ The owner changing its own permissions keeps its session. A whole-account update
 ## Common mistakes
 
 - **Sending a password for another administrator.** Always `403`; start a reset instead.
+- **Changing your own login or e-mail without `currentPassword`.** `403`, and nothing in the update is stored.
 - **Reporting an e-mail change as applied.** It waits in `pendingEmail` until the code is confirmed.
 - **Asking for `admins.manageCredentials` from anyone but the owner.** Only the owner can grant it.
 - **Granting a key you do not hold.** Refused whole; ask the owner.
