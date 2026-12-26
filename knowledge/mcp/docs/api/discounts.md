@@ -70,6 +70,8 @@ A personal discount that is broader than intended is a discount for everyone. Re
 
 `GET /api/content/discounts` and `/discounts/marker/{marker}` serve a discount only while it applies to the caller: inside its start and end dates and, when it is limited to user groups, to a signed-in member who is not in `userExclusions`. A guest counts as the `guest` group. Otherwise the discount is absent from the list and its marker answers `404`. The public answer carries no `userGroups`, `userExclusions` or bonus trigger, so judge who a discount reaches through the Admin API, never from a site.
 
+The same holds wherever a public answer carries an applied discount inside `discountConfig`: an item card, an item list, an order preview, and the create, update and read answers of an order. The discount keeps its `conditions` there, without `userGroups` and `userExclusions`. Admin reads of an order return both fields.
+
 ## Discounts and existing orders
 
 A discount is applied when an order is processed. Creating or changing one does not alter orders that already exist, and it should not — an order is a historical record of what was charged.
