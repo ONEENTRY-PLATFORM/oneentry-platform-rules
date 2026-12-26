@@ -45,6 +45,8 @@ Changing `email` — your own or, with `admins.manageCredentials`, someone else'
 
 Confirm with `POST /auth/confirm-email` and `{"email": "<new address>", "code": 12345678}`. It takes no token. It answers `201` and `true`, the new address replaces the old one, `pendingEmail` becomes `null`, and the administrator is signed out of every session. A wrong code answers `400` and changes nothing; repeated wrong codes answer `429` with `Retry-After`.
 
+The code works once and for 15 minutes. An expired code answers the same `400` as a wrong one, while `pendingEmail` stays set. To get another code, send the update with the new `email` again: a new code is mailed and the earlier one stops working.
+
 Do not report an e-mail change as done after the update alone. Read `pendingEmail` back and tell the human a code is waiting in the new mailbox.
 
 ## Who may change permissions
