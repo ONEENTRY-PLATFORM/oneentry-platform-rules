@@ -171,6 +171,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/modules` | Explaining why an admin section is missing |
 | `mcp/docs/api/module-groups` | Reading or changing the groups of the admin menu |
 | `mcp/docs/api/journal` | Finding who changed something, or clearing the instance's own record of it |
+| `mcp/docs/api/admin-security-events` | Investigating refused admin sign-ins, password resets or a sign-out of every administrator |
 | `mcp/docs/api/journal-retention-and-export` | How long the journals are kept, making them append-only, or copying the journal into another system |
 | `mcp/docs/api/admin-time-in-system` | How many hours each admin spent signed in, per day |
 | `mcp/docs/api/project-data-export` | Downloading, backing up or handing over all data of a project as one archive |
@@ -350,6 +351,8 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | How do I add a block to many pages without detaching others | `mcp/docs/api/blocks#adding-a-block-to-many-pages-or-items-at-once` |
 | Why did my block attachment by marker fail | `mcp/docs/api/pages#attaching-blocks` |
 | Why is my block still nested after I sent blockPages | `mcp/docs/api/blocks#a-bare-page-id-in-blockpages-keeps-the-nesting` |
+| Who tried to sign in as an administrator | `mcp/docs/api/admin-security-events#the-admin-on-a-refused-sign-in-is-the-target` |
+| Where are refused admin sign-ins recorded | `mcp/docs/api/admin-security-events#finding-refused-admin-sign-ins` |
 | Why does clearing the journal answer 400 | `mcp/docs/api/journal#clearing-the-journal-needs-an-explicit-window` |
 | Why does clearing the journal answer 403 with journal delete | `mcp/docs/api/journal-retention-and-export#why-clearing-the-journal-answers-403-with-journal-delete` |
 | Can the journal be turned back from append-only | `mcp/docs/api/journal-retention-and-export#the-append-only-switch-cannot-be-turned-off` |
