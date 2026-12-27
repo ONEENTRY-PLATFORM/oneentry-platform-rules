@@ -70,6 +70,12 @@ When both `paymentAccountIds` and `storageIds` are set, a payment session must p
 | `{ dateField, lastDays }` | `dateField` is `createdDate` or `updatedDate`; `lastDays` from 1 to 36500, counted back from the request |
 | `{ dateField, from, to }` | ISO 8601 moments, at least one; a date without a time is midnight UTC |
 | `{ amountFrom, amountTo }` | numbers from 0, at least one |
+| `{ orderId }` | an order id; the sessions opened to pay that order |
+| `{ userId }` | a user id; the sessions of that customer's orders and subscriptions |
+
+An id that matches nothing narrows to no sessions rather than answering `400`. With `storageIds` set, a customer's subscription payments still do not pass, because they belong to no order.
+
+A `userId` condition needs the `users.get` permission and answers `403` without it. An admin who reaches users only through a users module also gets `403` when a request selects payments by a `userId` outside that module, even if the id does not exist. Ask for a customer the admin may see, or drop the condition.
 
 Bounds are inclusive. A session with no amount or no date fails the matching condition.
 
