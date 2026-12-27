@@ -77,6 +77,8 @@ An id that matches nothing narrows to no sessions rather than answering `400`. W
 
 A `userId` condition needs the `users.get` permission and answers `403` without it. An admin who reaches users only through a users module also gets `403` when a request selects payments by a `userId` outside that module, even if the id does not exist. Ask for a customer the admin may see, or drop the condition.
 
+For an admin with `subscriptions.scope`, `{ userId }` returns the customer's subscription payments only for plans in that scope; the payments of the customer's orders stay. A shorter result than an unrestricted admin gets is therefore expected. The list, its total and the export agree.
+
 Bounds are inclusive. A session with no amount or no date fails the matching condition.
 
 ## Users scope
