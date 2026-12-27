@@ -43,7 +43,7 @@ An update of your own account that carries `password` must also carry `currentPa
 
 Changing `email` — your own or, with `admins.manageCredentials`, someone else's — does not change the address at once. The update answers `200`, the account keeps its old `email`, and the new address appears in `pendingEmail` until it is confirmed. A code is mailed to the new address, and the old address is told about the request.
 
-Confirm with `POST /auth/confirm-email` and `{"email": "<new address>", "code": 12345678}`. It takes no token. It answers `201` and `true`, the new address replaces the old one, `pendingEmail` becomes `null`, and the administrator is signed out of every session. A wrong code answers `400` and changes nothing; repeated wrong codes answer `429` with `Retry-After`.
+Confirm with `POST /auth/confirm-email` and `{"email": "<new address>", "code": 12345678}`. It takes no token. It answers `201` and `true`, the new address replaces the old one, `pendingEmail` becomes `null`, and the administrator is signed out of every session. A password reset code mailed to the old address stops working at the same moment; request a new one for the new address. A wrong code answers `400` and changes nothing; repeated wrong codes answer `429` with `Retry-After`.
 
 The code works once and for 15 minutes. An expired code answers the same `400` as a wrong one, while `pendingEmail` stays set. To get another code, send the update with the new `email` again: a new code is mailed and the earlier one stops working.
 
