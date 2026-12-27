@@ -111,6 +111,8 @@ A page created without `localizeInfos` may be accepted and is unusable — it ap
 
 A `pageUrl` you send must contain at least one non-space character. An empty or whitespace-only `pageUrl` answers `400` on create and on update, and nothing is written. To create a page without an address, leave the field out instead of sending an empty string.
 
+What a `pageUrl` may contain follows from the general type. An `external_page` holds a link: `http`, `https`, `mailto`, `tel`, or an address with no scheme such as `/about` or `#contacts`. Every other type holds a single path segment, so `:`, `/` and `\` are refused. Anything else answers `400` on create, on update and on a rollback to an older snapshot, and nothing is written. Changing `generalTypeId` checks the address the page already has against the new type, so send a fitting `pageUrl` in the same call. An address and type that both stay as they are pass unchecked.
+
 To check a page URL before claiming it, use `GET /pages/validation/{id}/{pageUrl}` — and read the answer the right way round. It answers **`true` when the URL is already taken** by another page, `false` when it is free. The `id` is the page the URL is being considered for, so a page asked about its own current URL answers `false`.
 
 That polarity is the reverse of the `marker-validation` operations used for almost every other entity, which answer `valid: true` when a marker is **free**. Two checks, opposite senses: read whichever you are calling rather than carrying the habit across.
