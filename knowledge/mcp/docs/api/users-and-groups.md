@@ -115,7 +115,7 @@ Under an email sign-in provider, taken ignores case: an address already on anoth
 
 → `mcp/docs/api/content-api-sign-in-and-cart#an-email-login-is-unique-regardless-of-case`
 
-The value is stored exactly as sent. Alone among the form's fields it is not escaped, so `&` and `<` survive and the person signs in with the characters you wrote.
+The value is stored exactly as sent, so the person signs in with the characters you wrote.
 
 ## Create a group
 
