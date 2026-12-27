@@ -44,6 +44,10 @@ Each `scope.filter` condition is exactly one of:
 | `{ paymentAccountIds }` | payment accounts linked to at least one of them |
 | `{ dateField, from, to }` | `dateField` is `createdDate`; `from` and `to` are ISO 8601 moments, at least one |
 | `{ amountFrom, amountTo }` | numbers from 0, at least one |
+| `{ userId }` | the customer's user id |
+| `{ itemId }` | a catalogue item id; the order has a line with it |
+
+An unknown `userId` or `itemId` is not refused, it simply matches no order.
 
 Bounds are inclusive and compared as UTC instants, as in a payments scope. A date without a time is
 midnight UTC, so to include the whole of a last day give `to` a time: `2026-10-31T23:59:59.999Z`.
