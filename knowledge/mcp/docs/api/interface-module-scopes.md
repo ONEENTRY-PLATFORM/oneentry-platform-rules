@@ -71,7 +71,7 @@ When both `paymentAccountIds` and `storageIds` are set, a payment session must p
 
 An id that matches nothing narrows to no sessions rather than answering `400`. With `storageIds` set, a customer's subscription payments still do not pass, because they belong to no order.
 
-An admin who reaches users only through a users module gets `403` when a request selects payments by a `userId` outside that module, even if the id does not exist. Ask for a customer the admin may see, or drop the condition.
+A `userId` condition needs the `users.get` permission and answers `403` without it. An admin who reaches users only through a users module also gets `403` when a request selects payments by a `userId` outside that module, even if the id does not exist. Ask for a customer the admin may see, or drop the condition.
 
 Bounds are inclusive. A session with no amount or no date fails the matching condition.
 
