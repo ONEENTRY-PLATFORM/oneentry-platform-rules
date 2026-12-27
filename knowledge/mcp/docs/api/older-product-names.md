@@ -44,15 +44,17 @@ One field keeps the word: `isProduct`, which says whether an item can be sold (`
 
 ## Products not found or index attributes come back empty
 
-The older type value is not translated in these calls:
+Send the current type value in these calls:
 
 | Call | With the older value | Send |
 |---|---|---|
-| `GET /index-attributes?type=products` | `200` with an empty list | `type=items` |
+| `GET /index-attributes?type=products` | the attributes of items, or `200` with an empty list on some instances | `type=items` |
 | `/entity-versions/products/{id}` | `400`, no version history | `items`, and `item_statuses` for statuses |
 | `GET /related-data/graph/products` | `404 Unknown entity` | `items` |
 
-The first one is the trap. An empty list there reads as "no attribute is indexed" and is only the wrong word.
+The first one is the trap. An empty list there reads as "no attribute is indexed" and may be only the wrong word.
+
+Any other unknown `type` in that call answers `400 Invalid type. Allowed: …`, and the message lists the accepted values. Take the value from that list. An instance that answers an empty list instead does not check the value, so compare your spelling with `items`, `pages`, `users` or `orders` before concluding anything.
 
 General types and attribute set types follow the same rule: `item`, `item_preview`, `item_block`, `similar_items_block`, `forItems`; an older instance has `product`, `forProducts` and so on. Resolve them from the listing.
 
