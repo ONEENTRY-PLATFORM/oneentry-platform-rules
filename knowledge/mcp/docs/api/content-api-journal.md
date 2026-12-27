@@ -83,7 +83,9 @@ Send no window and every record on the instance goes; the listing's last-24-hour
 
 ## The request count summary when counts are unavailable
 
-`GET /journal/content-api-stats` takes one parameter, `period`, with exactly three values — `HOUR_1`, `HOURS_24` and `DAYS_7`. It defaults to `HOURS_24`, so a call with no `period` is the last day. Anything else answers `400 period must be one of the following values: HOUR_1, HOURS_24, DAYS_7`.
+`GET /journal/content-api-stats` takes two optional parameters, `period` and `langCode`. `period` has exactly three values — `HOUR_1`, `HOURS_24` and `DAYS_7`. It defaults to `HOURS_24`, so a call with no `period` is the last day. Anything else answers `400 period must be one of the following values: HOUR_1, HOURS_24, DAYS_7`.
+
+`langCode` sets the language of each route's `description` and nothing else: the routes and the counts are the same in every language. It defaults to `en_US`, and a route with no text in the requested language is described in `en_US`. An unknown but well-formed code such as `zz_ZZ` therefore answers `200` in English, while a malformed one answers `400`.
 
 This is the one call in the area that depends on something outside the instance's own records. When that source cannot be reached the call still answers **`200`**, in the same shape: every route is listed with `requestsCount: 0`, `metricName` is `null` and `fromCache` is `false`. A `null` `metricName` is the signal — read it as the counts being unavailable right now, not as a quiet period on every route, and not as a permission or a parameter problem. An answer given while the source is unreachable is not reused, so the first call after the source is back returns real counts; any other answer may be a snapshot up to a minute old, flagged `fromCache: true`. Retrying later is reasonable; changing the request is not. When `metricName` is a string, the counts are real.
 
