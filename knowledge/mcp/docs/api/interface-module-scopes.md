@@ -66,6 +66,10 @@ When both `paymentAccountIds` and `storageIds` are set, a payment session must p
 | `{ dateField, lastDays }` | `dateField` is `createdDate` or `updatedDate`; `lastDays` from 1 to 36500, counted back from the request |
 | `{ dateField, from, to }` | ISO 8601 moments, at least one; a date without a time is midnight UTC |
 | `{ amountFrom, amountTo }` | numbers from 0, at least one |
+| `{ orderId }` | an order id; the sessions opened to pay that order |
+| `{ userId }` | a user id; the sessions of that customer's orders and subscriptions |
+
+An id that matches nothing narrows to no sessions rather than answering `400`. With `storageIds` set, a customer's subscription payments still do not pass, because they belong to no order.
 
 Bounds are inclusive. A session with no amount or no date fails the matching condition.
 
