@@ -121,9 +121,9 @@ That polarity is the reverse of the `marker-validation` operations used for almo
 
 **`version` is required**, and leaving it out answers `400` saying it must be a number. Read the page and send back the `version` you read.
 
-What that number does is the trap. A `version` **lower** than the stored one answers `200` with a body of exactly `false`, and writes nothing at all. No error, no partial write — a successful-looking call that did nothing, which is why a stale read is worse here than a missing field. A value equal to or higher than the stored one is accepted.
+A `version` **lower** than the stored one answers `409` and writes nothing. The number grows when a version-history snapshot of the page is taken, for example when a colleague leaves the page editor or the page is published. A value equal to or higher than the stored one is accepted.
 
-So the only safe shape is read-then-write, and the only proof is a read-back. A `false` body is the signal that someone else wrote the page between your read and your write.
+So the safe shape is read-then-write. On a `409`, read the page again, apply your change to what you just read and send it with the new `version`; repeating the same body gets the same answer. The number does not move on every write, so an accepted update is not proof that nobody else changed the page: read it back.
 
 `updatedDate` in the body is ignored — the server owns it — so sending back the object you read is safe.
 
@@ -232,7 +232,7 @@ There is no override. Tell the human who has the record open, and repeat the cal
 - **Reading a `404` on a public page read as a deleted page.** The page may simply have no translation in the `langCode` you asked for.
 - **Reading a trimmed block list as the whole set.** A read restriction caps it, and the response gives no sign.
 - **Sending `parentId: null` to mean "leave it".** That is the instruction to move the page to the root.
-- **Reading `200` from an update as a write.** A stale `version` answers `200 false` and writes nothing.
+- **Repeating an update that answered `409`.** The `version` in the body is older than the stored one. Read the page again and send the new number.
 - **Attaching a block by its marker.** Both block arrays hold numeric ids.
 - **Deleting a parent page and expecting the children to go.** They are promoted to the root.
 - **Reading the page-URL check as "free".** It answers `true` when the URL is taken.
