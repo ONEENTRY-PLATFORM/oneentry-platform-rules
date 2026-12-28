@@ -60,7 +60,7 @@ A `409` can also mean that the marker is taken, or, on a form, that submissions 
 
 ## What changes the revision of a record
 
-Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. So a `409` does not always mean that somebody edited the field you are changing.
+Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. Clearing the last attribute value of a page or block can change it once more a few seconds later. So a `409` does not always mean that somebody edited the field you are changing.
 
 ## Fields you leave out stay as they are
 
