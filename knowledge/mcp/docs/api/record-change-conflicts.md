@@ -46,7 +46,7 @@ Pass the header in the `headers` argument of `cms_api_call`. Keep the value as t
 
 ## Several saves in a row
 
-A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group returns it as `revision` in the body, and so does a page.
+A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group returns it as `revision` in the body, and so does a page. When the answer carries no new revision, read the record again before the next save: somebody changed it while yours was being written.
 
 ## What to do after a 409 on a save
 
