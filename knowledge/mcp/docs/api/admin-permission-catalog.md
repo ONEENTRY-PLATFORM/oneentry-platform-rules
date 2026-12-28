@@ -80,15 +80,17 @@ Without the key they answer `403` with `code: PERMISSION_DENIED`, and nothing ch
 
 ## Which key starts or stops a full reindex
 
-Three operations that control indexing require `settings.index.manage`:
+Five operations that control or inspect indexing require `settings.index.manage`:
 
 | Operation | What it does |
 |---|---|
 | `IndexAttributeController_reindexAll` — `POST /index-attributes/reindex-all` | Queues a reindex of the whole project or of one kind |
 | `IndexAttributeController_stopIndex` — `POST /index-attributes/stop` | Stops the indexing that is running now |
 | `IndexAttributeController_cleanFailedJobs` — `POST /index-attributes/failed-jobs/clean` | Clears the list of failed indexing work |
+| `IndexAttributeController_getHealth` — `GET /index-attributes/health` | Reports the indexing state per kind, with recent failures |
+| `IndexAttributeController_getFailedJobs` — `GET /index-attributes/failed-jobs` | Lists recent failures with the reason and the times |
 
-Without the key they answer `403` with `code: PERMISSION_DENIED` and `permission: settings.index.manage`, and nothing is queued, stopped or cleared. The status reads, such as `IndexAttributeController_getHealth` and `IndexAttributeController_getQueueStats`, need no key. Administrators that already held other keys hold this one too. An account created with an empty map does not.
+Without the key they answer `403` with `code: PERMISSION_DENIED` and `permission: settings.index.manage`, and nothing is queued, stopped or cleared. The backlog counters, `IndexAttributeController_getQueueStats`, need no key: use them when the health read is refused. An older instance also answers the health and failure reads without the key. Administrators that already held other keys hold this one too. An account created with an empty map does not.
 
 A full reindex is a long, heavy job on a large catalog. Do not start one to make a single fresh value appear; wait for it or re-read the entity instead.
 
