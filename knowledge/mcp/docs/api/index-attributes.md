@@ -115,7 +115,7 @@ On a per-kind route the answer itself says which of the two it is: it carries `i
 
 Global search does not carry the field. For it, the coverage report below is the way to tell an uncovered kind from a genuine miss.
 
-`IndexAttributeController_getHealth` — `GET /index-attributes/health` — reports it per kind under `sinks.vectors.byTable`, with an entry each for pages, discounts, users, admins and orders:
+`IndexAttributeController_getHealth` — `GET /index-attributes/health` — reports it per kind under `sinks.vectors.byTable`, with an entry each for pages, discounts, users, admins and orders. It requires `settings.index.manage` and answers `403` without it (`mcp/docs/api/admin-permission-catalog#which-key-starts-or-stops-a-full-reindex`):
 
 ```json
 { "sinks": { "vectors": { "byTable": {
@@ -139,7 +139,7 @@ Importing or updating many entities at once means the queryable side lags by mor
 
 ## How far behind the instance is right now
 
-Before a bulk write, ask how much indexing work is already pending. `IndexAttributeController_getQueueStats` — `GET /index-attributes/queue-stats` — answers it, and the same object comes back as `queue` inside `GET /index-attributes/health`:
+Before a bulk write, ask how much indexing work is already pending. `IndexAttributeController_getQueueStats` — `GET /index-attributes/queue-stats` — answers it, and the same object comes back as `queue` inside `GET /index-attributes/health`. The counters need no permission key; the health read requires `settings.index.manage`:
 
 ```json
 { "queue": "...", "waiting": 1495, "active": 2, "completed": 23,
