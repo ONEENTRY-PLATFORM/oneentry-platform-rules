@@ -39,6 +39,7 @@ Pass the header in the `headers` argument of `cms_api_call`. Keep the value as t
 | the record is unchanged since you read it | `200`, and the record is saved |
 | the record was changed meanwhile | `409`, and nothing is written |
 | the header is not a whole number | `400` |
+| the body names a page, block or module that does not exist | `400`; the revision you hold stays valid |
 | no header | no check: the last save wins |
 
 → `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision`
@@ -59,7 +60,7 @@ A `409` can also mean that the marker is taken, or, on a form, that submissions 
 
 ## What changes the revision of a record
 
-Every write of the record does, a visibility switch included. Attaching a block to a page or detaching it changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. So a `409` does not always mean that somebody edited the field you are changing.
+Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. So a `409` does not always mean that somebody edited the field you are changing.
 
 ## Fields you leave out stay as they are
 
