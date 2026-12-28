@@ -1,0 +1,76 @@
+# Updating a page, block or other record a colleague may be editing
+
+An update replaces every field its body carries. Two people who open the same page, block or form and save one after the other can undo each other: the second save puts back what the first one changed. This page shows how to have the second save refused instead, on instances that offer the check.
+
+Read it before updating a record you read earlier, and when such an update answers `409`.
+
+→ `mcp/docs/api/user-change-conflicts` · `mcp/docs/api/payment-account-edits` · `mcp/docs/api/items#update-an-item`
+
+## Which updates take a revision
+
+| Update | Request header |
+|---|---|
+| `PUT /api/admin/pages/{id}` | `X-Page-Revision` |
+| `PUT /api/admin/blocks/{id}` | `X-Block-Revision` |
+| `PUT /api/admin/forms/{id}` | `X-Form-Revision` |
+| `PUT /api/admin/templates/{id}` | `X-Template-Revision` |
+| `PUT /api/admin/integration-collections/{id}` | `X-Collection-Revision` |
+| `PUT /api/admin/discounts/{id}` | `X-Discount-Revision` |
+| `PUT /api/admin/user-groups/{id}` | `X-User-Group-Revision` |
+
+Items, site users and payment accounts have the same check under their own header names.
+
+## Send the revision you read with the save
+
+An admin read of the record by id carries `revision`, a string of digits. Send it back in the header of the update:
+
+```text
+GET /blocks/45
+  → { "id": 45, "revision": "1797945008479707", … }
+
+PUT /blocks/45
+  X-Block-Revision: 1797945008479707
+```
+
+Pass the header in the `headers` argument of `cms_api_call`. Keep the value as the string you received and do not calculate with it.
+
+| Situation | Answer |
+|---|---|
+| the record is unchanged since you read it | `200`, and the record is saved |
+| the record was changed meanwhile | `409`, and nothing is written |
+| the header is not a whole number | `400` |
+| no header | no check: the last save wins |
+
+→ `mcp/docs/server/cms-api-call#send-a-request-header-such-as-a-revision`
+
+## Several saves in a row
+
+A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group returns it as `revision` in the body, and so does a page.
+
+## What to do after a 409 on a save
+
+1. Read the record again.
+2. Apply your change to what you just read, not to the older copy.
+3. Send the update with the new `revision`.
+
+Do not repeat the same body with a fresh revision. That is accepted, and it reverts the other person's change.
+
+A `409` can also mean that the marker is taken, or, on a form, that submissions would be deleted. Read the message before you retry.
+
+## What changes the revision of a record
+
+Every write of the record does, a visibility switch included. Attaching a block to a page or detaching it changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. So a `409` does not always mean that somebody edited the field you are changing.
+
+## Fields you leave out stay as they are
+
+Localized content and attribute values are replaced as a whole field, so two saves of different languages or different attributes still collide. Fields missing from the body are not touched. For a user group that includes `parentId`: leave it out to keep the group where it is, and send `null` to move it to the top level.
+
+→ `mcp/docs/api/users-and-groups#common-mistakes`
+
+## Common mistakes
+
+- **Expecting `revision` on every instance.** When a read has no `revision`, the check is not available; read the record immediately before the update.
+- **Sending `revision` in the body.** Only the request header is compared.
+- **Relying on `version` for this.** It counts saved history snapshots, and an ordinary update does not move it.
+
+→ `mcp/docs/api/pages` · `mcp/docs/api/blocks`
