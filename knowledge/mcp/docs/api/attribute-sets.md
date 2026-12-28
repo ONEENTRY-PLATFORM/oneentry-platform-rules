@@ -142,7 +142,9 @@ Inside `schema`, each attribute sits under `attribute` followed by its numeric `
 
 A schema keyed by marker is accepted on create and update, and answers success. The admin panel then cannot open any attribute of that set: the attribute's page lands on the not-found page. Content API reads are unaffected, so only the admin panel shows the damage.
 
-Give every attribute an integer `id` unique within the set, key it `attribute<id>`, and after the write read the set back and confirm each key matches its `id`.
+Give every attribute an integer `id` unique within the set, key it `attribute<id>`, and after the write read the set back and confirm each key matches its `id`. An `id` that is not a positive integer, or that two attributes share, answers `400`.
+
+An attribute sent without an `id` is accepted and gets one: a new attribute the next free number, one already in the set the number it had. The key you sent is kept as it was, so it may no longer match. Take the assigned ids from the set you read back, before you write any values.
 
 ## An attribute definition is locale keyed too
 
