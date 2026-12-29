@@ -17,6 +17,8 @@ Read it before updating a record you read earlier, and when such an update answe
 | `PUT /api/admin/integration-collections/{id}` | `X-Collection-Revision` |
 | `PUT /api/admin/discounts/{id}` | `X-Discount-Revision` |
 | `PUT /api/admin/user-groups/{id}` | `X-User-Group-Revision` |
+| `PUT /api/admin/slides/{id}` | `X-Slide-Revision` |
+| `PUT /api/admin/attributes-sets/{id}` | `X-Attributes-Set-Revision` |
 
 Items, site users and payment accounts have the same check under their own header names.
 
@@ -46,7 +48,7 @@ Pass the header in the `headers` argument of `cms_api_call`. Keep the value as t
 
 ## Several saves in a row
 
-A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group returns it as `revision` in the body, and so does a page. When the answer carries no new revision, read the record again before the next save: somebody changed it while yours was being written.
+A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group and a slide return it as `revision` in the body, and so does a page. An attribute set answers only `true`, so read the set again before each save. When the answer carries no new revision, read the record again before the next save: somebody changed it while yours was being written.
 
 ## What to do after a 409 on a save
 
@@ -60,13 +62,19 @@ A `409` can also mean that the marker is taken, or, on a form, that submissions 
 
 ## What changes the revision of a record
 
-Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. A form also changes when a record it is bound to is deleted or renamed. Clearing the last attribute value of a page or block can change it once more a few seconds later. So a `409` does not always mean that somebody edited the field you are changing.
+Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. A form also changes when a record it is bound to is deleted or renamed. Clearing the last attribute value of a page or block can change it once more a few seconds later. An attribute set also changes when its attributes are reordered, and it can change when a page or item is saved or deleted while one of its attributes lists pages or items. So a `409` does not always mean that somebody edited the field you are changing.
 
 ## Fields you leave out stay as they are
 
 Localized content and attribute values are replaced as a whole field, so two saves of different languages or different attributes still collide. Fields missing from the body are not touched. For a user group that includes `parentId`: leave it out to keep the group where it is, and send `null` to move it to the top level.
 
 → `mcp/docs/api/users-and-groups#common-mistakes`
+
+## Saving an attribute set another person edits
+
+The `schema` in the body replaces the whole schema of the set. A save from an older copy therefore removes attributes, list values and flags that somebody added after you read it. Send the revision with every schema update, and after a `409` add your change to the `schema` you just read.
+
+→ `mcp/docs/api/attribute-sets#changing-an-attribute-afterwards`
 
 ## Common mistakes
 
