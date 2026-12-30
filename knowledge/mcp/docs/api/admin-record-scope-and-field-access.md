@@ -13,6 +13,7 @@ Each scope key takes a list of record ids. An account without the key reaches ev
 | Key | Records | Shape |
 |---|---|---|
 | `pages.scope` | pages | each listed page and everything below it |
+| `pages.scopeExact` | pages | the listed pages alone |
 | `catalog.scope` | catalogue categories | each listed category and everything below it |
 | `forms.scope` | forms and their submissions | the listed forms |
 | `blocks.scope`, `discounts.scope`, `menus.scope`, `templates.scope`, `collections.scope` | records of that area | the listed records |
