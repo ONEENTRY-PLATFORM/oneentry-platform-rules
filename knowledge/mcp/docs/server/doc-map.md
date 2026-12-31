@@ -283,6 +283,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | Why is highContrast null on an admin account | `mcp/docs/api/admins-and-permissions#personal-settings-live-on-the-admin-account` |
 | How can an account without the admins update permission save its own theme | `mcp/docs/api/admins-and-permissions#personal-settings-live-on-the-admin-account` |
 | How do I set the high-contrast default for every administrator | `mcp/docs/api/settings#general-settings` |
+| Why does an interface module call items or orders by another name | `mcp/docs/api/interface-modules#why-a-module-calls-an-entity-by-another-name` |
 | Which general setting can be read without a token | `mcp/docs/api/settings#one-general-setting-can-be-read-without-a-token` |
 | Which requests do requestsCountForAdmin and requestsCountForContent count | `mcp/docs/api/settings#what-the-monthly-request-counters-count` |
 | Why does every public list stop at ten | `mcp/docs/api/content-api-permission-rules#a-restricted-read-caps-the-list-at-ten` |

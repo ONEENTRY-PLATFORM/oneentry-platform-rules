@@ -43,6 +43,10 @@ They change only what a human sees. Addresses, field names and permission keys k
 
 Two entities cannot share a name: the update answers `400` naming both, and the default name of an entity nobody renamed counts too.
 
+An interface module can override these names for itself, so a difference between the two is expected. Changing the project names does not check them against the names of the modules.
+
+→ `mcp/docs/api/interface-modules#why-a-module-calls-an-entity-by-another-name`
+
 ## One general setting can be read without a token
 
 `GET /api/admin/settings-general/public` answers `200` with exactly one field and nothing else:
