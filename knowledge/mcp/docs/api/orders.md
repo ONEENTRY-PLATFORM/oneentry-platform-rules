@@ -112,7 +112,7 @@ The real call answers `201`:
 
 `amount` is what was actually returned, and each entry of `succeeded` is one charge that gave money back. `status` is `success` when every charge behind the refund went through and `partial` when some did not — then `failed` lists those. Report a `partial` as partial; never as done.
 
-An order can be refunded more than once, a few items at a time, until what was ordered is used up. After that the next call answers `400 Refund amount should be > 0`. The history read lists every refund issued, each with its `id`, `status`, `amount`, `items` and `note` — read it before a second refund rather than trusting your memory of the first.
+An order can be refunded more than once, a few items at a time, until what was ordered is used up. A call that names only items with nothing left to refund answers `400` with `code: REFUND_ITEM_NOT_IN_ORDER` and their `ids`. The history read lists every refund issued, each with its `id`, `status`, `amount`, `items` and `note` — read it before a second refund rather than trusting your memory of the first.
 
 ## Refunding an order paid in stages
 
@@ -136,7 +136,7 @@ So name only stages whose `status` reads `completed`, and preview first.
 
 Four parts of that body fail quietly, and all four leave `refundAmount` smaller than you meant:
 
-- an item id the order does not contain contributes **nothing** — no error, no mention;
+- in the preview, an item id the order does not contain contributes **nothing** — no error, no mention; the real refund refuses the whole body with `400` and names the id;
 - in the preview, a `quantity` higher than the number ordered is **clamped** to the ordered count, so asking for 11 of 10 previews 10 — the real refund refuses the same body with `400`;
 - `quantity` omitted, or `0`, selects nothing;
 - `stages` is for an order paid in stages; on an order paid in one charge it is ignored (the reverse is refused — see above).
@@ -145,10 +145,11 @@ So a preview answering `refundAmount: 0` means the selection matched nothing —
 
 ## Why a refund answers 400 when its preview worked
 
-The preview works on any order; issuing does not. Three refusals account for nearly all of it:
+The preview works on any order; issuing does not. Four refusals account for nearly all of it:
 
 - `400 Payment session not found` — the order has no completed payment. An order that was never actually paid cannot be refunded however its status axes read, and no body changes that. Confirm a completed payment before promising a refund.
-- `400 Refund amount should be > 0` — the selection matched nothing. Checked before the payment is looked at, so this one hides the first.
+- `400` with `code: REFUND_ITEM_NOT_IN_ORDER` — an id in `ids` is not among the paid items of the order, or everything selected has already been returned. Take those ids out and preview again.
+- `400 Refund amount should be > 0` — the body selected nothing, for example every `quantity` is omitted or `0`.
 - `404 Order not found` — the `{id}` is wrong. `{storageId}` is not checked against it, so a mismatched pair fails on the order.
 
 → `mcp/docs/api/payments#split-payments-and-staged-charges`
