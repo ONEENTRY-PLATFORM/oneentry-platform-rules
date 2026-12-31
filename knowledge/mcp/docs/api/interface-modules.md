@@ -53,7 +53,7 @@ Interface modules are not rows of the module listing. That listing carries one s
 
 ## The screen base holds a custom screen
 
-`config.base: "screen"` makes a module that shows a screen of its own instead of copying a section. Its `config` takes only `base` and `screen`; a `scope` answers `400` saying it is not allowed with that base.
+`config.base: "screen"` makes a module that shows a screen of its own instead of copying a section. Its `config` takes only `base`, `screen` and `entityNames`; a `scope` answers `400` saying it is not allowed with that base.
 
 `screen` holds `version`, a whole number of 1 or more, the objects `context`, `sources` and `widgets`, and the array `rows` — any other key answers `400` naming it. What lives inside them belongs to the panel: build it there and send it back as you read it.
 
@@ -64,6 +64,23 @@ A screen copies no section, so it has no records of its own. Its widgets read th
 ```
 
 → `mcp/docs/api/related-data#narrowing-a-plan-to-an-interface-module`
+
+## Why a module calls an entity by another name
+
+A module of any base can rename entities for itself in the optional `config.entityNames`, in the format of `user.entityNames` of the general settings:
+
+```json
+{ "entityNames": { "en_US": { "item": { "singular": "Lesson", "plural": "Lessons" } } } }
+```
+
+For each entity the panel shows the module's name first, then the project's, then the default. So when an admin works in a module, read its `config` before the general settings, and answer in the module's words. Only labels change: addresses, field names and permission keys keep the original words.
+
+- Store only the names this module changes. A missing key or `{}` means it has none of its own.
+- An update that sends `config` without `entityNames` removes the names. An update without `config` keeps them.
+- `en_US` is the only language accepted. Each entity needs both `singular` and `plural`, not empty and at most 60 characters; anything else answers `400` saying what is wrong.
+- One name cannot belong to two entities, counting the module's names, the project's and the defaults together: the answer is `400` naming both. This is checked on create and when the module's names change, so a later project rename never blocks saving the rest of the module.
+
+→ `mcp/docs/api/settings#why-a-human-uses-an-entity-name-you-cannot-find`
 
 ## Settings that only change what the panel offers
 
