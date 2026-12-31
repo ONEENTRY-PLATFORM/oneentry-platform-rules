@@ -161,6 +161,12 @@ So a list that comes back the same short length whatever you ask for is a rule, 
 
 → `mcp/docs/api/content-api-permission-rules#a-restricted-read-caps-the-list-at-ten`
 
+## A list or an order larger than the public limits
+
+A public list returns at most 10000 records. A larger `limit` is lowered to 10000 and still answers `200`, so compare the number of records with `total` and read the rest with `offset`.
+
+An order preview, create or update takes at most 500 ordered lines and at most 500 additional discount markers. More answers `400` naming the number. Split the order instead of repeating the call.
+
 ## A page of type external page has no public address
 
 `GET /api/content/pages/url/<url>` answers `404 Page not found` for a page whose general type is `external_page`, however correctly the page is set up. Nothing is wrong with it: that type has no public page of its own.

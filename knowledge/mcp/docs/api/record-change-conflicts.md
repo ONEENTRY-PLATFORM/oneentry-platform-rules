@@ -19,6 +19,16 @@ Read it before updating a record you read earlier, and when such an update answe
 | `PUT /api/admin/user-groups/{id}` | `X-User-Group-Revision` |
 | `PUT /api/admin/slides/{id}` | `X-Slide-Revision` |
 | `PUT /api/admin/attributes-sets/{id}` | `X-Attributes-Set-Revision` |
+| `PUT /api/admin/menus/{id}` | `X-Menu-Revision` |
+| `PUT /api/admin/filters/{id}` | `X-Filter-Revision` |
+| `PUT /api/admin/item-statuses/{id}` | `X-Item-Status-Revision` |
+| `PUT /api/admin/orders-storage/{id}` | `X-Orders-Storage-Revision` |
+| `PUT /api/admin/orders-storage/{id}/order-statuses/{statusId}` | `X-Order-Status-Revision` |
+| `PUT /api/admin/orders-storage/{id}/status-maps` | `X-Status-Map-Revision` |
+| `PUT /api/admin/events/{id}` | `X-Event-Revision` |
+| `PUT /api/admin/subscriptions/{id}` | `X-Subscription-Revision` |
+| `PUT /api/admin/users-auth-providers/{id}` | `X-Users-Auth-Provider-Revision` |
+| `PUT /api/admin/template-previews/{id}` | `X-Template-Preview-Revision` |
 
 Items, site users and payment accounts have the same check under their own header names.
 
@@ -36,6 +46,8 @@ PUT /blocks/45
 
 Pass the header in the `headers` argument of `cms_api_call`. Keep the value as the string you received and do not calculate with it.
 
+A status map is read per axis with `GET /api/admin/orders-storage/{id}/status-maps/{axis}`. When that read answers `null`, no map is saved yet: send `0` as its revision.
+
 | Situation | Answer |
 |---|---|
 | the record is unchanged since you read it | `200`, and the record is saved |
@@ -48,7 +60,7 @@ Pass the header in the `headers` argument of `cms_api_call`. Keep the value as t
 
 ## Several saves in a row
 
-A checked update returns the new revision, so the next save does not need another read. Pages, blocks, forms, templates, collections and discounts return it in the response header of the same name. A user group and a slide return it as `revision` in the body, and so does a page. An attribute set answers only `true`, so read the set again before each save. When the answer carries no new revision, read the record again before the next save: somebody changed it while yours was being written.
+A checked update returns the new revision, so the next save does not need another read. Every update in the table except those of a user group, a slide and an attribute set returns it in the response header of the same name. A user group and a slide return it as `revision` in the body, and so does a page. An attribute set answers only `true`, so read the set again before each save. When the answer carries no new revision, read the record again before the next save: somebody changed it while yours was being written.
 
 ## What to do after a 409 on a save
 
@@ -62,7 +74,7 @@ A `409` can also mean that the marker is taken, or, on a form, that submissions 
 
 ## What changes the revision of a record
 
-Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. A form also changes when a record it is bound to is deleted or renamed. Clearing the last attribute value of a page or block can change it once more a few seconds later. An attribute set also changes when its attributes are reordered, and it can change when a page or item is saved or deleted while one of its attributes lists pages or items. So a `409` does not always mean that somebody edited the field you are changing.
+Every write of the record does, a visibility switch included. Attaching a block to a page, detaching it or switching its nesting there changes both records, whichever side you save it from. A page also changes when a child page is added to it or moved. A form also changes when a record it is bound to is deleted or renamed. A menu also changes when one of its pages is added, removed, pinned or moved under another entry, but not when its entries are only reordered. A status map also changes when a status it names is renamed. Clearing the last attribute value of a page or block can change it once more a few seconds later. An attribute set also changes when its attributes are reordered, and it can change when a page or item is saved or deleted while one of its attributes lists pages or items. So a `409` does not always mean that somebody edited the field you are changing.
 
 ## Fields you leave out stay as they are
 

@@ -22,7 +22,7 @@ Almost every permission is `true` or `false`. Two are not: `admins.modules` take
 }
 ```
 
-Those ids are the roots of the allowed branches. Each listed page and every descendant below it, to any depth, is in scope — the listed page itself included.
+Those ids are the roots of the allowed branches. Each listed page and every descendant below it, to any depth, is in scope — the listed page itself included. To open a page alone, use `pages.scopeExact`: `mcp/docs/api/admin-page-scope-single-pages`. Catalogue categories follow the account's catalogue rights instead: `mcp/docs/api/admin-page-scope-and-catalogue`.
 
 Nothing checks that the ids exist. A list naming a page that was deleted is stored happily and simply grants nothing, so read the pages back after granting.
 
