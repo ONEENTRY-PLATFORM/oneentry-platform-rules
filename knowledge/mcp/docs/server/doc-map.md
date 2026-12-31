@@ -152,7 +152,7 @@ Start with `mcp/operating-rules`. Everything else is detail behind one of its ru
 | `mcp/docs/api/password-reset` | A visitor cannot sign in and needs a new password |
 | `mcp/docs/api/disabling-a-user` | Disabling or archiving a site user, or a disabled user's sign-in answering 401 or 400 |
 | `mcp/docs/api/user-change-conflicts` | Updating a site user a colleague may be changing, or a 409 on a user update |
-| `mcp/docs/api/record-change-conflicts` | Updating a page, block, form, menu, filter, status, event, discount or other record a colleague may be editing |
+| `mcp/docs/api/record-change-conflicts` | Updating a page, block, slide, form, attribute set, menu, filter, status, event, discount or other record a colleague may be editing |
 | `mcp/docs/api/admins-and-permissions` | An operation was refused for lack of a permission |
 | `mcp/docs/api/admin-page-scope` | Delegating one branch of the page tree, or a page write refused for an admin who holds the key |
 | `mcp/docs/api/admin-page-scope-and-catalogue` | An admin limited to part of the page tree also works in the catalogue, or a grant refused with 403 naming `catalog.scope` |
