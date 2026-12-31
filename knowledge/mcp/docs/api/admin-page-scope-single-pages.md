@@ -43,6 +43,7 @@ If the account also holds a page somewhere below it, that page is listed at the 
 | The same on one of its subpages | `403` |
 | Create, copy or move a page under it | `403` |
 | Move or delete it while it has subpages the account cannot open | `403`, whatever the delete flag |
+| Turn it into a catalogue category while it has such subpages | `403` |
 | Move it under a page inside `pages.scope`, or delete it, when it has no such subpages | allowed |
 
 Every refusal carries `code: "SCOPE_DENIED"`. To move or delete a page that has subpages, use an account that holds the branch in `pages.scope`.
