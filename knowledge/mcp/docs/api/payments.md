@@ -45,6 +45,8 @@ A payment session represents one attempt: created, then moving through the provi
 
 Creating a session yourself — `AdminPaymentsController_createPaymentSession`, `POST /payments/sessions` — needs `payments.settings.update`, not a sessions key; without it the call answers `403` with `code: PERMISSION_DENIED` naming that key, and no session is created. It also cancels the session the order is waiting on, so the visitor's open session reads back `canceled`. Never create one just to inspect a payment.
 
+A finished order takes no new session: the call answers `400`. Finished means paid, or its order or payment axis is in a non-default status marked `isCancelFinal` or `isFinalSuccess`. An ordinary canceled status still accepts a new attempt.
+
 You read sessions. You do not advance them by writing statuses — the provider's callbacks do that, and a hand-written status that contradicts the session is worse than none.
 
 The one exception is an order whose payment account is of type `custom`, where there is no provider and no callback to wait for: the payment axis on such an order **is** written by hand, because nothing else will write it. For every other account type the write is refused or lands on a different axis, and the next link covers which.
