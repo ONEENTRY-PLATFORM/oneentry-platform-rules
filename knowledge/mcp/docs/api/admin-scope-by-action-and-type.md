@@ -37,13 +37,15 @@ On top of the keys in `mcp/docs/api/admin-record-scope-and-field-access#which-re
 
 | Key | Records |
 |---|---|
-| `payments.accounts.scope` | payment accounts: the list, one account, its update, delete and payment provider connection |
+| `payments.accounts.scope` | payment accounts: the list, one account, its update, delete and payment provider connection. Also the payment sessions, refunds under `/payments/refund/{id}` and payment parameter mappings of those accounts |
 | `settings.attributesSets.scope` | attribute sets: the list, the list of all attributes, one set and every operation on it |
 | `subscriptions.scope` | subscription plans: the list, one plan, its update and delete, and renewing, cancelling or removing a user's subscription to the plan. A user's subscription list shows only plans in scope |
 | `events.scope` | events: the list and its total, one event, its update, delete and mail log |
 | `filter.scope` | filters: the list, one filter, its update and delete, and every change to its items |
 
 Cancelling a user's subscription counts as a change of the plan, not a delete.
+
+A payment session belongs to the account it was created with. Session lists leave out sessions of other accounts; one such session, or a refund of it, answers `403` with `SCOPE_DENIED`. A session whose account was deleted stays visible, limited by `orders.storage.scope` alone. Creating a session needs the order's account in scope, and the account of every `waiting` session of the order, because those are cancelled.
 
 Checking whether a marker is free is not a read of a record and is never refused by a scope.
 
