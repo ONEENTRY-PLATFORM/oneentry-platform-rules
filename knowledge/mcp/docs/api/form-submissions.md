@@ -91,6 +91,14 @@ So a `403` on the public read means one of two things, and the message tells you
 
 → `mcp/docs/api/forms-and-form-data#an-update-drops-every-config-you-do-not-send-back`
 
+## Which statuses a public read returns
+
+The public listing of a marker returns what a visitor may see, and the `status` key can only narrow that. Everyone gets submissions in `sent` or `approved`, and those with no status at all. A signed-in visitor also gets their own submissions in `moderation` and `banned`, which is how a site shows "your review is waiting for approval". `deleted` is never returned.
+
+Asking for a hidden status is not an error: the answer is `200` with an empty list and a `total` of zero. So an empty public listing can mean that everything is still held for approval. Read the same marker through the operator listing, which returns every status, before you conclude that nothing was submitted.
+
+On a form whose binding has `isModerate` on, a visitor's own edit sends the submission back to `moderation`, so an approved review leaves the public listing until an operator approves the new text. An edit made by an operator keeps the status.
+
 ## Reading the submissions of one page or item
 
 `entityIdentifier` in the filter body is what separates one entity's submissions from another's. Send the same value the submission was made with as `moduleEntityIdentifier`: a page's textual identifier, an item's numeric id, a login for a user or an admin.
