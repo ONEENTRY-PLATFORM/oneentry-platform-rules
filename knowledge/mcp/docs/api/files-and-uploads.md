@@ -133,6 +133,10 @@ The `type`, `entity` and `id` an upload takes decide where the file is kept, and
 
 A file uploaded under a different record is left alone when a record referencing it is deleted, even once nothing references it; only a delete removes it.
 
+Form submissions are the exception, because a visitor's file is not tied to a record by its address. Deleting a submission removes the files a visitor uploaded for it once nothing else refers to them.
+
+→ `mcp/docs/api/form-submissions#deleting-a-submission-deletes-its-files`
+
 → `mcp/docs/api/project-file-library#one-file-used-by-several-records`
 
 ## The public read answers a file value as a list

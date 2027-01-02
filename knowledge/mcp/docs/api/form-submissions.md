@@ -71,6 +71,18 @@ POST /form-data/marker/{marker}?langCode=en_US
 
 If a total will not fall to zero after you delete every submission you can see, the remainder is in a status or a locale your listing did not ask for — not data you lost.
 
+## Deleting a submission deletes its files
+
+Deleting a submission also removes the files a visitor uploaded and sent in its file fields, and those of the replies deleted with it. It holds for one submission, for many at once, for an author deleting their own, and for submissions that go together with their form, its binding, or the page or item they are about. The removal follows the answer by a few moments and cannot be undone.
+
+Three kinds of file stay:
+
+- a file another record still refers to, another submission included;
+- a file an administrator uploaded;
+- a file that is only linked in a text field.
+
+If the files must survive, copy them before you delete the submissions.
+
 ## Why a public read of a marker answers 403
 
 A form carries `isPrivate`, and it decides whether the **public** listing of that marker is answered at all. A form is `isPrivate: true` unless someone set it otherwise, and while it is, the public read answers `403 This form's submissions are not publicly readable` — no items, no total, no partial answer. Holding `forms.data.read` does not change it: the grant governs the operator routes, this flag governs the public one.
