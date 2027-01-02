@@ -35,6 +35,8 @@ The attribute a user signs in with is refused: the write answers `400` saying th
 
 On success it answers one entry per item, echoing it with `updated: true`.
 
+One call takes at most 1000 items; a longer list answers `400` and writes nothing. Split it into several calls. Each call is all or nothing on its own, so a refused call does not undo the ones before it.
+
 ## A value write moves the item revision
 
 Writing a value of an item counts as a change to it, so the item's `revision` grows. An item update sent afterwards with the `X-Item-Revision` you read before the value write answers `409` and writes nothing. Re-read the item and send its new `revision`.
